@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halocom AI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6bff'/%3E%3Cpath d='M10 9v14M22 9v14M10 16h12' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f5f6f8; --panel: #ffffff; --line: #e6e8ec; --line-strong: #d3d7de;
+    --text: #14171c; --muted: #667085; --faint: #98a2b3;
+    --accent: #2f6bff; --accent-ink: #1d4fd8; --accent-soft: #eaf0ff;
+    --side: #0f1420; --side-line: #1e2535; --side-text: #c5cbd8; --side-muted: #7c8599;
+    --ok: #12805c; --ok-soft: #e6f6ef; --warn: #a15c00; --warn-soft: #fff4dd; --bad: #c0362c; --bad-soft: #fdecea;
+    --radius: 12px; --shadow: 0 1px 2px rgba(16,24,40,.05), 0 1px 3px rgba(16,24,40,.06);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14.5px/1.5 Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: 21px; font-weight: 680; letter-spacing: -.01em; }
+  h2 { font-size: 15.5px; font-weight: 650; }
+  a { color: var(--accent-ink); }
+  .muted { color: var(--muted); } .small { font-size: 13px; } .hidden { display: none !important; }
+  .grow { flex: 1; min-width: 0; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .stack { display: grid; gap: 14px; }
+
+  .btn { cursor: pointer; border: 1px solid var(--line-strong); background: var(--panel); border-radius: 9px; padding: 7px 13px; font-weight: 550; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; text-decoration: none; color: var(--text); transition: background .12s, border-color .12s; }
+  .btn:hover { background: #f7f8fa; border-color: #c2c8d2; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); }
+  .btn.danger { color: var(--bad); }
+  .btn.fb { background: #1877f2; border-color: #1877f2; color: #fff; } .btn.fb:hover { background: #1466d8; border-color: #1466d8; }
+  .btn.ghost { border-color: transparent; background: none; }
+  .btn.ghost:hover { background: rgba(16,24,40,.06); }
+  .btn.sm { padding: 4px 10px; font-size: 13px; border-radius: 8px; }
+  .btn:disabled { opacity: .55; cursor: default; }
+  .btn svg, .nav svg { width: 17px; height: 17px; flex: none; }
+  input[type=text], input[type=password], input[type=url], input[type=number], select, textarea {
+    width: 100%; border: 1px solid var(--line-strong); border-radius: 9px; padding: 8px 11px; background: #fff;
+  }
+  textarea { resize: vertical; line-height: 1.5; }
+  input:focus-visible, textarea:focus-visible, select:focus-visible, .btn:focus-visible, .nav:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  label.field { display: grid; gap: 5px; font-size: 13px; font-weight: 550; color: #344054; }
+  label.field .hint { font-weight: 400; color: var(--muted); }
+
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; display: grid; gap: 12px; }
+  .badge { display: inline-flex; align-items: center; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
+  .badge.ok { color: var(--ok); background: var(--ok-soft); } .badge.warn { color: var(--warn); background: var(--warn-soft); }
+  .badge.bad { color: var(--bad); background: var(--bad-soft); } .badge.info { color: var(--accent-ink); background: var(--accent-soft); }
+  .badge.plain { color: var(--muted); background: #eef0f3; }
+  .empty { text-align: center; color: var(--muted); padding: 44px 16px; }
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: #1b2030; color: #fff; padding: 10px 16px; border-radius: 10px; max-width: 92vw; z-index: 50; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+
+  /* sign in */
+  .login { min-height: 100%; display: grid; grid-template-columns: 1.1fr 1fr; }
+  .login .art { background: radial-gradient(1200px 600px at 10% 10%, #2a3f8f 0%, #0f1420 60%); color: #fff; padding: 56px; display: flex; flex-direction: column; justify-content: space-between; }
+  .login .art h1 { font-size: 34px; line-height: 1.2; max-width: 460px; }
+  .login .art ul { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 12px; color: #cdd5ea; max-width: 440px; }
+  .login .art li { display: flex; gap: 10px; } .login .art li::before { content: "✓"; color: #7ea2ff; font-weight: 700; }
+  .login .form { display: grid; place-items: center; padding: 32px; background: var(--panel); }
+  .login form { width: min(380px, 100%); display: grid; gap: 14px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+  .logo i { width: 30px; height: 30px; border-radius: 8px; background: var(--accent); display: grid; place-items: center; color: #fff; font-style: normal; font-weight: 800; }
+
+  /* shell */
+  .shell { display: grid; grid-template-columns: 252px 1fr; height: 100%; }
+  aside { background: var(--side); color: var(--side-text); display: flex; flex-direction: column; min-height: 0; }
+  aside .top { padding: 16px 14px 10px; display: grid; gap: 12px; }
+  aside .logo { color: #fff; }
+  .switch { width: 100%; text-align: left; background: #171d2c; border: 1px solid var(--side-line); color: #fff; border-radius: 10px; padding: 9px 11px; cursor: pointer; display: flex; align-items: center; gap: 9px; }
+  .switch:hover { background: #1c2335; }
+  .switch .dot { width: 26px; height: 26px; border-radius: 7px; background: linear-gradient(135deg, #5b8bff, #8a5bff); display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
+  .switch small { display: block; color: var(--side-muted); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .switch .name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+  .switch svg { width: 16px; height: 16px; flex: none; color: var(--side-muted); }
+  .menu { position: fixed; z-index: 60; background: #fff; color: var(--text); border: 1px solid var(--line); border-radius: 11px; box-shadow: 0 12px 32px rgba(16,24,40,.18); padding: 6px; min-width: 224px; max-height: 60vh; overflow: auto; }
+  .menu button { display: flex; width: 100%; gap: 8px; align-items: center; text-align: left; border: 0; background: none; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+  .menu button:hover { background: #f2f4f7; } .menu button.on { font-weight: 650; color: var(--accent-ink); }
+  .menu button svg { width: 16px; height: 16px; }
+  .menu hr { border: 0; border-top: 1px solid var(--line); margin: 5px 0; }
+  nav { flex: 1; overflow: auto; padding: 4px 10px 10px; }
+  nav .group { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--side-muted); padding: 14px 8px 5px; }
+  .nav { display: flex; width: 100%; align-items: center; gap: 10px; border: 0; background: none; color: var(--side-text); padding: 8px 9px; border-radius: 8px; cursor: pointer; text-align: left; }
+  .nav:hover { background: #171d2c; color: #fff; }
+  .nav.on { background: #1f2a44; color: #fff; font-weight: 600; }
+  .nav .count { margin-left: auto; background: #f79009; color: #1b1300; font-size: 11.5px; font-weight: 700; border-radius: 99px; padding: 0 7px; }
+  aside .bottom { border-top: 1px solid var(--side-line); padding: 12px 14px; display: grid; gap: 10px; }
+  .meter { height: 6px; border-radius: 99px; background: #232b3e; overflow: hidden; } .meter i { display: block; height: 100%; background: #5b8bff; border-radius: 99px; }
+  .meter.light { background: #eceff3; } .meter.light i { background: var(--accent); }
+  .who { display: flex; align-items: center; gap: 9px; width: 100%; border: 0; background: none; color: inherit; cursor: pointer; padding: 5px 4px; border-radius: 8px; text-align: left; }
+  .who:hover { background: #171d2c; }
+  .avatar { width: 30px; height: 30px; border-radius: 50%; background: #2a3550; color: #fff; display: grid; place-items: center; font-weight: 650; font-size: 13px; flex: none; text-transform: uppercase; }
+
+  main { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+  .bar { display: none; align-items: center; gap: 10px; padding: 10px 14px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .page { flex: 1; overflow: auto; min-height: 0; }
+  .wrap { max-width: 940px; margin: 0 auto; padding: 28px 28px 48px; display: grid; gap: 18px; }
+  .head { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; } .head p { color: var(--muted); margin-top: 3px; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); cursor: pointer; text-align: left; }
+  .stat:hover { border-color: var(--line-strong); }
+  .stat b { display: block; font-size: 26px; font-weight: 700; letter-spacing: -.02em; } .stat span { color: var(--muted); font-size: 13px; }
+  .chart { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; align-items: end; height: 150px; padding-top: 8px; }
+  .chart .col { display: grid; gap: 5px; justify-items: center; align-content: end; height: 100%; font-size: 12px; color: var(--muted); }
+  .chart .col i { width: 100%; max-width: 46px; background: #cfdcff; border-radius: 6px 6px 3px 3px; min-height: 3px; }
+  .chart .col.today i { background: var(--accent); } .chart .col b { color: var(--text); font-weight: 600; }
+  .steps { display: grid; gap: 8px; }
+  .step { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; background: #fff; text-align: left; width: 100%; }
+  .step:hover { border-color: var(--accent); } .step .n { width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; flex: none; }
+  .step.done .n { background: var(--ok-soft); color: var(--ok); }
+
+  /* chat surfaces */
+  .chatpane { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--bg); }
+  .chathead { padding: 12px 18px; background: var(--panel); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .msgs { flex: 1; overflow: auto; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+  .msg { max-width: min(620px, 86%); padding: 9px 13px; border-radius: 16px; white-space: pre-wrap; overflow-wrap: anywhere; box-shadow: var(--shadow); }
+  .msg.in { align-self: flex-start; background: var(--panel); border: 1px solid var(--line); border-bottom-left-radius: 5px; }
+  .msg.out { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 5px; }
+  .msg.staff { align-self: flex-end; background: #1b2030; color: #fff; border-bottom-right-radius: 5px; }
+  .msg.pending { color: var(--muted); font-style: italic; }
+  .tag { font-size: 11.5px; color: var(--faint); margin: 2px 4px -2px; } .tag.r { align-self: flex-end; }
+  .meta { align-self: flex-start; max-width: min(620px, 86%); font-size: 12.5px; color: var(--muted); display: grid; gap: 4px; }
+  .meta.r { align-self: flex-end; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 550; color: var(--ok); background: var(--ok-soft); border-radius: 8px; padding: 4px 9px; }
+  .composer { border-top: 1px solid var(--line); background: var(--panel); padding: 12px 14px; }
+  .composer .row { flex-wrap: nowrap; align-items: flex-end; }
+  .composer textarea { min-height: 42px; max-height: 160px; resize: none; display: block; }
+
+  .inbox { display: grid; grid-template-columns: 330px 1fr; height: 100%; min-height: 0; }
+  .threads { border-right: 1px solid var(--line); background: var(--panel); overflow: auto; }
+  .thread { display: grid; gap: 3px; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: none; padding: 12px 14px; cursor: pointer; }
+  .thread:hover { background: #f7f8fa; } .thread.on { background: var(--accent-soft); }
+  .thread .t { display: flex; gap: 8px; align-items: center; } .thread .t b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+  .thread .t time { margin-left: auto; font-size: 12px; color: var(--faint); flex: none; }
+  .thread p { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .list { display: grid; gap: 10px; }
+  .item { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 16px; display: grid; gap: 5px; box-shadow: var(--shadow); }
+  .item .t { display: flex; gap: 10px; align-items: center; justify-content: space-between; } .item .title { font-weight: 620; overflow-wrap: anywhere; }
+  .line { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+  .tab { border: 0; border-bottom: 2px solid transparent; background: none; padding: 8px 12px; cursor: pointer; color: var(--muted); font-weight: 550; }
+  .tab.on { color: var(--text); border-bottom-color: var(--accent); }
+  .personas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .persona { text-align: left; border: 1.5px solid var(--line); background: #fff; border-radius: 11px; padding: 12px 13px; cursor: pointer; display: grid; gap: 3px; align-content: start; }
+  .persona:hover { border-color: var(--line-strong); } .persona.on { border-color: var(--accent); background: var(--accent-soft); }
+  .persona b { font-weight: 650; } .persona span { font-size: 13px; color: var(--muted); }
+  .switchbox { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; flex: none; white-space: nowrap; color: var(--muted); }
+  .switchbox input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .switchbox i { width: 38px; height: 22px; border-radius: 99px; background: #cfd4dc; position: relative; transition: background .15s; flex: none; }
+  .switchbox i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(16,24,40,.3); transition: transform .15s; }
+  .switchbox input:checked + i { background: var(--accent); } .switchbox input:checked + i::after { transform: translateX(16px); }
+  .switchbox input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .switchbox input:disabled + i { opacity: .6; }
+  .row.off input { color: var(--faint); background: #f7f8fa; text-decoration: line-through; }
+  .toggle { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; } .toggle input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--accent); flex: none; }
+  table { width: 100%; border-collapse: collapse; } th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; padding: 10px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; } tr:last-child td { border-bottom: 0; }
+  .tablecard { padding: 0; overflow-x: auto; display: block; }
+  .mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 12.5px; }
+  pre { margin: 0; background: #0f1420; color: #d7def0; border-radius: 10px; padding: 12px 14px; overflow: auto; font: 12.5px/1.55 ui-monospace, "Cascadia Code", Consolas, monospace; }
+  summary { cursor: pointer; color: var(--accent-ink); font-weight: 550; }
+  dialog { border: 0; border-radius: 14px; padding: 0; width: min(440px, 92vw); box-shadow: 0 24px 64px rgba(16,24,40,.3); color: var(--text); }
+  dialog::backdrop { background: rgba(15,20,32,.45); }
+  dialog form { padding: 20px; display: grid; gap: 14px; } dialog .actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+  @media (max-width: 860px) {
+    .login { grid-template-columns: 1fr; } .login .art { display: none; }
+    .shell { grid-template-columns: 1fr; }
+    aside { position: fixed; inset: 0 auto 0 0; width: 268px; z-index: 40; transform: translateX(-100%); transition: transform .18s; }
+    .shell.open aside { transform: none; box-shadow: 0 0 0 100vmax rgba(15,20,32,.45); }
+    .bar { display: flex; }
+    .wrap { padding: 18px 14px 40px; } .stats { grid-template-columns: repeat(2, 1fr); } .personas { grid-template-columns: 1fr; }
+    .inbox { grid-template-columns: 1fr; } .inbox.reading .threads { display: none; } .inbox:not(.reading) .reader { display: none; }
+  }
+  @media (min-width: 861px) { .back { display: none !important; } }
+</style>
+</head>
+<body>
+<section id="login" class="login hidden">
+  <div class="art">
+    <div class="logo"><i>H</i> Halocom AI</div>
+    <div>
+      <h1>Trợ lý AI trả lời khách thay bạn, đúng theo dữ liệu của bạn.</h1>
+      <ul>
+        <li>Dạy AI bằng cách trò chuyện hoặc gửi tệp, không cần kỹ thuật.</li>
+        <li>Tự trả lời trên Messenger, link chat riêng hoặc qua API.</li>
+        <li>Tự nhắn lại khi khách im lặng, chuyển cho nhân viên khi cần.</li>
+      </ul>
+    </div>
+    <div class="small" style="color:#8b95ad">© Halocom</div>
+  </div>
+  <div class="form">
+    <form id="login-form">
+      <div class="logo"><i>H</i> Halocom AI</div>
+      <div><h1>Đăng nhập</h1><p class="muted">Dùng tài khoản được cấp cho shop của bạn.</p></div>
+      <label class="field">Tên đăng nhập
+        <input id="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      </label>
+      <label class="field">Mật khẩu
+        <input id="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button id="login-submit" class="btn primary" type="submit" style="justify-content:center;padding:10px">Đăng nhập</button>
+    </form>
+  </div>
+</section>
+
+<div id="shell" class="shell hidden">
+  <aside>
+    <div class="top">
+      <div class="logo"><i>H</i> Halocom AI</div>
+      <button id="switch" class="switch" title="Đổi AI"></button>
+    </div>
+    <nav id="nav"></nav>
+    <div class="bottom">
+      <div id="usage" class="small"></div>
+      <button id="who" class="who"></button>
+    </div>
+  </aside>
+  <main>
+    <div class="bar"><button id="burger" class="btn ghost" aria-label="Mở menu"></button><b id="bar-title"></b></div>
+    <div id="page" class="page"></div>
+  </main>
+</div>
+
+<script>
+"use strict";
+const $ = (sel) => document.querySelector(sel);
+
+/** h("div", {class: "x", onclick: fn}, child, "text") — text is always inserted as text, never HTML. */
+function h(tag, props, ...children) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "class") el.className = v;
+    else if (k in el && k !== "list" && k !== "form") el[k] = v;
+    else el.setAttribute(k, v);
+  }
+  for (const c of children.flat()) if (c != null && c !== false) el.append(c);
+  return el;
+}
+
+/** Replaces the children of `el`, skipping empty ones (replaceChildren would print "null"). */
+const fill = (el, ...children) => el.replaceChildren(...children.flat().filter((c) => c != null && c !== false));
+
+const ICONS = {
+  home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+  inbox: "M4 5h16v10h-5l-1.5 3h-3L9 15H4zM4 15v4h16v-4",
+  users: "M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M21 19v-1a4 4 0 0 0-3-3.8M15.5 3.2a3.5 3.5 0 0 1 0 6.6",
+  teach: "M12 3 2 8l10 5 10-5zM6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5M22 8v6",
+  book: "M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11",
+  sliders: "M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M16 4v4M10 10v4M18 16v4",
+  chat: "M4 5h16v11H9l-5 4z",
+  plug: "M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4",
+  shield: "M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6z",
+  menu: "M4 6h16M4 12h16M4 18h16",
+  plus: "M12 5v14M5 12h14",
+  clip: "M20 11.5 12 19.5a5 5 0 0 1-7-7l8.5-8.5a3.5 3.5 0 0 1 5 5L10 17.5a2 2 0 0 1-3-3l8-8",
+  send: "M4 12 20 4l-6 16-3-7z",
+  back: "M15 5l-7 7 7 7",
+  chevron: "M8 10l4 4 4-4",
+};
+function icon(name) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  for (const [k, v] of Object.entries({ viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "1.8", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" })) svg.setAttribute(k, v);
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", ICONS[name]); svg.append(path);
+  return svg;
+}
+
+function toast(message) {
+  const el = h("div", { class: "toast" }, message);
+  document.body.append(el);
+  setTimeout(() => el.remove(), 5000);
+}
+const num = (n) => Number(n).toLocaleString("vi-VN");
+const money = (n) => n == null ? "chưa rõ" : num(n) + "đ";
+const when = (iso) => new Date(iso).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" });
+function ago(iso) {
+  const minutes = Math.round((Date.now() - new Date(iso)) / 60000);
+  if (minutes < 1) return "vừa xong";
+  if (minutes < 60) return minutes + " phút";
+  if (minutes < 1440) return Math.round(minutes / 60) + " giờ";
+  return new Date(iso).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" });
+}
+const copy = (text, done) => navigator.clipboard.writeText(text).then(() => toast(done || "Đã sao chép"), () => toast(text));
+const percent = (used, limit) => Math.min(100, limit ? used / limit * 100 : 100);
+
+const store = {
+  get token() { return localStorage.getItem("hc_token") || ""; },
+  set token(v) { v ? localStorage.setItem("hc_token", v) : localStorage.removeItem("hc_token"); },
+  get notebook() { return localStorage.getItem("hc_nb") || ""; },
+  set notebook(v) { localStorage.setItem("hc_nb", v); },
+  conversation(nb) { return localStorage.getItem("hc_conv_" + nb) || null; },
+  setConversation(nb, id) { id ? localStorage.setItem("hc_conv_" + nb, id) : localStorage.removeItem("hc_conv_" + nb); },
+};
+
+async function api(method, path, body) {
+  const headers = {};
+  if (store.token) headers.Authorization = "Bearer " + store.token;
+  let payload = body;
+  if (body && !(body instanceof FormData)) {
+    headers["content-type"] = "application/json";
+    payload = JSON.stringify(body);
+  }
+  const resp = await fetch(path, { method, headers, body: payload });
+  const text = await resp.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch { data = text; }
+  if (!resp.ok) {
+    // The session ended (expired, signed out elsewhere, shop suspended): back to the sign-in form.
+    if (resp.status === 401 && path !== "/auth/login" && store.token) { store.token = ""; showLogin(); }
+    const error = new Error((data && data.error) || (typeof data === "string" && data) || ("Lỗi " + resp.status));
+    error.status = resp.status;
+    throw error;
+  }
+  return data;
+}
+
+/** Runs an action from a button, disabling it meanwhile and showing failures. */
+async function run(button, action) {
+  if (button) button.disabled = true;
+  try { return await action(); }
+  catch (e) { toast(e.message); }
+  finally { if (button) button.disabled = false; }
+}
+
+/** A modal with fields; resolves to the entered values, or null when cancelled. */
+function ask({ title, text, fields = [], ok = "Lưu", danger = false }) {
+  return new Promise((resolve) => {
+    const inputs = fields.map((f) => [f, h("input", { type: f.type || "text", value: f.value ?? "", required: true, min: f.min, max: f.max, minLength: f.minLength, placeholder: f.placeholder, autocomplete: "off" })]);
+    let values = null;
+    const dialog = h("dialog", {},
+      h("form", { method: "dialog", onsubmit: () => { values = Object.fromEntries(inputs.map(([f, el]) => [f.name, el.value])); } },
+        h("h2", {}, title),
+        text ? h("p", { class: "muted" }, text) : null,
+        inputs.map(([f, el]) => h("label", { class: "field" }, f.label, el, f.hint ? h("span", { class: "hint" }, f.hint) : null)),
+        h("div", { class: "actions" },
+          h("button", { class: "btn", type: "button", onclick: () => dialog.close() }, "Huỷ"),
+          h("button", { class: "btn primary", type: "submit", style: danger ? "background:var(--bad);border-color:var(--bad)" : null }, ok))));
+    dialog.addEventListener("close", () => { dialog.remove(); resolve(values); });
+    document.body.append(dialog);
+    dialog.showModal();
+  });
+}
+const sure = (title, text, ok = "Xoá") => ask({ title, text, ok, danger: true }).then((v) => v !== null);
+
+/** A dropdown anchored to `anchor`; closes on outside click or Escape. */
+function menu(anchor, items) {
+  document.querySelector(".menu")?.remove();
+  const box = anchor.getBoundingClientRect();
+  const close = () => { el.remove(); document.removeEventListener("mousedown", outside); document.removeEventListener("keydown", key); };
+  const outside = (e) => { if (!el.contains(e.target) && !anchor.contains(e.target)) close(); };
+  const key = (e) => { if (e.key === "Escape") close(); };
+  const el = h("div", { class: "menu" }, items.map((item) => item === "-" ? h("hr") :
+    h("button", { class: item.on ? "on" : null, onclick: () => { close(); item.run(); } }, item.icon ? icon(item.icon) : null, item.label)));
+  document.body.append(el);
+  const up = box.bottom + el.offsetHeight + 8 > innerHeight;
+  el.style.minWidth = Math.max(224, box.width) + "px";
+  el.style.left = Math.max(8, Math.min(box.left, innerWidth - el.offsetWidth - 8)) + "px";
+  el.style.top = Math.max(8, up ? box.top - el.offsetHeight - 6 : box.bottom + 6) + "px";
+  setTimeout(() => { document.addEventListener("mousedown", outside); document.addEventListener("keydown", key); });
+}
+
+const state = { me: null, notebooks: [], current: null, view: "overview", timer: null, personas: [], waiting: 0, trainLogs: {} };
+const VIEWS = {
+  overview: { label: "Tổng quan", icon: "home", render: viewOverview },
+  inbox: { label: "Hội thoại", icon: "inbox", render: viewInbox, needsAi: true },
+  customers: { label: "Khách & đơn hàng", icon: "users", render: viewCustomers, needsAi: true },
+  train: { label: "Dạy AI", icon: "teach", render: viewTrain, needsAi: true },
+  knowledge: { label: "Kiến thức", icon: "book", render: viewKnowledge, needsAi: true },
+  settings: { label: "Tính cách & cài đặt", icon: "sliders", render: viewSettings, needsAi: true },
+  test: { label: "Chat thử", icon: "chat", render: viewTest, needsAi: true },
+  channels: { label: "Kênh kết nối", icon: "plug", render: viewChannels, needsAi: true },
+  admin: { label: "Quản lý shop", icon: "shield", render: viewAdmin, admin: true },
+};
+const NAV = [[null, ["overview", "inbox", "customers"]], ["AI của bạn", ["train", "knowledge", "settings", "test"]], ["Kết nối", ["channels"]], ["Nền tảng", ["admin"]]];
+
+// ---------- sign in ----------
+
+function showLogin() {
+  clearInterval(state.timer); state.timer = null;
+  document.querySelectorAll("dialog, .menu").forEach((el) => el.remove());
+  $("#shell").classList.add("hidden"); $("#login").classList.remove("hidden");
+  $("#username").focus();
+}
+
+async function enter() {
+  try {
+    [state.me, state.notebooks, state.personas] = await Promise.all([api("GET", "/auth/me"), api("GET", "/v1/notebooks"), api("GET", "/v1/personas")]);
+  } catch (e) {
+    if (e.status !== 401) toast(e.message);
+    return showLogin();
+  }
+  $("#login").classList.add("hidden"); $("#shell").classList.remove("hidden");
+  state.current = state.notebooks.find((n) => n.id === store.notebook) || state.notebooks[0] || null;
+  state.view = "overview"; state.waiting = 0; state.trainLogs = {};
+  render();
+  await finishFacebook();
+}
+
+/** Back from Facebook sign-in: let the owner pick which Page to connect. */
+async function finishFacebook() {
+  const params = new URLSearchParams(location.search), key = params.get("fb");
+  if (!key && !params.has("fb_error")) return;
+  history.replaceState(null, "", location.pathname);
+  if (!key) return toast("Chưa kết nối được với Facebook. Bạn thử lại nhé.");
+  await run(null, async () => {
+    const pending = await api("GET", "/v1/facebook/pending/" + key);
+    const nb = state.notebooks.find((n) => n.id === pending.notebook_id);
+    if (nb) { state.current = nb; store.notebook = nb.id; }
+    state.view = "channels"; render();
+    if (!pending.pages.length) return toast("Tài khoản Facebook này chưa quản lý Trang nào, hoặc bạn chưa chọn Trang khi cấp quyền.");
+    const connectPage = async (page) => {
+      await api("POST", "/v1/facebook/pending/" + key, { page_id: page.id });
+      toast("Đã kết nối Trang " + page.name); render();
+    };
+    if (pending.pages.length === 1) return connectPage(pending.pages[0]);
+    const dialog = h("dialog", {}, h("form", { method: "dialog" },
+      h("h2", {}, "Chọn Trang để kết nối"),
+      h("p", { class: "muted" }, (nb ? nb.name : "AI") + " sẽ trả lời tin nhắn gửi tới Trang bạn chọn."),
+      h("div", { class: "list" }, pending.pages.map((page) => h("button", { class: "btn", type: "button", style: "justify-content:space-between", onclick: (e) => run(e.target, async () => { await connectPage(page); dialog.close(); }) },
+        page.name, h("span", { class: "small muted" }, "Kết nối")))),
+      h("div", { class: "actions" }, h("button", { class: "btn", type: "submit" }, "Đóng"))));
+    dialog.addEventListener("close", () => dialog.remove());
+    document.body.append(dialog); dialog.showModal();
+  });
+}
+
+$("#login-form").onsubmit = (e) => {
+  e.preventDefault();
+  run($("#login-submit"), async () => {
+    let session;
+    try {
+      session = await api("POST", "/auth/login", { username: $("#username").value, password: $("#password").value });
+    } catch (err) {
+      if (err.status === 401) throw new Error("Tên đăng nhập hoặc mật khẩu không đúng.");
+      if (err.status === 429) throw new Error("Bạn nhập sai quá nhiều lần. Thử lại sau 10 phút.");
+      throw err;
+    }
+    $("#password").value = "";
+    store.token = session.token;
+    await enter();
+  });
+};
+
+async function signOut() {
+  try { await api("POST", "/auth/logout"); } catch { /* the local session is dropped either way */ }
+  store.token = ""; showLogin();
+}
+
+async function changePassword() {
+  const v = await ask({ title: "Đổi mật khẩu", ok: "Đổi mật khẩu", fields: [
+    { name: "current", label: "Mật khẩu hiện tại", type: "password" },
+    { name: "new", label: "Mật khẩu mới", type: "password", minLength: 8, hint: "Ít nhất 8 ký tự." }] });
+  if (v) await run(null, async () => { await api("POST", "/auth/password", v); toast("Đã đổi mật khẩu"); });
+}
+
+// ---------- shell ----------
+
+function go(view) { state.view = view; $("#shell").classList.remove("open"); render(); }
+function pick(nb) { state.current = nb; store.notebook = nb.id; render(); }
+
+async function createAssistant() {
+  const v = await ask({ title: "Tạo AI mới", text: "Mỗi AI có kiến thức, tính cách và kênh kết nối riêng.", ok: "Tạo",
+    fields: [{ name: "name", label: "Tên AI", placeholder: "Ví dụ: Tư vấn khách hàng" }] });
+  if (!v) return;
+  await run(null, async () => {
+    const nb = await api("POST", "/v1/notebooks", { name: v.name });
+    state.notebooks.unshift(nb); state.current = nb; store.notebook = nb.id; state.view = "settings";
+    render();
+  });
+}
+
+function drawSide() {
+  const nb = state.current, me = state.me;
+  const sw = $("#switch");
+  sw.replaceChildren(h("span", { class: "dot" }, nb ? nb.name.trim()[0].toUpperCase() : "+"),
+    h("span", { class: "grow" }, h("span", { class: "name" }, nb ? nb.name : "Tạo AI đầu tiên"), h("small", {}, me.shop)), icon("chevron"));
+  sw.onclick = () => menu(sw, [
+    ...state.notebooks.map((n) => ({ label: n.name, on: nb && n.id === nb.id, run: () => pick(n) })),
+    ...(state.notebooks.length ? ["-"] : []), { label: "Tạo AI mới", icon: "plus", run: createAssistant }]);
+
+  $("#nav").replaceChildren(...NAV.flatMap(([group, ids]) => {
+    const items = ids.filter((id) => !VIEWS[id].admin || me.is_admin);
+    if (!items.length) return [];
+    return [...(group ? [h("div", { class: "group" }, group)] : []), ...items.map((id) =>
+      h("button", { class: "nav" + (state.view === id ? " on" : ""), onclick: () => go(id) }, icon(VIEWS[id].icon), VIEWS[id].label,
+        id === "inbox" && state.waiting ? h("span", { class: "count", title: "Đang chờ nhân viên" }, state.waiting) : null))];
+  }));
+
+  const { used, limit } = me.usage;
+  $("#usage").replaceChildren(
+    h("div", { class: "row", style: "justify-content:space-between;margin-bottom:6px;color:#7c8599" }, h("span", {}, "Tin AI tháng này"), h("span", {}, `${num(used)} / ${num(limit)}`)),
+    h("div", { class: "meter" }, h("i", { style: `width:${percent(used, limit)}%` })));
+  const who = $("#who");
+  who.replaceChildren(h("span", { class: "avatar" }, me.username[0]), h("span", { class: "grow" }, h("span", { style: "display:block;color:#fff;font-weight:600" }, me.username), h("span", { class: "small", style: "color:#7c8599" }, me.is_admin ? "Quản trị viên" : me.shop)));
+  who.onclick = () => menu(who, [{ label: "Đổi mật khẩu", run: changePassword }, "-", { label: "Đăng xuất", run: signOut }]);
+}
+
+function render() {
+  clearInterval(state.timer); state.timer = null;
+  $("#burger").replaceChildren(icon("menu")); $("#burger").onclick = () => $("#shell").classList.toggle("open");
+  drawSide();
+  const view = VIEWS[state.view], nb = state.current, page = $("#page");
+  $("#bar-title").textContent = view.label;
+  page.scrollTop = 0;
+  if (view.needsAi && !nb) {
+    page.replaceChildren(h("div", { class: "wrap" }, h("div", { class: "card empty" }, h("h2", {}, "Chưa có AI nào"), h("p", {}, "Tạo AI đầu tiên để bắt đầu dạy và kết nối với khách hàng."),
+      h("div", {}, h("button", { class: "btn primary", onclick: createAssistant }, icon("plus"), "Tạo AI")))));
+    return;
+  }
+  view.render(page, nb);
+}
+
+function pageHead(title, sub, ...actions) {
+  return h("div", { class: "head" }, h("div", { class: "grow" }, h("h1", {}, title), sub ? h("p", {}, sub) : null), actions);
+}
+const personaLabel = (id) => (state.personas.find((p) => p.id === id) || {}).label || id;
+
+// ---------- overview ----------
+
+function viewOverview(page, nb) {
+  const body = h("div", { class: "stack" }, h("div", { class: "empty" }, "Đang tải…"));
+  page.replaceChildren(h("div", { class: "wrap" }, pageHead("Xin chào, " + state.me.username, state.me.shop), body));
+  Promise.all([api("GET", "/v1/overview"), nb ? api("GET", `/v1/notebooks/${nb.id}/sources`) : [], nb ? api("GET", `/v1/notebooks/${nb.id}/channels`) : []]).then(([o, sources, channels]) => {
+    if (state.view !== "overview") return;
+    state.waiting = o.waiting; state.me.usage = o.usage; drawSide();
+    const max = Math.max(1, ...o.days.map((d) => d.messages));
+    const steps = [
+      [!!nb, "Tạo AI cho shop", "Đặt tên và chọn vai trò phù hợp.", nb ? () => go("settings") : createAssistant],
+      [sources.length > 0, "Dạy AI kiến thức của shop", "Trò chuyện, dán nội dung hoặc gửi tệp bảng giá, chính sách.", () => go("train")],
+      [!!(nb && store.conversation(nb.id)), "Chat thử như một khách hàng", "Kiểm tra cách AI trả lời trước khi đưa cho khách.", () => go("test")],
+      [!!(nb && (nb.public_enabled || channels.length)), "Kết nối với khách hàng", "Bật link chat, nối Messenger hoặc tích hợp qua API.", () => go("channels")]];
+    fill(body,
+      h("div", { class: "stats" },
+        h("button", { class: "stat", onclick: () => go("inbox") }, h("b", {}, o.conversations_7d), h("span", {}, "Hội thoại trong 7 ngày")),
+        h("button", { class: "stat", onclick: () => go("inbox") }, h("b", { style: o.waiting ? "color:var(--warn)" : null }, o.waiting), h("span", {}, "Đang chờ nhân viên")),
+        h("button", { class: "stat", onclick: () => go("customers") }, h("b", {}, o.new_leads), h("span", {}, "Khách cần liên hệ")),
+        h("button", { class: "stat", onclick: () => go("customers") }, h("b", {}, o.pending_orders), h("span", {}, "Đơn chờ xác nhận"))),
+      steps.every((s) => s[0]) ? null : h("div", { class: "card" }, h("h2", {}, "Bắt đầu nhanh"),
+        h("div", { class: "steps" }, steps.map(([done, title, text, action], i) => h("button", { class: "step" + (done ? " done" : ""), onclick: action },
+          h("span", { class: "n" }, done ? "✓" : i + 1), h("span", { class: "grow" }, h("b", { style: "display:block;font-weight:620" }, title), h("span", { class: "small muted" }, text)))))),
+      h("div", { class: "card" }, h("h2", {}, "Tin nhắn của khách, 7 ngày gần đây"),
+        h("div", { class: "chart" }, o.days.map((d, i) => h("div", { class: "col" + (i === o.days.length - 1 ? " today" : "") },
+          h("b", {}, d.messages), h("i", { style: `height:${Math.round(d.messages / max * 100)}px` }),
+          h("span", {}, d.day.slice(8, 10) + "/" + d.day.slice(5, 7))))),
+        h("div", { class: "small muted" }, `Đã dùng ${num(o.usage.used)} / ${num(o.usage.limit)} tin AI của tháng này.`),
+        h("div", { class: "meter light" }, h("i", { style: `width:${percent(o.usage.used, o.usage.limit)}%` }))));
+  }, (e) => { body.replaceChildren(h("div", { class: "empty" }, e.message)); });
+}
+
+// ---------- chat building blocks ----------
+
+/** Splits an answer into the bubbles a customer would see: one per paragraph. */
+const bubbles = (text) => text.split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean);
+
+function chatSurface({ placeholder, onSend, extra }) {
+  const msgs = h("div", { class: "msgs" });
+  const input = h("textarea", { rows: 1, placeholder });
+  const sendBtn = h("button", { class: "btn primary", title: "Gửi", "aria-label": "Gửi" }, icon("send"));
+  const scroll = () => { msgs.scrollTop = msgs.scrollHeight; };
+  const node = (el) => { msgs.querySelector(".empty")?.remove(); msgs.append(el); scroll(); return el; };
+  const add = (cls, text) => node(h("div", { class: "msg " + cls }, text));
+  const send = () => run(sendBtn, async () => {
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = ""; input.style.height = "";
+    try { await onSend(text); } finally { input.focus(); }
+  });
+  input.oninput = () => { input.style.height = ""; input.style.height = Math.min(input.scrollHeight, 160) + "px"; };
+  input.onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); } };
+  sendBtn.onclick = send;
+  const composer = h("div", { class: "composer" }, h("div", { class: "row" }, extra, h("div", { class: "grow" }, input), sendBtn));
+  return { msgs, composer, input, add, node, scroll };
+}
+
+// ---------- test chat ----------
+
+function viewTest(page, nb) {
+  const web = h("input", { type: "checkbox" });
+  let known = 0, busy = false;
+  const chat = chatSurface({ placeholder: "Nhắn như một khách hàng… (Enter để gửi)", onSend: async (message) => {
+    chat.add("out", message);
+    const waiting = chat.add("in pending", "Đang soạn tin…");
+    busy = true;
+    try {
+      const reply = await api("POST", `/v1/notebooks/${nb.id}/chat`, { message, conversation_id: store.conversation(nb.id), web_search: web.checked, citation_markers: false });
+      store.setConversation(nb.id, reply.conversation_id);
+      waiting.remove(); bubbles(reply.answer).forEach((t) => chat.add("in", t));
+      known += 2;
+      const lines = [];
+      if (reply.order) lines.push(h("div", {}, h("span", { class: "badge ok" }, "Đã tạo đơn " + reply.order.order_code), " Tổng " + money(reply.order.total)));
+      if (reply.lead) lines.push(h("div", {}, h("span", { class: "badge ok" }, "Đã lưu khách cần liên hệ"), ` ${reply.lead.name} · ${reply.lead.phone}`));
+      if (reply.handoff) lines.push(h("div", {}, h("span", { class: "badge warn" }, "Chuyển cho nhân viên"), " AI ngừng trả lời hội thoại này cho tới khi được trả lại."));
+      for (const c of reply.citations || []) lines.push(h("div", {}, "Nguồn: ", c.url ? h("a", { href: c.url, target: "_blank", rel: "noopener noreferrer" }, c.title || c.url) : h("b", {}, c.title)));
+      if (lines.length) chat.node(h("div", { class: "meta" }, lines));
+    } catch (e) {
+      waiting.remove();
+      // A conversation deleted on the server cannot be continued: start over.
+      if (e.status === 404) store.setConversation(nb.id, null);
+      throw e;
+    } finally { busy = false; }
+  } });
+  // Messages the server holds and this pane has shown. Follow-ups the AI sends on its own arrive through sync().
+  const sync = async () => {
+    const id = store.conversation(nb.id);
+    if (!id || busy) return;
+    const history = await api("GET", `/v1/conversations/${id}/messages`);
+    if (busy || state.current !== nb || state.view !== "test" || history.length < known) return;
+    history.slice(known).forEach((m) => m.role === "assistant" ? bubbles(m.content).forEach((t) => chat.add("in", t)) : chat.add("out", m.content));
+    known = history.length;
+  };
+  chat.msgs.append(h("div", { class: "empty" }, "Nhắn thử như một khách hàng để xem AI trả lời thế nào."));
+  page.replaceChildren(h("div", { class: "chatpane" },
+    h("div", { class: "chathead" }, h("div", { class: "grow" }, h("h2", {}, "Chat thử với " + nb.name), h("div", { class: "small muted" }, "Vai trò: " + personaLabel(nb.persona) + ". Bạn đóng vai khách hàng.")),
+      h("label", { class: "row small muted", style: "cursor:pointer" }, web, "Cho phép tìm trên web"),
+      h("button", { class: "btn sm", onclick: () => { store.setConversation(nb.id, null); render(); } }, "Hội thoại mới")),
+    chat.msgs, chat.composer));
+  sync().catch((e) => { if (e.status === 404) store.setConversation(nb.id, null); });
+  state.timer = setInterval(() => sync().catch(() => {}), 12000);
+  chat.input.focus();
+}
+
+// ---------- teach ----------
+
+function viewTrain(page, nb) {
+  const log = state.trainLogs[nb.id] ||= [];
+  const file = h("input", { type: "file", class: "hidden", accept: ".pdf,.docx,.txt,.md,.csv,.html,.htm" });
+  const attach = h("button", { class: "btn", title: "Đính kèm tệp (PDF, Word, TXT, CSV)", "aria-label": "Đính kèm tệp", onclick: () => file.click() }, icon("clip"));
+  const CHANGE = { note_created: "Đã thêm ghi chú", note_updated: "Đã cập nhật ghi chú", source_deleted: "Đã xoá", instructions_updated: "Đã cập nhật" };
+  const show = (turn) => {
+    if (turn.file) return chat.node(h("div", { class: "meta r" }, h("span", { class: "chip" }, "✓ Đã nạp tệp: " + turn.file)));
+    if (turn.role === "user") return chat.add("out", turn.content);
+    bubbles(turn.content).forEach((t) => chat.add("in", t));
+    if (turn.changes?.length) chat.node(h("div", { class: "meta" }, turn.changes.map((c) => h("div", {}, h("span", { class: "chip" }, "✓ " + (CHANGE[c.type] || "Đã lưu") + ": " + c.title)))));
+  };
+  const chat = chatSurface({ extra: attach, placeholder: "Nói điều AI cần biết hoặc điều vừa thay đổi…", onSend: async (text) => {
+    const turn = { role: "user", content: text }; log.push(turn); show(turn);
+    const waiting = chat.add("in pending", "Đang ghi nhận…");
+    try {
+      const out = await api("POST", `/v1/notebooks/${nb.id}/train`, { messages: log.map(({ role, content }) => ({ role, content })) });
+      const reply = { role: "assistant", content: out.reply, changes: out.changes };
+      log.push(reply); waiting.remove(); show(reply);
+      if (out.changes.some((c) => c.type === "instructions_updated")) {
+        const fresh = (await api("GET", "/v1/notebooks")).find((n) => n.id === nb.id);
+        if (fresh) Object.assign(nb, fresh);
+      }
+    } catch (e) { waiting.remove(); log.splice(log.indexOf(turn), 1); throw e; }
+  } });
+  file.onchange = () => run(attach, async () => {
+    const f = file.files[0]; if (!f) return;
+    const form = new FormData(); form.append("file", f);
+    await api("POST", `/v1/notebooks/${nb.id}/sources/file`, form);
+    file.value = "";
+    const turn = { role: "user", content: `(Tôi vừa đính kèm tệp "${f.name}" vào kho kiến thức.)`, file: f.name };
+    log.push(turn); show(turn);
+    chat.node(h("div", { class: "meta" }, "AI sẽ dùng nội dung tệp sau khi xử lý xong (xem ở mục Kiến thức). Bạn có thể nhắn thêm điều cần lưu ý về tệp này."));
+  });
+  page.replaceChildren(h("div", { class: "chatpane" },
+    h("div", { class: "chathead" }, h("div", { class: "grow" }, h("h2", {}, "Dạy " + nb.name), h("div", { class: "small muted" }, "Nói cho AI biết điều cần nhớ hoặc điều vừa thay đổi. AI hỏi lại nếu chưa rõ, rồi tự cập nhật kiến thức.")),
+      h("button", { class: "btn sm", onclick: () => go("knowledge") }, "Xem kiến thức"),
+      h("button", { class: "btn sm", onclick: () => { state.trainLogs[nb.id] = []; render(); } }, "Bắt đầu lại")),
+    chat.msgs, chat.composer, file));
+  if (log.length) log.forEach(show);
+  else chat.msgs.append(h("div", { class: "empty" },
+    h("p", { style: "margin-bottom:12px" }, "Nhắn như đang dặn một nhân viên. Ví dụ:"),
+    h("div", { class: "row", style: "justify-content:center" }, ["Từ tháng sau giá tăng thêm 50.000đ", "Khách hỏi ở xa thì trả lời thế nào?", "Đừng nhắc khuyến mãi nữa"].map((t) =>
+      h("button", { class: "btn sm", onclick: () => { chat.input.value = t; chat.input.focus(); } }, t))),
+    h("p", { class: "small", style: "margin-top:12px" }, "Hoặc bấm nút kẹp giấy để gửi tệp bảng giá, chính sách.")));
+  chat.input.focus();
+}
+
+// ---------- knowledge ----------
+
+const STATUS = { processing: ["warn", "Đang xử lý"], ready: ["ok", "Sẵn sàng"], failed: ["bad", "Lỗi"] };
+
+function viewKnowledge(page, nb) {
+  const list = h("div", { class: "list" });
+  const file = h("input", { type: "file", accept: ".pdf,.docx,.txt,.md,.csv,.html,.htm" });
+  const url = h("input", { type: "url", placeholder: "https://shop.vn/bang-gia" });
+  const title = h("input", { type: "text", placeholder: "Tiêu đề, ví dụ: Bảng giá tháng 12" });
+  const text = h("textarea", { rows: 6, placeholder: "Dán nội dung: bảng giá, lịch, chính sách, câu hỏi thường gặp…" });
+  const refresh = async () => {
+    const sources = await api("GET", `/v1/notebooks/${nb.id}/sources`);
+    list.replaceChildren(...(sources.length ? sources.map((s) => {
+      const [tone, label] = STATUS[s.status] || ["warn", s.status];
+      return h("div", { class: "item" },
+        h("div", { class: "t" }, h("div", { class: "title" }, s.title),
+          h("div", { class: "row" }, h("span", { class: "badge " + tone }, label),
+            h("button", { class: "btn sm danger", onclick: (e) => run(e.target, async () => {
+              if (!(await sure("Xoá nguồn này?", `AI sẽ không còn dùng “${s.title}” để trả lời.`))) return;
+              await api("DELETE", `/v1/sources/${s.id}`); await refresh();
+            }) }, "Xoá"))),
+        h("div", { class: "small muted" }, s.status === "failed" ? s.error
+          : `${{ file: "Tệp", url: "Trang web", text: "Ghi chú" }[s.kind] || s.kind} · ${when(s.created_at)}`));
+    }) : [h("div", { class: "card empty" }, "Chưa có kiến thức nào. AI chỉ trả lời dựa trên những gì bạn dạy ở đây.")]));
+    return sources.some((s) => s.status === "processing");
+  };
+  // Ingestion runs in the background; poll until nothing is processing.
+  const watch = async () => {
+    clearInterval(state.timer);
+    if (await refresh()) state.timer = setInterval(async () => { try { if (!(await refresh())) clearInterval(state.timer); } catch { clearInterval(state.timer); } }, 2500);
+  };
+  const add = (button, action) => run(button, async () => { await action(); await watch(); });
+  const panes = {
+    text: h("div", { class: "stack" }, title, text, h("div", {}, h("button", { class: "btn primary", onclick: (e) => add(e.target, async () => {
+      await api("POST", `/v1/notebooks/${nb.id}/sources/text`, { title: title.value, text: text.value }); title.value = ""; text.value = "";
+    }) }, "Lưu ghi chú"))),
+    file: h("div", { class: "stack" }, h("div", { class: "small muted" }, "PDF, Word (.docx), HTML, TXT, MD, CSV, tối đa 25 MB. PDF dạng ảnh chụp chưa đọc được."),
+      h("div", { class: "row" }, h("div", { class: "grow" }, file), h("button", { class: "btn primary", onclick: (e) => add(e.target, async () => {
+        if (!file.files[0]) throw new Error("Chọn một tệp trước.");
+        const form = new FormData(); form.append("file", file.files[0]);
+        await api("POST", `/v1/notebooks/${nb.id}/sources/file`, form); file.value = "";
+      }) }, "Tải lên"))),
+    url: h("div", { class: "row" }, h("div", { class: "grow" }, url), h("button", { class: "btn primary", onclick: (e) => add(e.target, async () => {
+      await api("POST", `/v1/notebooks/${nb.id}/sources/url`, { url: url.value }); url.value = "";
+    }) }, "Lấy nội dung")),
+  };
+  const holder = h("div", {});
+  const tabs = h("div", { class: "tabs" });
+  const open = (id) => {
+    tabs.replaceChildren(...[["text", "Dán nội dung"], ["file", "Tải tệp lên"], ["url", "Lấy từ trang web"]].map(([k, label]) => h("button", { class: "tab" + (k === id ? " on" : ""), onclick: () => open(k) }, label)));
+    holder.replaceChildren(panes[id]);
+  };
+  open("text");
+  page.replaceChildren(h("div", { class: "wrap" },
+    pageHead("Kiến thức", "Những gì " + nb.name + " biết để trả lời khách.", h("button", { class: "btn primary", onclick: () => go("train") }, icon("teach"), "Dạy bằng trò chuyện")),
+    h("div", { class: "card" }, h("h2", {}, "Thêm kiến thức"), tabs, holder),
+    h("h2", {}, "Đã dạy"), list));
+  watch().catch((e) => toast(e.message));
+}
+
+// ---------- settings ----------
+
+function viewSettings(page, nb) {
+  const name = h("input", { type: "text", value: nb.name });
+  const instructions = h("textarea", { rows: 14, value: nb.instructions, placeholder: "Cách xưng hô, giọng điệu, điều cần ưu tiên, điều không được nói, khi nào chuyển cho nhân viên…" });
+  const minutes = h("input", { type: "number", min: 1, max: 720, value: nb.followup_minutes, style: "width:130px" });
+  const times = h("input", { type: "number", min: 0, max: 5, value: nb.followup_max, style: "width:130px" });
+  const disclose = h("input", { type: "checkbox", checked: nb.disclose_ai });
+  const resume = h("input", { type: "number", min: 0, max: 1440, value: nb.resume_minutes, style: "width:130px" });
+  let persona = nb.persona;
+  const personas = h("div", { class: "personas" });
+  const drawPersonas = () => personas.replaceChildren(...state.personas.map((p) =>
+    h("button", { class: "persona" + (p.id === persona ? " on" : ""), type: "button", onclick: () => { persona = p.id; drawPersonas(); } }, h("b", {}, p.label), h("span", {}, p.description))));
+  drawPersonas();
+  const save = h("button", { class: "btn primary", onclick: (e) => run(e.target, async () => {
+    const saved = await api("PATCH", `/v1/notebooks/${nb.id}`, { name: name.value, instructions: instructions.value, persona,
+      disclose_ai: disclose.checked, followup_minutes: Number(minutes.value), followup_max: Number(times.value), resume_minutes: Number(resume.value) });
+    Object.assign(nb, saved); toast("Đã lưu"); render();
+  }) }, "Lưu thay đổi");
+  page.replaceChildren(h("div", { class: "wrap" },
+    pageHead("Tính cách & cài đặt", "Quyết định " + nb.name + " là ai và làm việc thế nào.", save),
+    h("div", { class: "card" }, h("label", { class: "field" }, "Tên AI", name)),
+    h("div", { class: "card" }, h("h2", {}, "Vai trò"), h("div", { class: "small muted" }, "Vai trò quyết định AI ưu tiên điều gì khi trò chuyện với khách."), personas),
+    h("div", { class: "card" }, h("h2", {}, "Hướng dẫn riêng"),
+      h("div", { class: "small muted" }, "Viết như đang dặn một nhân viên mới: xưng hô, giọng điệu, việc cần làm, điều không được nói. Giá và chính sách thì dạy ở mục Kiến thức."),
+      instructions,
+      h("div", {}, h("button", { class: "btn sm", onclick: (e) => run(e.target, async () => {
+        if (instructions.value.trim() && !(await sure("Thay bằng mẫu có sẵn?", "Nội dung hiện tại trong ô sẽ bị thay thế.", "Thay"))) return;
+        instructions.value = await api("GET", "/v1/instruction-template");
+      }) }, "Dùng mẫu có sẵn"))),
+    h("div", { class: "card" }, h("h2", {}, "Nhắn lại khi khách im lặng"),
+      h("div", { class: "small muted" }, "Nếu khách không trả lời tin cuối của AI, AI tự nhắn một câu hỏi lại. Chỉ gửi từ 8h đến 21h, và dừng khi khách đã chốt, đã từ chối hoặc đã chuyển cho nhân viên."),
+      h("div", { class: "row" }, h("label", { class: "field" }, "Sau bao nhiêu phút", minutes), h("label", { class: "field" }, "Tối đa mấy lần (0 = tắt)", times))),
+    h("div", { class: "card" }, h("h2", {}, "Khi nhân viên vào trả lời"),
+      h("div", { class: "small muted" }, "AI tự dừng ở hội thoại mà nhân viên đã tiếp quản hoặc đã trả lời (trong mục Hội thoại, hoặc trực tiếp từ hộp thư của Trang Facebook). Nếu sau đó khách nhắn mà nhân viên chưa trả lời, AI tự trả lời tiếp sau số phút dưới đây."),
+      h("div", { class: "row" }, h("label", { class: "field" }, "AI trả lời tiếp sau bao nhiêu phút (0 = không tự tiếp tục)", resume))),
+    h("div", { class: "card" }, h("h2", {}, "Tự giới thiệu là AI"),
+      h("label", { class: "toggle" }, disclose, h("span", {}, "Tự giới thiệu là trợ lý AI ở tin nhắn đầu tiên",
+        h("div", { class: "small muted" }, "Mặc định tắt: AI chào và trả lời như một nhân viên, không nhắc gì tới AI. Chỉ khi khách hỏi thẳng có phải người thật không thì AI mới nói thật trong một câu ngắn rồi tư vấn tiếp.")))),
+    h("div", { class: "card" }, h("h2", {}, "Xoá AI"), h("div", { class: "small muted" }, "Xoá AI cùng toàn bộ kiến thức, hội thoại, khách và đơn hàng của nó. Không thể hoàn tác."),
+      h("div", {}, h("button", { class: "btn danger", onclick: (e) => run(e.target, async () => {
+        if (!(await sure(`Xoá “${nb.name}”?`, "Toàn bộ dữ liệu của AI này sẽ bị xoá vĩnh viễn."))) return;
+        await api("DELETE", `/v1/notebooks/${nb.id}`);
+        state.notebooks = state.notebooks.filter((x) => x.id !== nb.id); state.current = state.notebooks[0] || null; state.view = "overview";
+        render();
+      }) }, "Xoá AI này")))));
+}
+
+// ---------- inbox ----------
+
+function channelOf(c) {
+  const id = c.external_id || "";
+  if (id.startsWith("messenger:")) return "Messenger";
+  if (id.startsWith("web:")) return "Link chat";
+  return id ? "API" : "Chat thử";
+}
+
+function viewInbox(page, nb) {
+  const threads = h("div", { class: "threads" });
+  const head = h("div", { class: "chathead" });
+  const reader = h("div", { class: "reader chatpane" }, h("div", { class: "empty", style: "margin:auto" }, "Chọn một hội thoại để xem."));
+  const box = h("div", { class: "inbox" }, threads, reader);
+  let items = [], open = null, shown = 0, chat = null;
+  const title = (c) => c.customer_name || "Khách " + ((c.external_id || c.id).split(":").pop().slice(0, 6));
+
+  const drawList = () => threads.replaceChildren(...(items.length ? items.map((c) =>
+    h("button", { class: "thread" + (open === c.id ? " on" : ""), onclick: () => openThread(c.id) },
+      h("div", { class: "t" }, h("b", {}, title(c)), c.handoff_at ? h("span", { class: "badge warn" }, "Chờ nhân viên") : null, h("time", {}, ago(c.last_at))),
+      h("p", {}, (c.last_role === "assistant" ? "Shop: " : "") + c.last_message),
+      h("div", {}, h("span", { class: "badge plain" }, channelOf(c)))))
+    : [h("div", { class: "empty" }, "Chưa có hội thoại nào. Hội thoại từ mọi kênh sẽ hiện ở đây.")]));
+
+  const drawThread = async () => {
+    const c = items.find((x) => x.id === open);
+    if (!c || !chat) return;
+    const id = open, messages = await api("GET", `/v1/conversations/${id}/messages`);
+    if (open !== id) return;
+    head.replaceChildren(
+      h("button", { class: "btn ghost sm back", "aria-label": "Quay lại", onclick: () => { open = null; chat = null; box.classList.remove("reading"); drawList(); } }, icon("back")),
+      h("div", { class: "grow" }, h("h2", {}, title(c)), h("div", { class: "small muted" }, channelOf(c) + (c.handoff_at ? " · nhân viên đang phụ trách" : " · AI đang trả lời"))),
+      c.handoff_at
+        ? h("button", { class: "btn sm primary", onclick: (e) => run(e.target, async () => { await api("POST", `/v1/conversations/${c.id}/resume`); await load(); }) }, "Trả lại cho AI")
+        : h("button", { class: "btn sm", onclick: (e) => run(e.target, async () => { await api("POST", `/v1/conversations/${c.id}/handoff`); await load(); }) }, "Tiếp quản"));
+    messages.slice(shown).forEach((m) => {
+      if (m.role === "user") return chat.add("in", m.content);
+      chat.node(h("div", { class: "tag r" }, m.sender === "staff" ? "Nhân viên" : "AI"));
+      bubbles(m.content).forEach((t) => chat.add(m.sender === "staff" ? "staff" : "out", t));
+    });
+    shown = messages.length;
+  };
+  const load = async () => {
+    items = await api("GET", `/v1/notebooks/${nb.id}/conversations`);
+    const waiting = items.filter((c) => c.handoff_at).length;
+    if (waiting !== state.waiting) { state.waiting = waiting; drawSide(); }
+    drawList();
+    await drawThread();
+  };
+  const openThread = (id) => {
+    open = id; shown = 0;
+    chat = chatSurface({ placeholder: "Trả lời khách với tư cách nhân viên…", onSend: async (text) => {
+      const out = await api("POST", `/v1/conversations/${id}/reply`, { text });
+      if (!out.delivered) toast("Đã lưu, nhưng chưa gửi được tới khách qua Messenger.");
+      await load();
+    } });
+    head.replaceChildren();
+    reader.replaceChildren(head, chat.msgs, chat.composer);
+    box.classList.add("reading"); drawList();
+    run(null, drawThread);
+  };
+
+  page.replaceChildren(box);
+  load().catch((e) => toast(e.message));
+  state.timer = setInterval(() => load().catch(() => {}), 10000);
+}
+
+// ---------- customers ----------
+
+function viewCustomers(page, nb) {
+  const list = h("div", { class: "list" });
+  const tabs = h("div", { class: "tabs" });
+  const LEAD = { new: "Mới", contacted: "Đã liên hệ", done: "Hoàn tất" };
+  const ORDER = { pending: "Chờ xác nhận", confirmed: "Đã xác nhận", cancelled: "Đã huỷ" };
+  const statusSelect = (map, value, onchange) => h("select", { style: "width:auto;padding:4px 8px", "aria-label": "Trạng thái", onchange: (e) => run(e.target, async () => { await onchange(e.target.value); toast("Đã cập nhật"); }) },
+    Object.entries(map).map(([k, label]) => h("option", { value: k, selected: k === value }, label)));
+  const show = async (tab) => {
+    tabs.replaceChildren(...[["leads", "Khách cần liên hệ"], ["orders", "Đơn hàng"]].map(([k, label]) => h("button", { class: "tab" + (k === tab ? " on" : ""), onclick: () => show(k) }, label)));
+    list.replaceChildren(h("div", { class: "empty" }, "Đang tải…"));
+    try {
+      if (tab === "leads") {
+        const leads = await api("GET", `/v1/notebooks/${nb.id}/leads`);
+        list.replaceChildren(...(leads.length ? leads.map((l) => h("div", { class: "item" },
+          h("div", { class: "t" }, h("div", { class: "title" }, l.name + " · ", h("a", { href: "tel:" + l.phone }, l.phone)),
+            statusSelect(LEAD, l.status, (status) => api("PATCH", `/v1/leads/${l.id}`, { status }))),
+          l.interest ? h("div", {}, l.interest) : null,
+          l.note ? h("div", { class: "small muted" }, "Ghi chú: " + l.note) : null,
+          h("div", { class: "small muted" }, when(l.created_at))))
+          : [h("div", { class: "card empty" }, "Chưa có khách nào để lại thông tin. Khi khách cho tên và số điện thoại, AI lưu vào đây để nhân viên liên hệ.")]));
+      } else {
+        const orders = await api("GET", `/v1/notebooks/${nb.id}/orders`);
+        list.replaceChildren(...(orders.length ? orders.map((o) => h("div", { class: "item" },
+          h("div", { class: "t" }, h("div", { class: "title" }, `${o.code} · ${money(o.total)}`),
+            statusSelect(ORDER, o.status, (status) => api("PATCH", `/v1/orders/${o.id}`, { status }))),
+          h("div", {}, o.items.map((i) => `${i.quantity} × ${i.name} (${money(i.unit_price)})`).join(", ")),
+          h("div", { class: "small" }, `${o.recipient_name} · ${o.phone} · ${o.address}`),
+          h("div", { class: "small muted" }, `Phí giao: ${money(o.shipping_fee)} · ${o.payment_method || "chưa rõ thanh toán"} · ${when(o.created_at)}`),
+          o.note ? h("div", { class: "small muted" }, "Ghi chú: " + o.note) : null))
+          : [h("div", { class: "card empty" }, "Chưa có đơn nào. Đơn xuất hiện ở đây khi khách xác nhận đặt hàng trong chat.")]));
+      }
+    } catch (e) { list.replaceChildren(h("div", { class: "empty" }, e.message)); }
+  };
+  page.replaceChildren(h("div", { class: "wrap" }, pageHead("Khách & đơn hàng", "Những gì " + nb.name + " ghi nhận được từ các cuộc trò chuyện."), tabs, list));
+  show(nb.persona === "lead" ? "leads" : "orders");
+}
+
+// ---------- channels ----------
+
+function viewChannels(page, nb) {
+  const linkCard = h("div", { class: "card" });
+  const drawLink = () => {
+    const on = nb.public_enabled, link = nb.public_token ? location.origin + "/c/" + nb.public_token : null;
+    const set = (body) => async () => { Object.assign(nb, await api("POST", `/v1/notebooks/${nb.id}/public-link`, body)); drawLink(); };
+    const sw = h("input", { type: "checkbox", checked: on, "aria-label": "Bật link chat công khai", onchange: (e) => run(e.target, async () => {
+      try { await set({ enabled: e.target.checked })(); toast(nb.public_enabled ? "Đã bật link chat" : "Đã tắt link chat"); }
+      catch (err) { drawLink(); throw err; }
+    }) });
+    fill(linkCard,
+      h("div", { class: "row", style: "flex-wrap:nowrap;align-items:flex-start" },
+        h("div", { class: "grow" }, h("h2", {}, "Link chat công khai"),
+          h("div", { class: "small muted", style: "margin-top:4px" }, "Trang chat riêng của AI này. Ai có link cũng nhắn được mà không cần tài khoản: gắn vào website, bio, mã QR hoặc gửi cho người cần thử.")),
+        h("label", { class: "switchbox" }, sw, h("i"), h("span", { class: "small" }, on ? "Đang bật" : "Đang tắt"))),
+      link ? h("div", { class: "row" + (on ? "" : " off") },
+        h("input", { class: "grow mono", type: "text", readOnly: true, value: link, disabled: !on, onclick: (e) => e.target.select() }),
+        h("button", { class: "btn", disabled: !on, onclick: () => copy(link, "Đã sao chép link") }, "Sao chép"),
+        on ? h("a", { class: "btn", href: link, target: "_blank", rel: "noopener" }, "Mở thử") : null) : null,
+      link
+        ? h("div", { class: "row small muted", style: "justify-content:space-between" },
+            h("span", {}, on ? "Khách nhắn qua link này sẽ hiện trong mục Hội thoại." : "Link đang tắt: người mở link sẽ thấy thông báo ngừng hoạt động. Bật lại vẫn dùng link cũ."),
+            h("button", { class: "btn ghost sm", onclick: (e) => run(e.target, async () => {
+              if (!(await sure("Tạo link mới?", "Link hiện tại sẽ ngừng hoạt động vĩnh viễn. Dùng khi link cũ bị chia sẻ nhầm chỗ.", "Tạo link mới"))) return;
+              await set({ enabled: on, regenerate: true })(); toast("Đã tạo link mới");
+            }) }, "Tạo link mới"))
+        : h("div", { class: "small muted" }, "Bật công tắc để tạo link."));
+  };
+  drawLink();
+
+  const pages = h("div", { class: "list" });
+  const pageId = h("input", { type: "text", placeholder: "Ví dụ 123456789012345", inputMode: "numeric" });
+  const token = h("input", { type: "password", autocomplete: "off" });
+  const loadPages = async () => {
+    const channels = await api("GET", `/v1/notebooks/${nb.id}/channels`);
+    pages.replaceChildren(...channels.map((c) => h("div", { class: "line" },
+      h("span", { class: "badge ok" }, "Đang hoạt động"), h("span", { class: "grow" }, h("b", {}, c.name || "Trang " + c.external_id), c.name ? h("span", { class: "small muted" }, " · ID " + c.external_id) : null),
+      h("button", { class: "btn sm danger", onclick: (e) => run(e.target, async () => {
+        if (!(await sure("Ngắt kết nối Trang này?", "AI ngừng trả lời tin nhắn của Trang và Halocom AI thôi nhận tin nhắn từ Facebook. Hội thoại cũ vẫn được giữ.", "Ngắt kết nối"))) return;
+        await api("DELETE", `/v1/channels/${c.id}`); await loadPages();
+      }) }, "Ngắt kết nối"))));
+  };
+  const webhook = location.origin + "/webhooks/messenger";
+  const messengerCard = h("div", { class: "card" });
+  const manual = h("details", { class: "small" }, h("summary", {}, "Nhập ID Trang và token thủ công (nâng cao)"),
+    h("div", { class: "row", style: "align-items:flex-end;margin-top:10px" }, h("label", { class: "field grow" }, "ID của Trang", pageId), h("label", { class: "field grow" }, "Page Access Token", token),
+      h("button", { class: "btn", onclick: (e) => run(e.target, async () => {
+        await api("POST", `/v1/notebooks/${nb.id}/channels/messenger`, { page_id: pageId.value, page_access_token: token.value });
+        pageId.value = ""; token.value = ""; toast("Đã kết nối"); await loadPages();
+      }) }, "Kết nối")));
+  const drawMessenger = (oauth) => fill(messengerCard,
+    h("h2", {}, "Facebook Messenger"),
+    h("div", { class: "small muted" }, "AI tự trả lời tin nhắn gửi tới Trang, tự nhắn lại khi khách im lặng, và dừng khi nhân viên tiếp quản."),
+    pages,
+    oauth
+      ? h("div", { class: "row" },
+          h("button", { class: "btn fb", onclick: (e) => run(e.target, async () => {
+            location.href = (await api("POST", `/v1/notebooks/${nb.id}/channels/facebook/start`)).url;
+          }) }, "Kết nối bằng Facebook"),
+          h("span", { class: "small muted grow" }, "Đăng nhập Facebook, chọn Trang bạn quản lý là xong. Halocom AI chỉ xin quyền đọc và trả lời tin nhắn của Trang."))
+      : h("div", { class: "small", style: "background:var(--warn-soft);border-radius:10px;padding:10px 12px" },
+          state.me.is_admin
+            ? "Chưa bật kết nối một chạm: thêm FB_APP_ID và FB_APP_SECRET của ứng dụng Facebook vào tệp .env rồi khởi động lại. Trên Meta, khai báo webhook " + webhook + " và Redirect URI " + location.origin + "/oauth/facebook/callback."
+            : "Kết nối bằng một nút bấm chưa sẵn sàng. Liên hệ quản trị viên Halocom AI để được kết nối Trang."),
+    oauth && !state.me.is_admin ? null : manual);
+  drawMessenger(false);
+  api("GET", "/v1/facebook/config").then((c) => drawMessenger(c.enabled), () => {});
+
+  const keys = h("div", { class: "list" });
+  const newKey = h("div", {});
+  const loadKeys = async () => {
+    const list = await api("GET", "/v1/api-keys");
+    keys.replaceChildren(...list.map((k) => h("div", { class: "line" },
+      h("span", { class: "grow" }, h("b", {}, k.name), " ", h("span", { class: "mono muted" }, k.hint || "pk_…")), h("span", { class: "small muted" }, when(k.created_at)),
+      h("button", { class: "btn sm danger", onclick: (e) => run(e.target, async () => {
+        if (!(await sure("Thu hồi khoá này?", "Hệ thống đang dùng khoá này sẽ không gọi được API nữa.", "Thu hồi"))) return;
+        await api("DELETE", `/v1/api-keys/${k.id}`); await loadKeys();
+      }) }, "Thu hồi"))));
+  };
+  const example = `curl -X POST ${location.origin}/v1/notebooks/${nb.id}/chat \\
+  -H "Authorization: Bearer pk_..." -H "content-type: application/json" \\
+  -d '{"message": "Cho mình hỏi giá ạ", "external_id": "khach-123", "citation_markers": false}'`;
+
+  page.replaceChildren(h("div", { class: "wrap" },
+    pageHead("Kênh kết nối", "Nơi khách hàng trò chuyện với " + nb.name + "."),
+    linkCard,
+    messengerCard,
+    h("div", { class: "card" }, h("h2", {}, "API cho hệ thống khác"),
+      h("div", { class: "small muted" }, "Dùng khi bạn muốn nối AI vào Zalo OA, website, CRM hoặc phần mềm riêng. Khoá API dùng chung cho mọi AI của shop."),
+      keys, newKey,
+      h("div", {}, h("button", { class: "btn", onclick: async () => {
+        const v = await ask({ title: "Tạo khoá API", ok: "Tạo khoá", fields: [{ name: "name", label: "Tên gợi nhớ", placeholder: "Ví dụ: Website" }] });
+        if (!v) return;
+        await run(null, async () => {
+          const k = await api("POST", "/v1/api-keys", v);
+          newKey.replaceChildren(h("div", { class: "stack", style: "gap:6px;background:var(--warn-soft);border-radius:10px;padding:12px" },
+            h("b", {}, "Sao chép khoá ngay, khoá chỉ hiện một lần:"),
+            h("div", { class: "row" }, h("input", { class: "grow mono", type: "text", readOnly: true, value: k.api_key, onclick: (e) => e.target.select() }), h("button", { class: "btn", onclick: () => copy(k.api_key) }, "Sao chép"))));
+          await loadKeys();
+        });
+      } }, icon("plus"), "Tạo khoá API")),
+      h("details", { class: "small" }, h("summary", {}, "Ví dụ gọi API"),
+        h("div", { class: "stack", style: "margin-top:10px;gap:8px" }, h("pre", {}, example),
+          h("div", { class: "muted" }, "Truyền external_id là mã khách hàng bên bạn để mỗi khách luôn tiếp tục đúng hội thoại của mình. Kết quả có answer (các đoạn cách nhau bằng dòng trống nên gửi thành từng tin riêng), handoff, order và lead."))))));
+  loadPages().catch((e) => toast(e.message)); loadKeys().catch((e) => toast(e.message));
+}
+
+// ---------- admin ----------
+
+function viewAdmin(page) {
+  const body = h("tbody", {});
+  const ALPHABET = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const randomPassword = () => Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => ALPHABET[b % ALPHABET.length]).join("");
+  const patch = (t, body) => run(null, async () => { await api("PATCH", `/admin/tenants/${t.id}`, body); await load(); });
+  const actions = (t) => [
+    { label: "Đổi tên shop", run: async () => { const v = await ask({ title: "Đổi tên shop", fields: [{ name: "name", label: "Tên shop", value: t.name }] }); if (v) await patch(t, v); } },
+    { label: "Đổi hạn mức tin nhắn", run: async () => { const v = await ask({ title: "Hạn mức tin AI mỗi tháng", text: t.name, fields: [{ name: "limit", label: "Số tin AI mỗi tháng", type: "number", min: 0, max: 10000000, value: t.monthly_message_limit }] }); if (v) await patch(t, { monthly_message_limit: Number(v.limit) }); } },
+    { label: "Thêm tài khoản", run: async () => {
+      const v = await ask({ title: "Thêm tài khoản cho " + t.name, ok: "Tạo", fields: [{ name: "username", label: "Tên đăng nhập" }, { name: "password", label: "Mật khẩu", value: randomPassword(), minLength: 8, hint: "Ghi lại để gửi cho người dùng." }] });
+      if (v) await run(null, async () => { await api("POST", "/admin/users", { ...v, tenant_id: t.id }); toast(`Đã tạo tài khoản ${v.username} / ${v.password}`); await load(); });
+    } },
+    ...t.users.map((u) => ({ label: "Đặt lại mật khẩu: " + u, run: async () => {
+      const v = await ask({ title: "Đặt lại mật khẩu cho " + u, ok: "Đặt lại", fields: [{ name: "password", label: "Mật khẩu mới", value: randomPassword(), minLength: 8, hint: "Ghi lại để gửi cho người dùng. Tài khoản sẽ bị đăng xuất ở mọi nơi." }] });
+      if (v) await run(null, async () => { await api("POST", `/admin/users/${encodeURIComponent(u)}/password`, v); copy(v.password, "Đã đặt lại và sao chép mật khẩu mới"); });
+    } })),
+    "-",
+    t.status === "active"
+      ? { label: "Tạm khoá shop", run: async () => { if (await sure("Tạm khoá " + t.name + "?", "Người dùng của shop không đăng nhập được và AI ngừng trả lời trên mọi kênh.", "Tạm khoá")) await patch(t, { status: "suspended" }); } }
+      : { label: "Mở khoá shop", run: () => patch(t, { status: "active" }) },
+    { label: "Xoá shop", run: async () => { if (await sure("Xoá " + t.name + "?", "Toàn bộ AI, kiến thức, hội thoại và tài khoản của shop sẽ bị xoá vĩnh viễn.")) await run(null, async () => { await api("DELETE", `/admin/tenants/${t.id}`); await load(); }); } }];
+  const load = async () => {
+    const tenants = await api("GET", "/admin/tenants");
+    body.replaceChildren(...tenants.map((t) => {
+      const more = h("button", { class: "btn sm" }, "Thao tác");
+      more.onclick = () => menu(more, actions(t));
+      return h("tr", {},
+        h("td", {}, h("b", {}, t.name), h("div", { class: "small muted" }, t.users.join(", ") || "chưa có tài khoản")),
+        h("td", {}, h("span", { class: "badge " + (t.status === "active" ? "ok" : "bad") }, t.status === "active" ? "Hoạt động" : "Tạm khoá")),
+        h("td", {}, `${num(t.used)} / ${num(t.monthly_message_limit)}`, h("div", { class: "meter light", style: "margin-top:5px;width:120px" }, h("i", { style: `width:${percent(t.used, t.monthly_message_limit)}%` }))),
+        h("td", {}, t.assistants), h("td", {}, t.conversations), h("td", { class: "small muted" }, new Date(t.created_at).toLocaleDateString("vi-VN")),
+        h("td", { style: "text-align:right" }, more));
+    }));
+  };
+  const create = h("button", { class: "btn primary", onclick: async () => {
+    const v = await ask({ title: "Tạo shop mới", ok: "Tạo shop", fields: [
+      { name: "shop", label: "Tên shop", placeholder: "Ví dụ: Trung tâm Anh ngữ ABC" },
+      { name: "username", label: "Tên đăng nhập", placeholder: "abc", hint: "3–32 ký tự: chữ không dấu, số, dấu chấm hoặc gạch." },
+      { name: "password", label: "Mật khẩu", value: randomPassword(), minLength: 8, hint: "Ghi lại để gửi cho chủ shop." }] });
+    if (v) await run(null, async () => { await api("POST", "/admin/users", v); toast(`Đã tạo shop. Tài khoản: ${v.username} / ${v.password}`); await load(); });
+  } }, icon("plus"), "Tạo shop");
+  page.replaceChildren(h("div", { class: "wrap", style: "max-width:1080px" },
+    pageHead("Quản lý shop", "Mọi shop trên Halocom AI: tài khoản, hạn mức và trạng thái.", create),
+    h("div", { class: "card tablecard" }, h("table", {}, h("thead", {}, h("tr", {}, ["Shop", "Trạng thái", "Tin AI tháng này", "AI", "Hội thoại", "Ngày tạo", ""].map((t) => h("th", {}, t)))), body))));
+  load().catch((e) => toast(e.message));
+}
+
+// ---------- start ----------
+
+store.token ? enter() : showLogin();
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+use std::env;
+
+/// Must match `vector(1024)` in migrations/0001_init.sql.
+pub const EMBED_DIM: usize = 1024;
+
+pub struct Config {
+    pub database_url: String,
+    pub bind_addr: String,
+    pub admin_token: String,
+    pub anthropic_api_key: String,
+    pub llm_model: String,
+    pub llm_effort: String,
+    pub embed_provider: String,
+    pub embed_base_url: String,
+    pub embed_model: String,
+    pub embed_api_key: String,
+    /// App ID of the platform's Facebook App; with the secret it enables "Connect with Facebook".
+    pub fb_app_id: String,
+    pub fb_app_secret: String,
+    /// Public address of this server (https://...), for OAuth redirects. Empty: taken from the request.
+    pub public_url: String,
+    /// Shown on the privacy, terms and data-deletion pages.
+    pub contact_email: String,
+    pub fb_verify_token: String,
+    pub fb_graph_url: String,
+    /// Follow-ups go out only between these hours, Vietnam time (from inclusive, until exclusive).
+    pub followup_from_hour: u32,
+    pub followup_until_hour: u32,
+    /// Seconds to wait after a Messenger message for the customer to finish typing the rest.
+    pub reply_wait_seconds: u64,
+}
+
+fn var(name: &str, default: &str) -> String {
+    env::var(name)
+        .ok()
+        .filter(|v| !v.trim().is_empty())
+        .unwrap_or_else(|| default.to_string())
+}
+
+impl Config {
+    pub fn from_env() -> anyhow::Result<Self> {
+        let admin_token = var("ADMIN_TOKEN", "");
+        anyhow::ensure!(!admin_token.is_empty(), "ADMIN_TOKEN must be set");
+        let database_url = var("DATABASE_URL", "");
+        anyhow::ensure!(!database_url.is_empty(), "DATABASE_URL must be set");
+        Ok(Self {
+            database_url,
+            bind_addr: var("BIND_ADDR", "0.0.0.0:8787"),
+            admin_token,
+            anthropic_api_key: var("ANTHROPIC_API_KEY", ""),
+            llm_model: var("LLM_MODEL", "claude-opus-5-5"),
+            llm_effort: var("LLM_EFFORT", "low"),
+            embed_provider: var("EMBED_PROVIDER", "voyage"),
+            embed_base_url: var("EMBED_BASE_URL", "https://api.voyageai.com/v1"),
+            embed_model: var("EMBED_MODEL", "voyage-3.5"),
+            embed_api_key: var("EMBED_API_KEY", ""),
+            fb_app_id: var("FB_APP_ID", ""),
+            fb_app_secret: var("FB_APP_SECRET", ""),
+            public_url: var("PUBLIC_URL", ""),
+            contact_email: var("CONTACT_EMAIL", ""),
+            fb_verify_token: var("FB_VERIFY_TOKEN", ""),
+            fb_graph_url: var("FB_GRAPH_URL", "https://graph.facebook.com"),
+            followup_from_hour: var("FOLLOWUP_FROM_HOUR", "8").parse().unwrap_or(8),
+            followup_until_hour: var("FOLLOWUP_UNTIL_HOUR", "21").parse().unwrap_or(21),
+            reply_wait_seconds: var("REPLY_WAIT_SECONDS", "6").parse().unwrap_or(6),
+        })
+    }
+}
