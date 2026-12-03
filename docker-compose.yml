@@ -1,5 +1,6 @@
 services:
   db:
+    restart: unless-stopped
     image: pgvector/pgvector:pg17
     environment:
       POSTGRES_USER: pancake
@@ -16,6 +17,7 @@ services:
       retries: 20
 
   app:
+    restart: unless-stopped
     build: .
     env_file: .env
     environment:
