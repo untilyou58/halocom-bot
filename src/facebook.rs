@@ -86,8 +86,13 @@ async fn start(
         .append_pair("client_id", &state.cfg.fb_app_id)
         .append_pair("redirect_uri", &redirect_uri)
         .append_pair("state", &key)
-        .append_pair("scope", SCOPES)
         .append_pair("response_type", "code");
+    // Apps with Facebook Login for Business take the permissions from a configuration.
+    if state.cfg.fb_login_config_id.is_empty() {
+        url.query_pairs_mut().append_pair("scope", SCOPES);
+    } else {
+        url.query_pairs_mut().append_pair("config_id", &state.cfg.fb_login_config_id);
+    }
 
     let mut logins = state.fb_logins.lock().unwrap();
     logins.retain(|_, p| p.started.elapsed() < PENDING_TTL);

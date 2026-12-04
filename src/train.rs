@@ -56,14 +56,20 @@ should remain along with the change.
 - After saving, tell the owner in one or two sentences what you changed, so they can check \
 it. If they taught you something that contradicts an existing note and you can't tell which \
 is right, ask instead of guessing.
-- Files the owner attaches are added to the knowledge base directly; you will see them in \
-the list of sources by title but cannot read or edit their content. If a fact in a file is \
-out of date, say that the file should be replaced, and offer to save the correct fact as a \
-note.";
+- Files and web pages the owner adds go into the knowledge base directly. Once processed \
+you can read their text like a note, and save_note with their source_id replaces them with \
+a corrected note. A source shown without text is still being processed or too long to show: \
+if a fact in it is out of date, say so and offer to save the correct fact as a note.";
 
 pub fn router() -> Router<AppState> {
-    Router::new().route("/v1/notebooks/{id}/train", post(train))
+    Router::new()
+        .route("/v1/notebooks/{id}/train", post(train).get(history))
+        .route("/v1/notebooks/{id}/train/reset", post(reset))
+        .route("/v1/notebooks/{id}/train/file", post(file_note))
 }
+
+/// Turns of the teaching chat shown to the owner when they open it.
+const HISTORY_LIMIT: i64 = 300;
 
 #[derive(Deserialize)]
 struct Turn {
@@ -73,8 +79,93 @@ struct Turn {
 
 #[derive(Deserialize)]
 struct TrainRequest {
-    /// The whole trainer conversation so far, ending with the owner's message.
-    messages: Vec<Turn>,
+    /// The owner's new message; earlier turns come from the saved history.
+    message: Option<String>,
+    /// Older clients send the whole conversation instead, ending with the owner's message.
+    messages: Option<Vec<Turn>>,
+}
+
+async fn require_notebook(state: &AppState, tenant: &Tenant, id: Uuid) -> Result<(), AppError> {
+    let owned: Option<(Uuid,)> = sqlx::query_as("SELECT id FROM notebooks WHERE id = $1 AND tenant_id = $2")
+        .bind(id)
+        .bind(tenant.id)
+        .fetch_optional(&state.db)
+        .await?;
+    owned.map(|_| ()).ok_or(AppError::NotFound)
+}
+
+/// The saved teaching chat, oldest first, including "start over" markers.
+async fn history(State(state): State<AppState>, tenant: Tenant, Path(id): Path<Uuid>) -> Result<Json<Value>, AppError> {
+    require_notebook(&state, &tenant, id).await?;
+    let mut rows: Vec<(String, String, Value, chrono::DateTime<chrono::Utc>)> = sqlx::query_as(
+        "SELECT role, content, changes, created_at FROM train_messages WHERE notebook_id = $1 ORDER BY id DESC LIMIT $2",
+    )
+    .bind(id)
+    .bind(HISTORY_LIMIT)
+    .fetch_all(&state.db)
+    .await?;
+    rows.reverse();
+    Ok(Json(json!(rows
+        .into_iter()
+        .map(|(role, content, changes, at)| json!({ "role": role, "content": content, "changes": changes, "created_at": at }))
+        .collect::<Vec<_>>())))
+}
+
+/// "Start over": the trainer forgets the chat so far, the owner can still read it.
+async fn reset(State(state): State<AppState>, tenant: Tenant, Path(id): Path<Uuid>) -> Result<axum::http::StatusCode, AppError> {
+    require_notebook(&state, &tenant, id).await?;
+    sqlx::query("INSERT INTO train_messages (tenant_id, notebook_id, role) VALUES ($1, $2, 'reset')")
+        .bind(tenant.id)
+        .bind(id)
+        .execute(&state.db)
+        .await?;
+    Ok(axum::http::StatusCode::NO_CONTENT)
+}
+
+#[derive(Deserialize)]
+struct FileNote {
+    name: String,
+}
+
+/// Records in the teaching chat that the owner attached a file, so the trainer knows about it.
+async fn file_note(
+    State(state): State<AppState>,
+    tenant: Tenant,
+    Path(id): Path<Uuid>,
+    Json(body): Json<FileNote>,
+) -> Result<axum::http::StatusCode, AppError> {
+    require_notebook(&state, &tenant, id).await?;
+    let name: String = body.name.trim().chars().take(200).collect();
+    sqlx::query(
+        "INSERT INTO train_messages (tenant_id, notebook_id, role, content, changes) VALUES ($1, $2, 'user', $3, $4)",
+    )
+    .bind(tenant.id)
+    .bind(id)
+    .bind(format!("(Tôi vừa đính kèm tệp \"{name}\" vào kho kiến thức.)"))
+    .bind(json!([{ "type": "file_added", "title": name }]))
+    .execute(&state.db)
+    .await?;
+    Ok(axum::http::StatusCode::NO_CONTENT)
+}
+
+/// The turns since the last "start over", as the trainer should see them.
+async fn saved_turns(state: &AppState, notebook_id: Uuid) -> Result<Vec<Turn>, AppError> {
+    let mut rows: Vec<(String, String)> = sqlx::query_as(
+        "SELECT role, content FROM train_messages
+         WHERE notebook_id = $1
+           AND id > COALESCE((SELECT max(id) FROM train_messages WHERE notebook_id = $1 AND role = 'reset'), 0)
+         ORDER BY id DESC LIMIT $2",
+    )
+    .bind(notebook_id)
+    .bind(MAX_TURNS as i64 - 1)
+    .fetch_all(&state.db)
+    .await?;
+    rows.reverse();
+    // The API needs the conversation to open with the owner.
+    while rows.first().is_some_and(|(role, _)| role != "user") {
+        rows.remove(0);
+    }
+    Ok(rows.into_iter().map(|(role, content)| Turn { role, content }).collect())
 }
 
 fn tools() -> Value {
@@ -143,13 +234,14 @@ async fn snapshot(state: &AppState, notebook_id: Uuid) -> Result<String, AppErro
     }
     let mut budget = NOTES_BUDGET_CHARS;
     for (id, kind, title, content) in sources {
-        match content.filter(|_| kind == "text") {
+        let tag = if kind == "text" { "note" } else { kind.as_str() };
+        match content {
             Some(text) if text.chars().count() <= budget => {
                 budget -= text.chars().count();
-                out.push_str(&format!("<note source_id=\"{id}\" title=\"{title}\">\n{text}\n</note>\n"));
+                out.push_str(&format!("<{tag} source_id=\"{id}\" title=\"{title}\">\n{text}\n</{tag}>\n"));
             }
-            Some(_) => out.push_str(&format!("<note source_id=\"{id}\" title=\"{title}\" content=\"too long to show\"/>\n")),
-            None => out.push_str(&format!("<{kind} source_id=\"{id}\" title=\"{title}\"/>\n")),
+            Some(_) => out.push_str(&format!("<{tag} source_id=\"{id}\" title=\"{title}\" content=\"too long to show\"/>\n")),
+            None => out.push_str(&format!("<{tag} source_id=\"{id}\" title=\"{title}\"/>\n")),
         }
     }
     Ok(out)
@@ -178,14 +270,14 @@ async fn apply(state: &AppState, tenant: &Tenant, notebook_id: Uuid, name: &str,
                 false
             } else {
                 let id = source_id(&input["source_id"])?;
-                let done = sqlx::query("DELETE FROM sources WHERE id = $1 AND notebook_id = $2 AND kind = 'text'")
+                let done = sqlx::query("DELETE FROM sources WHERE id = $1 AND notebook_id = $2")
                     .bind(id)
                     .bind(notebook_id)
                     .execute(&state.db)
                     .await
                     .map_err(failed)?;
                 if done.rows_affected() == 0 {
-                    return Err("no note with that source_id; only notes can be replaced, not files or web pages".into());
+                    return Err("no source with that source_id in the knowledge base".into());
                 }
                 true
             };
@@ -203,7 +295,7 @@ async fn apply(state: &AppState, tenant: &Tenant, notebook_id: Uuid, name: &str,
             .map_err(failed)?;
             ingest::spawn(state.clone(), tenant.id, notebook_id, id, Input::Text(content.to_string()));
             let kind = if replaced { "note_updated" } else { "note_created" };
-            Ok((format!("saved; the note's source_id is now {id}"), json!({ "type": kind, "title": title })))
+            Ok((format!("saved; the note's source_id is now {id}"), json!({ "type": kind, "title": title, "source_id": id })))
         }
         "delete_source" => {
             let id = source_id(&input["source_id"])?;
@@ -242,14 +334,21 @@ async fn train(
     Path(id): Path<Uuid>,
     Json(body): Json<TrainRequest>,
 ) -> Result<Json<Value>, AppError> {
-    let owned: Option<(Uuid,)> = sqlx::query_as("SELECT id FROM notebooks WHERE id = $1 AND tenant_id = $2")
-        .bind(id)
-        .bind(tenant.id)
-        .fetch_optional(&state.db)
-        .await?;
-    owned.ok_or(AppError::NotFound)?;
+    require_notebook(&state, &tenant, id).await?;
 
-    let turns: Vec<&Turn> = body.messages.iter().filter(|t| !t.content.trim().is_empty()).collect();
+    // With `message`, the conversation is the saved history plus the new message,
+    // and both sides of this turn are saved afterwards.
+    let new_message = body.message.as_deref().map(str::trim).filter(|m| !m.is_empty()).map(String::from);
+    let all_turns: Vec<Turn> = match (&new_message, body.messages) {
+        (Some(message), _) => {
+            let mut turns = saved_turns(&state, id).await?;
+            turns.push(Turn { role: "user".into(), content: message.clone() });
+            turns
+        }
+        (None, Some(messages)) => messages,
+        (None, None) => return Err(AppError::BadRequest("'message' is required".into())),
+    };
+    let turns: Vec<&Turn> = all_turns.iter().filter(|t| !t.content.trim().is_empty()).collect();
     let valid = !turns.is_empty()
         && turns.len() <= MAX_TURNS
         && turns.iter().all(|t| matches!(t.role.as_str(), "user" | "assistant") && t.content.chars().count() <= MAX_TURN_CHARS)
@@ -325,6 +424,25 @@ async fn train(
         } else {
             "Mình đã lưu thay đổi.".into()
         };
+    }
+    if let Some(message) = new_message {
+        let mut tx = state.db.begin().await?;
+        sqlx::query("INSERT INTO train_messages (tenant_id, notebook_id, role, content) VALUES ($1, $2, 'user', $3)")
+            .bind(tenant.id)
+            .bind(id)
+            .bind(&message)
+            .execute(&mut *tx)
+            .await?;
+        sqlx::query(
+            "INSERT INTO train_messages (tenant_id, notebook_id, role, content, changes) VALUES ($1, $2, 'assistant', $3, $4)",
+        )
+        .bind(tenant.id)
+        .bind(id)
+        .bind(&reply)
+        .bind(json!(changes))
+        .execute(&mut *tx)
+        .await?;
+        tx.commit().await?;
     }
     Ok(Json(json!({ "reply": reply, "changes": changes })))
 }

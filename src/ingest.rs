@@ -72,6 +72,18 @@ async fn run(
     let vectors = embed::embed(state, &chunks, false).await?;
 
     let mut tx = state.db.begin().await?;
+    // Re-ingesting an edited source replaces its passages in one step, so
+    // customers never get answers from a half-updated source.
+    sqlx::query("DELETE FROM chunks WHERE source_id = $1")
+        .bind(source_id)
+        .execute(&mut *tx)
+        .await?;
+    // Keep the extracted text so the owner can read and edit what the AI learned.
+    sqlx::query("UPDATE sources SET content = $2 WHERE id = $1")
+        .bind(source_id)
+        .bind(&text)
+        .execute(&mut *tx)
+        .await?;
     for (ordinal, (content, vector)) in chunks.iter().zip(&vectors).enumerate() {
         sqlx::query(
             "INSERT INTO chunks (tenant_id, notebook_id, source_id, ordinal, content, embedding)

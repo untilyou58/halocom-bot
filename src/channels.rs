@@ -26,6 +26,8 @@ const MAX_MESSAGE_CHARS: usize = 1900;
 /// Longer customer messages are cut: nobody types this much, and it is all billed.
 const MAX_INBOUND_CHARS: usize = 2000;
 
+/// Between a message being marked seen and the typing indicator appearing.
+const READING_PAUSE: Duration = Duration::from_millis(1200);
 const TEXT_ONLY_REPLY: &str =
     "Dạ mình nhắn chữ giúp em nha, em chưa xem được hình với ghi âm ạ.";
 const ERROR_REPLY: &str =
@@ -314,7 +316,7 @@ async fn handle_message(
     }
 
     let Some(text) = text else {
-        return send_text(state, &token, psid, TEXT_ONLY_REPLY).await;
+        return send_text(state, &token, psid, TEXT_ONLY_REPLY, Duration::ZERO).await;
     };
 
     let known: Option<(Option<String>,)> = sqlx::query_as(
@@ -349,10 +351,14 @@ async fn handle_message(
         inbound.remove(&conversation_id);
     }
 
-    // Typing indicator; the answer still goes out if this fails.
+    // Like a person: the message is seen, read for a moment, then typed. The
+    // answer still goes out if these indicators fail.
+    let _ = send(state, &token, json!({ "recipient": { "id": psid }, "sender_action": "mark_seen" })).await;
+    tokio::time::sleep(READING_PAUSE).await;
     let _ = send(state, &token, json!({ "recipient": { "id": psid }, "sender_action": "typing_on" })).await;
+    let typing_since = std::time::Instant::now();
     match rag::answer_waiting(state, tenant_id, notebook_id, conversation_id, false).await {
-        Ok(Some(answer)) => send_text(state, &token, psid, &answer).await,
+        Ok(Some(answer)) => send_text(state, &token, psid, &answer, typing_since.elapsed()).await,
         Ok(None) => Ok(()),
         // Over the per-customer limit or the shop's monthly quota: stay quiet
         // rather than answer every further message with an apology.
@@ -362,7 +368,7 @@ async fn handle_message(
         }
         Err(e) => {
             tracing::error!(error = ?e, "could not answer messenger message");
-            send_text(state, &token, psid, ERROR_REPLY).await
+            send_text(state, &token, psid, ERROR_REPLY, Duration::ZERO).await
         }
     }
 }
@@ -395,7 +401,7 @@ pub async fn deliver(state: &AppState, notebook_id: Uuid, external_id: &str, tex
     .fetch_optional(&state.db)
     .await?;
     match channel {
-        Some((token,)) => send_text(state, &token, psid, text).await,
+        Some((token,)) => send_text(state, &token, psid, text, Duration::ZERO).await,
         None => Ok(()),
     }
 }
@@ -415,11 +421,14 @@ fn typing_pause(text: &str) -> Duration {
     Duration::from_millis((600 + 30 * text.chars().count() as u64).min(3500))
 }
 
-async fn send_text(state: &AppState, token: &str, psid: &str, text: &str) -> anyhow::Result<()> {
+/// Sends `text` as chat bubbles, each after a typing pause. `typed` is how long
+/// the typing indicator has already been showing for the first bubble.
+async fn send_text(state: &AppState, token: &str, psid: &str, text: &str, typed: Duration) -> anyhow::Result<()> {
     for (index, part) in bubbles(text).into_iter().enumerate() {
-        if index > 0 {
+        let pause = if index == 0 { typing_pause(&part).saturating_sub(typed) } else { typing_pause(&part) };
+        if !pause.is_zero() {
             let _ = send(state, token, json!({ "recipient": { "id": psid }, "sender_action": "typing_on" })).await;
-            tokio::time::sleep(typing_pause(&part)).await;
+            tokio::time::sleep(pause).await;
         }
         send(
             state,

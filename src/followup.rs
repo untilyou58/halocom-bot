@@ -80,7 +80,8 @@ async fn run_due(state: &AppState) -> Result<(), AppError> {
     if !(state.cfg.followup_from_hour..state.cfg.followup_until_hour).contains(&hour) {
         return Ok(());
     }
-    // Due: the assistant spoke last, long enough ago; the customer wrote within
+    // Due: the assistant spoke last, long enough ago (each follow-up waits twice
+    // as long as the one before, as a person gives up gradually); the customer wrote within
     // the last 23 hours (Messenger only allows replies for 24); no staff member
     // has taken over; and the conversation has not already produced an order.
     let due: Vec<Due> = sqlx::query_as(
@@ -95,7 +96,7 @@ async fn run_due(state: &AppState) -> Result<(), AppError> {
            AND c.handoff_at IS NULL
            AND c.followups_sent < n.followup_max
            AND last.role = 'assistant'
-           AND last.created_at < now() - make_interval(mins => n.followup_minutes)
+           AND last.created_at < now() - make_interval(mins => n.followup_minutes * (1 << c.followups_sent))
            AND (SELECT max(m.created_at) FROM messages m
                 WHERE m.conversation_id = c.id AND m.role = 'user') > now() - interval '23 hours'
            AND NOT EXISTS (SELECT 1 FROM orders o WHERE o.conversation_id = c.id
@@ -119,7 +120,7 @@ async fn run_due(state: &AppState) -> Result<(), AppError> {
             instructions,
             persona,
             customer_name,
-            quiet_minutes: minutes,
+            quiet_minutes: minutes * (1 << sent),
             number: sent + 1,
             max,
         };

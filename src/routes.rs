@@ -44,7 +44,7 @@ pub fn router() -> Router<AppState> {
         .route("/v1/notebooks/{id}/sources/file", post(add_file))
         .route("/v1/notebooks/{id}/sources/url", post(add_url))
         .route("/v1/notebooks/{id}/sources/text", post(add_text))
-        .route("/v1/sources/{id}", delete(delete_source))
+        .route("/v1/sources/{id}", delete(delete_source).get(get_source).patch(update_source))
         .route("/v1/notebooks/{id}/chat", post(chat))
         .route("/v1/notebooks/{id}/orders", get(list_orders))
         .route("/v1/notebooks/{id}/handoffs", get(list_handoffs))
@@ -381,6 +381,88 @@ async fn delete_source(
         return Err(AppError::NotFound);
     }
     Ok(StatusCode::NO_CONTENT)
+}
+
+/// Longest text a single source may hold when edited by hand.
+const MAX_SOURCE_CHARS: usize = 200_000;
+
+/// One source with the text the assistant learned from it.
+async fn get_source(
+    State(state): State<AppState>,
+    tenant: Tenant,
+    Path(id): Path<Uuid>,
+) -> Result<Json<Value>, AppError> {
+    let row: Option<(Uuid, String, String, Option<String>, String, Option<String>, Option<String>, i32)> = sqlx::query_as(
+        "SELECT id, kind, title, origin, status, error, content, chunk_count FROM sources WHERE id = $1 AND tenant_id = $2",
+    )
+    .bind(id)
+    .bind(tenant.id)
+    .fetch_optional(&state.db)
+    .await?;
+    let (id, kind, title, origin, status, error, content, chunk_count) = row.ok_or(AppError::NotFound)?;
+    // Sources added before the text was kept: rebuild it from the stored passages.
+    let content = match content {
+        Some(text) => text,
+        None => {
+            let parts: Vec<(String,)> = sqlx::query_as("SELECT content FROM chunks WHERE source_id = $1 ORDER BY ordinal")
+                .bind(id)
+                .fetch_all(&state.db)
+                .await?;
+            parts.into_iter().map(|(p,)| p).collect::<Vec<_>>().join("\n\n")
+        }
+    };
+    Ok(Json(json!({
+        "id": id, "kind": kind, "title": title, "origin": origin, "status": status,
+        "error": error, "content": content, "chunk_count": chunk_count,
+    })))
+}
+
+#[derive(Deserialize)]
+struct UpdateSource {
+    title: Option<String>,
+    content: Option<String>,
+}
+
+/// Renames a source, or replaces its text. New text is learned again in the
+/// background; a file or web page edited this way becomes a note.
+async fn update_source(
+    State(state): State<AppState>,
+    tenant: Tenant,
+    Path(id): Path<Uuid>,
+    Json(body): Json<UpdateSource>,
+) -> Result<Json<Source>, AppError> {
+    let current: Option<(Uuid, String, Option<String>)> =
+        sqlx::query_as("SELECT notebook_id, status, content FROM sources WHERE id = $1 AND tenant_id = $2")
+            .bind(id)
+            .bind(tenant.id)
+            .fetch_optional(&state.db)
+            .await?;
+    let (notebook_id, status, old_content) = current.ok_or(AppError::NotFound)?;
+    let title = body.title.as_deref().map(|t| required(t, "title")).transpose()?;
+    let content = body.content.as_deref().map(|c| required(c, "content")).transpose()?;
+    if content.as_ref().is_some_and(|c| c.chars().count() > MAX_SOURCE_CHARS) {
+        return Err(AppError::BadRequest(format!("Nội dung quá dài (tối đa {MAX_SOURCE_CHARS} ký tự). Hãy tách thành nhiều ghi chú.")));
+    }
+    let changed = content.filter(|c| old_content.as_deref() != Some(c.as_str()));
+    if changed.is_some() && status == "processing" {
+        return Err(AppError::BadRequest("Nguồn này đang được xử lý, thử lại sau ít giây.".into()));
+    }
+    if let Some(title) = &title {
+        sqlx::query("UPDATE sources SET title = $2 WHERE id = $1").bind(id).bind(title).execute(&state.db).await?;
+    }
+    if let Some(text) = &changed {
+        sqlx::query("UPDATE sources SET kind = 'text', content = $2, status = 'processing', error = NULL WHERE id = $1")
+            .bind(id)
+            .bind(text)
+            .execute(&state.db)
+            .await?;
+        ingest::spawn(state.clone(), tenant.id, notebook_id, id, Input::Text(text.clone()));
+    }
+    let source = sqlx::query_as::<_, Source>(&format!("SELECT {SOURCE_COLUMNS} FROM sources WHERE id = $1"))
+        .bind(id)
+        .fetch_one(&state.db)
+        .await?;
+    Ok(Json(source))
 }
 
 // ---- chat ----

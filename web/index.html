@@ -630,55 +630,119 @@ function viewTest(page, nb) {
 // ---------- teach ----------
 
 function viewTrain(page, nb) {
-  const log = state.trainLogs[nb.id] ||= [];
   const file = h("input", { type: "file", class: "hidden", accept: ".pdf,.docx,.txt,.md,.csv,.html,.htm" });
   const attach = h("button", { class: "btn", title: "Đính kèm tệp (PDF, Word, TXT, CSV)", "aria-label": "Đính kèm tệp", onclick: () => file.click() }, icon("clip"));
-  const CHANGE = { note_created: "Đã thêm ghi chú", note_updated: "Đã cập nhật ghi chú", source_deleted: "Đã xoá", instructions_updated: "Đã cập nhật" };
+  const CHANGE = { note_created: "Đã thêm ghi chú", note_updated: "Đã cập nhật ghi chú", source_deleted: "Đã xoá", instructions_updated: "Đã cập nhật", file_added: "Đã nạp tệp" };
+  // A change the owner can open: the note itself, or the instructions in settings.
+  const chip = (c) => {
+    const label = "✓ " + (CHANGE[c.type] || "Đã lưu") + ": " + c.title;
+    const target = c.source_id ? () => editSource(c.source_id) : c.type === "instructions_updated" ? () => go("settings") : null;
+    if (!target) return h("span", { class: "chip" }, label);
+    return h("button", { class: "chip", type: "button", title: "Bấm để xem và sửa", style: "border:0;cursor:pointer;font:inherit;font-size:12.5px;font-weight:550", onclick: target }, label, " ›");
+  };
+  const divider = (text) => chat.node(h("div", { class: "meta", style: "align-self:center;text-align:center" }, text));
+  let lastDay = "";
   const show = (turn) => {
-    if (turn.file) return chat.node(h("div", { class: "meta r" }, h("span", { class: "chip" }, "✓ Đã nạp tệp: " + turn.file)));
-    if (turn.role === "user") return chat.add("out", turn.content);
-    bubbles(turn.content).forEach((t) => chat.add("in", t));
-    if (turn.changes?.length) chat.node(h("div", { class: "meta" }, turn.changes.map((c) => h("div", {}, h("span", { class: "chip" }, "✓ " + (CHANGE[c.type] || "Đã lưu") + ": " + c.title)))));
+    if (turn.created_at) {
+      const day = new Date(turn.created_at).toLocaleDateString("vi-VN");
+      if (day !== lastDay) { lastDay = day; divider(day); }
+    }
+    if (turn.role === "reset") return divider("— Đã bắt đầu lại: AI không còn đọc các tin phía trên, nhưng mọi thay đổi vẫn được giữ —");
+    const at = turn.created_at ? when(turn.created_at) : "";
+    const fileChange = turn.changes?.find((c) => c.type === "file_added");
+    if (fileChange) return chat.node(h("div", { class: "meta r", title: at }, chip(fileChange)));
+    if (turn.role === "user") { chat.add("out", turn.content).title = at; return; }
+    bubbles(turn.content).forEach((t) => { chat.add("in", t).title = at; });
+    if (turn.changes?.length) chat.node(h("div", { class: "meta" }, turn.changes.map((c) => h("div", {}, chip(c)))));
   };
   const chat = chatSurface({ extra: attach, placeholder: "Nói điều AI cần biết hoặc điều vừa thay đổi…", onSend: async (text) => {
-    const turn = { role: "user", content: text }; log.push(turn); show(turn);
+    const turn = { role: "user", content: text, created_at: new Date().toISOString() };
+    const sent = chat.add("out", text);
     const waiting = chat.add("in pending", "Đang ghi nhận…");
     try {
-      const out = await api("POST", `/v1/notebooks/${nb.id}/train`, { messages: log.map(({ role, content }) => ({ role, content })) });
-      const reply = { role: "assistant", content: out.reply, changes: out.changes };
-      log.push(reply); waiting.remove(); show(reply);
+      const out = await api("POST", `/v1/notebooks/${nb.id}/train`, { message: text });
+      waiting.remove();
+      show({ role: "assistant", content: out.reply, changes: out.changes, created_at: turn.created_at });
       if (out.changes.some((c) => c.type === "instructions_updated")) {
         const fresh = (await api("GET", "/v1/notebooks")).find((n) => n.id === nb.id);
         if (fresh) Object.assign(nb, fresh);
       }
-    } catch (e) { waiting.remove(); log.splice(log.indexOf(turn), 1); throw e; }
+    } catch (e) { waiting.remove(); sent.remove(); chat.input.value = text; throw e; }
   } });
   file.onchange = () => run(attach, async () => {
     const f = file.files[0]; if (!f) return;
     const form = new FormData(); form.append("file", f);
     await api("POST", `/v1/notebooks/${nb.id}/sources/file`, form);
+    await api("POST", `/v1/notebooks/${nb.id}/train/file`, { name: f.name });
     file.value = "";
-    const turn = { role: "user", content: `(Tôi vừa đính kèm tệp "${f.name}" vào kho kiến thức.)`, file: f.name };
-    log.push(turn); show(turn);
+    show({ role: "user", changes: [{ type: "file_added", title: f.name }] });
     chat.node(h("div", { class: "meta" }, "AI sẽ dùng nội dung tệp sau khi xử lý xong (xem ở mục Kiến thức). Bạn có thể nhắn thêm điều cần lưu ý về tệp này."));
   });
   page.replaceChildren(h("div", { class: "chatpane" },
-    h("div", { class: "chathead" }, h("div", { class: "grow" }, h("h2", {}, "Dạy " + nb.name), h("div", { class: "small muted" }, "Nói cho AI biết điều cần nhớ hoặc điều vừa thay đổi. AI hỏi lại nếu chưa rõ, rồi tự cập nhật kiến thức.")),
+    h("div", { class: "chathead" }, h("div", { class: "grow" }, h("h2", {}, "Dạy " + nb.name), h("div", { class: "small muted" }, "Nói cho AI biết điều cần nhớ hoặc điều vừa thay đổi. AI hỏi lại nếu chưa rõ, rồi tự cập nhật kiến thức. Bấm vào các dòng ✓ để xem và sửa lại.")),
       h("button", { class: "btn sm", onclick: () => go("knowledge") }, "Xem kiến thức"),
-      h("button", { class: "btn sm", onclick: () => { state.trainLogs[nb.id] = []; render(); } }, "Bắt đầu lại")),
+      h("button", { class: "btn sm", title: "AI quên đoạn trò chuyện này để bắt đầu chủ đề mới; lịch sử vẫn được giữ để bạn xem lại", onclick: (e) => run(e.target, async () => {
+        await api("POST", `/v1/notebooks/${nb.id}/train/reset`);
+        show({ role: "reset", created_at: new Date().toISOString() });
+      }) }, "Bắt đầu lại")),
     chat.msgs, chat.composer, file));
-  if (log.length) log.forEach(show);
-  else chat.msgs.append(h("div", { class: "empty" },
+  const empty = () => chat.msgs.append(h("div", { class: "empty" },
     h("p", { style: "margin-bottom:12px" }, "Nhắn như đang dặn một nhân viên. Ví dụ:"),
     h("div", { class: "row", style: "justify-content:center" }, ["Từ tháng sau giá tăng thêm 50.000đ", "Khách hỏi ở xa thì trả lời thế nào?", "Đừng nhắc khuyến mãi nữa"].map((t) =>
       h("button", { class: "btn sm", onclick: () => { chat.input.value = t; chat.input.focus(); } }, t))),
     h("p", { class: "small", style: "margin-top:12px" }, "Hoặc bấm nút kẹp giấy để gửi tệp bảng giá, chính sách.")));
+  empty();
   chat.input.focus();
+  // The saved chat, so the owner can look back at what was taught and changed.
+  api("GET", `/v1/notebooks/${nb.id}/train`).then((turns) => {
+    if (state.view !== "train" || state.current !== nb || !turns.length || chat.msgs.querySelector(".msg")) return;
+    chat.msgs.replaceChildren();
+    turns.forEach(show);
+  }).catch((e) => toast(e.message));
 }
 
 // ---------- knowledge ----------
 
 const STATUS = { processing: ["warn", "Đang xử lý"], ready: ["ok", "Sẵn sàng"], failed: ["bad", "Lỗi"] };
+const KIND = { file: "Tệp", url: "Trang web", text: "Ghi chú" };
+
+/** Opens a source to read and edit the text the AI learned. Resolves true when saved. */
+async function editSource(id) {
+  let s;
+  try { s = await api("GET", `/v1/sources/${id}`); }
+  catch (e) { toast(e.status === 404 ? "Nguồn này không còn (có thể đã được thay bằng bản mới)." : e.message); return false; }
+  const title = h("input", { type: "text", value: s.title, required: true });
+  const content = h("textarea", { rows: 18, value: s.content, style: "font: inherit; line-height: 1.5; resize: vertical" });
+  const original = s.content;
+  let saved = false;
+  const dialog = h("dialog", { style: "width: min(860px, 94vw)" },
+    h("form", { method: "dialog", onsubmit: (e) => {
+      e.preventDefault();
+      run(e.submitter, async () => {
+        const body = { title: title.value };
+        if (content.value.trim() !== original.trim()) body.content = content.value;
+        await api("PATCH", `/v1/sources/${id}`, body);
+        saved = true;
+        toast(body.content ? "Đã lưu. AI đang học lại nội dung mới." : "Đã lưu.");
+        dialog.close();
+      });
+    } },
+      h("h2", {}, "Xem và sửa kiến thức"),
+      h("div", { class: "small muted" }, `${KIND[s.kind] || s.kind}${s.origin ? " · " + s.origin : ""} · ${s.chunk_count} đoạn`
+        + (s.status === "failed" ? " · Lỗi: " + (s.error || "") : "")),
+      h("label", { class: "field" }, "Tiêu đề", title),
+      h("label", { class: "field" }, "Nội dung AI dùng để trả lời", content),
+      s.kind !== "text" ? h("div", { class: "small muted" }, "Đây là nội dung đọc được từ " + (s.kind === "url" ? "trang web" : "tệp") + ". Nếu bạn sửa, nguồn này trở thành ghi chú văn bản (tệp gốc không bị đổi).") : null,
+      h("div", { class: "small muted" }, "Mẹo: mỗi dòng một thông tin, ghi rõ con số và điều kiện. Ưu đãi nên có ngày hết hạn."),
+      h("div", { class: "actions" },
+        h("button", { class: "btn", type: "button", onclick: () => dialog.close() }, "Đóng"),
+        h("button", { class: "btn primary", type: "submit" }, "Lưu thay đổi"))));
+  return new Promise((resolve) => {
+    dialog.addEventListener("close", () => { dialog.remove(); resolve(saved); });
+    document.body.append(dialog);
+    dialog.showModal();
+  });
+}
 
 function viewKnowledge(page, nb) {
   const list = h("div", { class: "list" });
@@ -690,15 +754,17 @@ function viewKnowledge(page, nb) {
     const sources = await api("GET", `/v1/notebooks/${nb.id}/sources`);
     list.replaceChildren(...(sources.length ? sources.map((s) => {
       const [tone, label] = STATUS[s.status] || ["warn", s.status];
+      const open = (e) => run(e.target, async () => { if (await editSource(s.id)) await watch(); });
       return h("div", { class: "item" },
-        h("div", { class: "t" }, h("div", { class: "title" }, s.title),
+        h("div", { class: "t" }, h("div", { class: "title", style: "cursor:pointer", title: "Xem và sửa", onclick: open }, s.title),
           h("div", { class: "row" }, h("span", { class: "badge " + tone }, label),
+            h("button", { class: "btn sm", disabled: s.status === "processing", onclick: open }, "Xem / Sửa"),
             h("button", { class: "btn sm danger", onclick: (e) => run(e.target, async () => {
               if (!(await sure("Xoá nguồn này?", `AI sẽ không còn dùng “${s.title}” để trả lời.`))) return;
               await api("DELETE", `/v1/sources/${s.id}`); await refresh();
             }) }, "Xoá"))),
         h("div", { class: "small muted" }, s.status === "failed" ? s.error
-          : `${{ file: "Tệp", url: "Trang web", text: "Ghi chú" }[s.kind] || s.kind} · ${when(s.created_at)}`));
+          : `${KIND[s.kind] || s.kind} · ${when(s.created_at)}`));
     }) : [h("div", { class: "card empty" }, "Chưa có kiến thức nào. AI chỉ trả lời dựa trên những gì bạn dạy ở đây.")]));
     return sources.some((s) => s.status === "processing");
   };
@@ -767,8 +833,8 @@ function viewSettings(page, nb) {
         instructions.value = await api("GET", "/v1/instruction-template");
       }) }, "Dùng mẫu có sẵn"))),
     h("div", { class: "card" }, h("h2", {}, "Nhắn lại khi khách im lặng"),
-      h("div", { class: "small muted" }, "Nếu khách không trả lời tin cuối của AI, AI tự nhắn một câu hỏi lại. Chỉ gửi từ 8h đến 21h, và dừng khi khách đã chốt, đã từ chối hoặc đã chuyển cho nhân viên."),
-      h("div", { class: "row" }, h("label", { class: "field" }, "Sau bao nhiêu phút", minutes), h("label", { class: "field" }, "Tối đa mấy lần (0 = tắt)", times))),
+      h("div", { class: "small muted" }, "Nếu khách không trả lời tin cuối của AI, AI tự nhắn một câu hỏi lại. Mỗi lần sau cách gấp đôi lần trước (ví dụ 30 phút, 1 giờ, 2 giờ), như người thật thưa dần. Chỉ gửi từ 8h đến 21h, trong 24 giờ kể từ tin cuối của khách, và dừng khi khách đã chốt, đã từ chối hoặc đã chuyển cho nhân viên."),
+      h("div", { class: "row" }, h("label", { class: "field" }, "Lần đầu sau bao nhiêu phút", minutes), h("label", { class: "field" }, "Tối đa mấy lần (0 = tắt)", times))),
     h("div", { class: "card" }, h("h2", {}, "Khi nhân viên vào trả lời"),
       h("div", { class: "small muted" }, "AI tự dừng ở hội thoại mà nhân viên đã tiếp quản hoặc đã trả lời (trong mục Hội thoại, hoặc trực tiếp từ hộp thư của Trang Facebook). Nếu sau đó khách nhắn mà nhân viên chưa trả lời, AI tự trả lời tiếp sau số phút dưới đây."),
       h("div", { class: "row" }, h("label", { class: "field" }, "AI trả lời tiếp sau bao nhiêu phút (0 = không tự tiếp tục)", resume))),

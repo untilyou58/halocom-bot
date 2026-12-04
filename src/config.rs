@@ -17,6 +17,8 @@ pub struct Config {
     /// App ID of the platform's Facebook App; with the secret it enables "Connect with Facebook".
     pub fb_app_id: String,
     pub fb_app_secret: String,
+    /// Facebook Login for Business configuration ID. When set, the sign-in dialog uses it instead of `scope`.
+    pub fb_login_config_id: String,
     /// Public address of this server (https://...), for OAuth redirects. Empty: taken from the request.
     pub public_url: String,
     /// Shown on the privacy, terms and data-deletion pages.
@@ -56,6 +58,7 @@ impl Config {
             embed_api_key: var("EMBED_API_KEY", ""),
             fb_app_id: var("FB_APP_ID", ""),
             fb_app_secret: var("FB_APP_SECRET", ""),
+            fb_login_config_id: var("FB_LOGIN_CONFIG_ID", ""),
             public_url: var("PUBLIC_URL", ""),
             contact_email: var("CONTACT_EMAIL", ""),
             fb_verify_token: var("FB_VERIFY_TOKEN", ""),

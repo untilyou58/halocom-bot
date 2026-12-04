@@ -562,6 +562,17 @@ Only if the name really could be either (a nickname, a shop name, initials) fall
 \"mình\". If the customer's own words later show otherwise, switch without comment.\n"
         ));
     }
+    // Staff know what time it is: "chiều nay", "mai", whether an offer has ended.
+    let now = chrono::Utc::now() + chrono::Duration::hours(7);
+    const WEEKDAYS: [&str; 7] = ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ Nhật"];
+    use chrono::Datelike;
+    system.push_str(&format!(
+        "\n## Now\n\nIt is {}, {} in Vietnam. Use it for anything about time — today, tomorrow, \
+this weekend, opening hours, whether a promotion's dates still apply — and greet or sign off \
+to suit the hour, as staff would. Don't state the date or time unless it matters.\n",
+        WEEKDAYS[now.weekday().num_days_from_monday() as usize],
+        now.format("%d/%m/%Y %H:%M")
+    ));
     if !memory.trim().is_empty() {
         system.push_str(&format!(
             "\n## What you already know about this customer\n\nNotes from earlier in this conversation, \
