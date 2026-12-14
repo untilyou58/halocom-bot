@@ -1,0 +1,6 @@
+faster-whisper==1.1.1
+psycopg[binary]==3.2.3
+requests==2.32.3
+numpy==1.26.4
+num2words==0.5.14
+pytest==8.3.4

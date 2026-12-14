@@ -1,0 +1,11 @@
+run 20261204-080726
+== asr
+  ASR large-v3-turbo+vad/cpu/int8
+    rep0: wall 123.309s cpu 469.46s rss 2066.5MB load 3.6s transcribe 118.63s
+    rep1: wall 122.177s cpu 463.97s rss 2066.6MB load 3.35s transcribe 117.76s
+    WER {'wer': 0.058, 'substitutions': 14, 'deletions': 16, 'insertions': 0, 'ref_words': 517, 'cer': 0.0393}
+  ASR large-v3-turbo+vad+prompt/cpu/int8
+    rep0: wall 120.27s cpu 457.89s rss 2075.1MB load 3.91s transcribe 115.24s
+    rep1: wall 119.302s cpu 455.4s rss 2073.7MB load 3.58s transcribe 114.64s
+    WER {'wer': 0.1354, 'substitutions': 0, 'deletions': 70, 'insertions': 0, 'ref_words': 517, 'cer': 0.1276}
+  ASR large-v3/cpu/int8

@@ -1,0 +1,11 @@
+run 20261204-080726
+== asr_gpu
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+  ASR large-v3-turbo/cuda/float16
+    rep0: wall 11.117s cpu 21.91s rss 1747.1MB load 1.4s transcribe 8.5s
+    rep1: wall 11.047s cpu 21.86s rss 1746.9MB load 1.46s transcribe 8.46s
+    WER {'wer': 0.0967, 'substitutions': 15, 'deletions': 14, 'insertions': 21, 'ref_words': 517, 'cer': 0.0827}
+done 20261204-080726

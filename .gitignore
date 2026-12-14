@@ -1,3 +1,6 @@
 /target
 .env
 /C*/
+
+# Database dumps (customer data)
+backups/

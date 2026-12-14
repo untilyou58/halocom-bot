@@ -30,6 +30,25 @@ pub struct Config {
     pub followup_until_hour: u32,
     /// Seconds to wait after a Messenger message for the customer to finish typing the rest.
     pub reply_wait_seconds: u64,
+    /// Model and effort for the content planner (scripts need more care than chat replies).
+    pub planner_model: String,
+    pub planner_effort: String,
+    /// Planner and script-rewrite turns a shop may use per calendar month.
+    pub content_ai_monthly_limit: i64,
+    /// Platform-owned Facebook Page that sends reminders to shop staff on Messenger.
+    /// Use a Page of its own: messages to it never reach a shop's AI.
+    pub notify_page_id: String,
+    pub notify_page_token: String,
+    /// Telegram bot that sends reminders (from @BotFather). Polled, so no public URL is needed.
+    pub telegram_bot_token: String,
+    /// Overridable for tests; normally https://api.telegram.org and https://api.resend.com.
+    pub telegram_api_url: String,
+    pub resend_api_url: String,
+    /// Resend (resend.com) API key and sender, for reminder emails.
+    pub resend_api_key: String,
+    pub email_from: String,
+    /// Shared with video-worker: uploaded footage and finished videos.
+    pub media_dir: String,
 }
 
 fn var(name: &str, default: &str) -> String {
@@ -66,6 +85,17 @@ impl Config {
             followup_from_hour: var("FOLLOWUP_FROM_HOUR", "8").parse().unwrap_or(8),
             followup_until_hour: var("FOLLOWUP_UNTIL_HOUR", "21").parse().unwrap_or(21),
             reply_wait_seconds: var("REPLY_WAIT_SECONDS", "6").parse().unwrap_or(6),
+            planner_model: var("PLANNER_MODEL", &var("LLM_MODEL", "claude-opus-5-5")),
+            planner_effort: var("PLANNER_EFFORT", "medium"),
+            content_ai_monthly_limit: var("CONTENT_AI_MONTHLY_LIMIT", "300").parse().unwrap_or(300),
+            notify_page_id: var("NOTIFY_PAGE_ID", ""),
+            notify_page_token: var("NOTIFY_PAGE_TOKEN", ""),
+            telegram_bot_token: var("TELEGRAM_BOT_TOKEN", ""),
+            telegram_api_url: var("TELEGRAM_API_URL", "https://api.telegram.org"),
+            resend_api_url: var("RESEND_API_URL", "https://api.resend.com"),
+            resend_api_key: var("RESEND_API_KEY", ""),
+            email_from: var("EMAIL_FROM", ""),
+            media_dir: var("MEDIA_DIR", "/media"),
         })
     }
 }

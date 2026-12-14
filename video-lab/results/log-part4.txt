@@ -1,0 +1,16 @@
+run 20261204-080726
+== audio_mix
+== render_draft
+  draft rep0: wall 9.666 cpu 42.41
+  draft rep1: wall 9.793 cpu 42.87
+== llm_qa
+== render_final
+  final veryfast rep0: wall 18.219 cpu 102.74
+  final veryfast rep1: wall 18.691 cpu 101.28
+  final medium rep0: wall 31.314 cpu 208.97
+  final medium rep1: wall 31.543 cpu 210.28
+  final slow rep0: wall 46.657 cpu 298.26
+  final slow rep1: wall 46.701 cpu 297.12
+== verify
+== disk
+done 20261204-080726

@@ -26,7 +26,7 @@ fn legal(state: &AppState, page: &str) -> Html<String> {
 
 pub fn router() -> Router<AppState> {
     Router::new()
-        .route("/", get(|| async { Html(include_str!("../web/index.html")) }))
+        .route("/", get(|State(s): State<AppState>| async move { Html(crate::zalo::with_site_verification(&s, include_str!("../web/index.html"))) }))
         .route("/health", get(|| async { "ok" }))
         .route("/privacy", get(|State(s): State<AppState>| async move { legal(&s, include_str!("../web/legal/privacy.html")) }))
         .route("/terms", get(|State(s): State<AppState>| async move { legal(&s, include_str!("../web/legal/terms.html")) }))
@@ -505,6 +505,7 @@ async fn chat(
             citation_markers: body.citation_markers.unwrap_or(true),
             resume: false,
             stored: false,
+            extra_note: None,
         },
     )
     .await?;
@@ -529,6 +530,7 @@ struct Order {
     note: Option<String>,
     status: String,
     created_at: DateTime<Utc>,
+    platform: String,
 }
 
 async fn list_orders(
@@ -537,11 +539,13 @@ async fn list_orders(
     Path(id): Path<Uuid>,
 ) -> Result<Json<Vec<Order>>, AppError> {
     owned_notebook(&state, &tenant, id).await?;
-    let orders = sqlx::query_as::<_, Order>(
-        "SELECT id, code, conversation_id, items, subtotal, shipping_fee, total, recipient_name,
-                phone, address, payment_method, note, status, created_at
-         FROM orders WHERE notebook_id = $1 ORDER BY created_at DESC LIMIT 200",
-    )
+    let orders = sqlx::query_as::<_, Order>(&format!(
+        "SELECT o.id, o.code, o.conversation_id, o.items, o.subtotal, o.shipping_fee, o.total, o.recipient_name,
+                o.phone, o.address, o.payment_method, o.note, o.status, o.created_at, {} AS platform
+         FROM orders o LEFT JOIN conversations c ON c.id = o.conversation_id
+         WHERE o.notebook_id = $1 ORDER BY o.created_at DESC LIMIT 200",
+        crate::stats::platform_sql("c.external_id")
+    ))
     .bind(id)
     .fetch_all(&state.db)
     .await?;
@@ -584,6 +588,8 @@ struct Message {
     /// For assistant-side messages: "ai" or "staff".
     sender: String,
     content: String,
+    /// Written and kept, but the channel refused to deliver it.
+    undelivered: bool,
     created_at: DateTime<Utc>,
 }
 
@@ -593,7 +599,7 @@ async fn list_messages(
     Path(id): Path<Uuid>,
 ) -> Result<Json<Vec<Message>>, AppError> {
     let messages = sqlx::query_as::<_, Message>(
-        "SELECT m.role, m.sender, m.content, m.created_at
+        "SELECT m.role, m.sender, m.content, m.undelivered, m.created_at
          FROM messages m JOIN conversations c ON c.id = m.conversation_id
          WHERE c.id = $1 AND c.tenant_id = $2 ORDER BY m.id",
     )

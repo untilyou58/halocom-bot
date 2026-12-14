@@ -1,0 +1,58 @@
+[
+ {
+  "id": "S1",
+  "type": "nói trước camera (hook)",
+  "line": [
+   "Son lì mà không hề khô môi, có thật không mọi người?",
+   "Hôm nay em thử luôn cây son kem Velvet Rosé mới về của shop cho mọi người xem nhé."
+  ]
+ },
+ {
+  "id": "S2",
+  "type": "nói trước camera (vấn đề)",
+  "line": [
+   "Chắc nhiều chị em cũng giống em, cứ đánh son lì là một lúc sau môi khô căng, bong da.",
+   "Nên trước giờ em khá ngại dùng son lì."
+  ]
+ },
+ {
+  "id": "S3",
+  "type": "cận sản phẩm",
+  "line": [
+   "Đây là cây son kem màu đỏ gạch, vỏ bọc nhung cầm rất chắc tay.",
+   "Đầu cọ thon và mảnh, kẻ viền môi rất dễ, không bị lem ra ngoài."
+  ]
+ },
+ {
+  "id": "S4",
+  "type": "dùng thử",
+  "line": [
+   "Giờ em đánh thử một lớp nha.",
+   "Chất son mềm, lướt rất êm, chỉ một lớp mỏng là lên màu chuẩn rồi, môi không hề bị lộ vân."
+  ]
+ },
+ {
+  "id": "S5",
+  "type": "kết quả sau 4 tiếng",
+  "line": [
+   "Còn đây là sau bốn tiếng em đi làm, ăn trưa và uống nước bình thường.",
+   "Màu son vẫn còn khoảng tám mươi phần trăm, môi vẫn mềm, không thấy khô."
+  ]
+ },
+ {
+  "id": "S6",
+  "type": "giá và ưu đãi",
+  "line": [
+   "Giá của cây son này là một trăm tám mươi chín nghìn.",
+   "Tuần này shop đang tặng kèm một cây son dưỡng mini cho mọi người đặt hàng sớm nha."
+  ]
+ },
+ {
+  "id": "S7",
+  "type": "kêu gọi hành động",
+  "line": [
+   "Mọi người muốn em tư vấn màu hợp với làn da của mình thì nhắn tin cho shop nhé.",
+   "Cảm ơn mọi người đã xem video, hẹn gặp lại ở video sau."
+  ]
+ }
+]

@@ -38,7 +38,7 @@ If there is nothing to pick up — the customer declined, said thanks or goodbye
 already placed the order, or is waiting on the shop rather than the other way round \
 — reply with exactly [[SKIP]] and nothing else.";
 
-const SKIP_TAG: &str = "[[SKIP]]";
+pub const SKIP_TAG: &str = "[[SKIP]]";
 
 const HANDOFF_TAG: &str = "[[HANDOFF]]";
 
@@ -86,6 +86,8 @@ pub struct ChatInput {
     pub resume: bool,
     /// `message` is already in the conversation's history (it was stored on arrival).
     pub stored: bool,
+    /// Extra guidance for this one turn, e.g. that the reply will be a public comment.
+    pub extra_note: Option<String>,
 }
 
 const RESUME_NOTE: &str = "\
@@ -181,6 +183,7 @@ pub async fn answer_waiting(
             citation_markers: false,
             resume,
             stored: true,
+            extra_note: None,
         },
     )
     .await?;
@@ -235,7 +238,7 @@ async fn remember(state: &AppState, conversation_id: Uuid) -> Result<(), AppErro
         .map(|(role, content)| format!("{}: {content}\n", if role == "user" { "Customer" } else { "Assistant" }))
         .collect();
     let request = json!({
-        "model": state.cfg.llm_model,
+        "model": state.settings().llm_model,
         "max_tokens": 1500,
         "system": MEMORY_PROMPT,
         "messages": [{ "role": "user", "content": format!(
@@ -371,6 +374,9 @@ pub async fn chat(state: &AppState, input: ChatInput) -> Result<ChatOutput, AppE
     }
     if input.web_search {
         notes.push(("Web search", WEB_SEARCH_NOTE));
+    }
+    if let Some(note) = input.extra_note.as_deref() {
+        notes.push(("This turn", note));
     }
     let system = system_prompt(&instructions, customer_name.as_deref(), &memory, &notes);
 

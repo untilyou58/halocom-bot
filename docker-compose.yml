@@ -23,8 +23,32 @@ services:
     environment:
       DATABASE_URL: postgres://pancake:pancake@db:5432/pancake
       BIND_ADDR: 0.0.0.0:8787
+      MEDIA_DIR: /media
+    volumes:
+      # Footage and finished videos, shared with video-worker.
+      - media:/media
     ports:
       - "8787:8787"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Tự dựng video: lấy việc từ bảng video_jobs, đọc/ghi file trong volume media.
+  # Giới hạn CPU/RAM để không giành tài nguyên của app trả lời khách.
+  video-worker:
+    restart: unless-stopped
+    build: ./video-worker
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://pancake:pancake@db:5432/pancake
+      MEDIA_DIR: /media
+      WORKER_THREADS: "6"
+    volumes:
+      - media:/media
+      - whisper_models:/models
+    cpus: "6"
+    mem_limit: 6g
+    stop_grace_period: 20s
     depends_on:
       db:
         condition: service_healthy
@@ -53,3 +77,8 @@ services:
 
 volumes:
   pancake_pg:
+  media:
+  # Model Whisper (1,6 GB), tải một lần.
+  whisper_models:
+    name: halocom_whisper_models
+    external: true

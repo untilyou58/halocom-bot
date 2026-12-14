@@ -1,0 +1,305 @@
+{
+  "id": "chung",
+  "name": "Bán hàng, dịch vụ (chung)",
+  "updated": "2026-12-14",
+  "context": [
+    "Shop bán hàng hoặc dịch vụ tại Việt Nam, làm video ngắn để được biết đến và có khách nhắn tin.",
+    "Người mua tin shop khi thấy sản phẩm thật, người dùng thật, giá rõ ràng và chủ shop nói chuyện thật lòng.",
+    "Không nói công dụng, thành phần, chứng nhận, cam kết mà kiến thức của shop không có. Không dùng lời tuyệt đối ('trị dứt điểm', '100% hiệu quả', 'cam kết khỏi'), không tự nhận 'nhất', 'số 1' khi không có chứng minh: luật quảng cáo cấm.",
+    "Hình ảnh khách hàng, tin nhắn, đánh giá của khách chỉ dùng khi khách đồng ý; luôn che tên, số điện thoại."
+  ],
+  "pillars": [
+    { "key": "san-pham", "name": "Giới thiệu sản phẩm, dịch vụ", "description": "Sản phẩm thật, dùng thế nào, hợp với ai.", "goal": "engage" },
+    { "key": "huong-dan", "name": "Hướng dẫn và mẹo", "description": "Cách dùng, cách chọn, mẹo hữu ích liên quan tới sản phẩm.", "goal": "engage" },
+    { "key": "giai-dap", "name": "Giải đáp thắc mắc", "description": "Mỗi video trả lời một câu khách hay hỏi.", "goal": "engage" },
+    { "key": "khach-hang", "name": "Khách hàng thật", "description": "Cảm nhận, trước và sau, đánh giá của khách (có sự đồng ý).", "goal": "brand" },
+    { "key": "hau-truong", "name": "Hậu trường", "description": "Đóng gói, làm hàng, một ngày ở shop.", "goal": "brand" },
+    { "key": "cau-chuyen", "name": "Câu chuyện chủ shop", "description": "Vì sao làm nghề, điều shop tin.", "goal": "brand" },
+    { "key": "uu-dai", "name": "Ưu đãi và chiến dịch", "description": "Khuyến mãi, combo, quà tặng. Giá chỉ lấy từ dữ liệu shop.", "goal": "enroll" }
+  ],
+  "stages": {
+    "foundation": {
+      "label": "Xây nền",
+      "description": "Kênh mới hoặc chưa có tương tác ổn định. Ưu tiên nội dung làm quen, chia sẻ kiến thức và tạo thói quen đăng đều.",
+      "per_week": 3,
+      "mix": [
+        { "key": "huong-dan", "share": 30 },
+        { "key": "san-pham", "share": 25 },
+        { "key": "hau-truong", "share": 20 },
+        { "key": "cau-chuyen", "share": 15 },
+        { "key": "uu-dai", "share": 10 }
+      ]
+    },
+    "trust": {
+      "label": "Xây niềm tin",
+      "description": "Kênh đã có người xem và tương tác. Ưu tiên khách hàng thật, giải đáp và hậu trường.",
+      "per_week": 4,
+      "mix": [
+        { "key": "khach-hang", "share": 25 },
+        { "key": "giai-dap", "share": 25 },
+        { "key": "san-pham", "share": 20 },
+        { "key": "hau-truong", "share": 15 },
+        { "key": "uu-dai", "share": 15 }
+      ]
+    },
+    "convert": {
+      "label": "Đẩy bán hàng",
+      "description": "Kênh đã có lượng xem ổn và có khách hỏi. Tăng nội dung ưu đãi, chiến dịch và lời kêu gọi mua.",
+      "per_week": 5,
+      "mix": [
+        { "key": "uu-dai", "share": 30 },
+        { "key": "khach-hang", "share": 25 },
+        { "key": "san-pham", "share": 25 },
+        { "key": "giai-dap", "share": 20 }
+      ]
+    }
+  },
+  "readiness": {
+    "min_followers": 1000,
+    "min_posts_per_week": 2,
+    "trust_min_avg_views": 500,
+    "convert_min_avg_views": 2000,
+    "convert_min_inbox_per_month": 10
+  },
+  "styles": [
+    {
+      "id": "than-thien",
+      "name": "Chủ shop thân thiện",
+      "short": "Gần gũi, như người quen giới thiệu.",
+      "description": "Chủ shop nói chuyện tự nhiên như đang tư vấn cho người quen.",
+      "tone": "Ấm áp, chân thành, câu ngắn.",
+      "self_pronoun": "mình",
+      "audience_pronoun": "mọi người, các bạn",
+      "warmth": 5,
+      "humor": 2,
+      "hooks": ["Cái này mình dùng mỗi ngày và đây là lý do.", "Nhiều bạn hỏi mình câu này nhất.", "Đừng mua ... trước khi xem video này."],
+      "structure": { "hook_style": "Một câu thật lòng về sản phẩm", "pacing": "Vừa", "ending": "Lời khuyên ngắn", "cta": "Nhắn shop để được tư vấn" },
+      "filming": "Quay tại shop, ánh sáng tự nhiên, cầm sản phẩm thật.",
+      "editing": "Phụ đề rõ, nhạc nhẹ.",
+      "avoid": ["Nói quá công dụng", "Giọng đọc quảng cáo"],
+      "pillars": ["san-pham", "huong-dan", "giai-dap", "cau-chuyen", "uu-dai"],
+      "sample": {
+        "title": "Vì sao mình chọn sản phẩm này",
+        "hook": "Cái này mình dùng mỗi ngày và đây là lý do.",
+        "scenes": [
+          { "shot": "talking", "line": "Cái này mình dùng mỗi ngày và đây là lý do.", "visual": "Chủ shop cầm sản phẩm", "seconds": 4 },
+          { "shot": "product", "line": "Điểm mình thích nhất là [điểm nổi bật trong dữ liệu shop].", "visual": "Cận sản phẩm", "seconds": 6 },
+          { "shot": "talking", "line": "Bạn nào cần tư vấn thì nhắn mình nhé.", "visual": "Chủ shop nhìn máy", "seconds": 4 }
+        ],
+        "cta": "Nhắn shop để được tư vấn."
+      }
+    },
+    {
+      "id": "chuyen-gia",
+      "name": "Chuyên gia tư vấn",
+      "short": "Rõ ràng, có kiến thức, đáng tin.",
+      "description": "Giải thích kỹ cách chọn, cách dùng, giúp khách hiểu trước khi mua.",
+      "tone": "Rõ ràng, lịch sự, chính xác.",
+      "self_pronoun": "tôi, mình",
+      "audience_pronoun": "anh chị, các bạn",
+      "warmth": 3,
+      "humor": 1,
+      "hooks": ["Ba điều cần biết trước khi chọn ...", "Cách phân biệt ... thật và kém chất lượng.", "Dùng ... sai cách là phí tiền."],
+      "structure": { "hook_style": "Hứa một danh sách cụ thể", "pacing": "Vừa, đánh số", "ending": "Tóm tắt", "cta": "Nhắn để được tư vấn theo nhu cầu" },
+      "filming": "Khung hình gọn, chân máy, nền sạch.",
+      "editing": "Chữ đánh số từng ý.",
+      "avoid": ["Thuật ngữ khó không giải thích", "Nói công dụng không có nguồn"],
+      "pillars": ["huong-dan", "giai-dap", "san-pham", "khach-hang", "uu-dai"],
+      "sample": {
+        "title": "Ba điều cần biết trước khi chọn",
+        "hook": "Ba điều cần biết trước khi chọn sản phẩm này.",
+        "scenes": [
+          { "shot": "talking", "line": "Ba điều cần biết trước khi chọn sản phẩm này.", "visual": "Người dẫn trước kệ hàng", "seconds": 4 },
+          { "shot": "product", "line": "Một, ...", "visual": "Cận chi tiết", "seconds": 6 },
+          { "shot": "product", "line": "Hai, ...", "visual": "Cận chi tiết", "seconds": 6 },
+          { "shot": "talking", "line": "Cần tư vấn theo nhu cầu thì nhắn shop.", "visual": "Người dẫn nhìn máy", "seconds": 4 }
+        ],
+        "cta": "Nhắn shop để được tư vấn."
+      }
+    },
+    {
+      "id": "vui-trend",
+      "name": "Vui vẻ và bắt trend",
+      "short": "Trẻ trung, hài hước.",
+      "description": "Dùng tình huống vui và định dạng thịnh hành để giới thiệu sản phẩm.",
+      "tone": "Vui, nhanh, tự nhiên.",
+      "self_pronoun": "mình",
+      "audience_pronoun": "các bạn",
+      "warmth": 4,
+      "humor": 5,
+      "hooks": ["Khi khách hỏi '...' và câu trả lời là ...", "POV: bạn vừa nhận đơn hàng của shop.", "Thứ bạn không biết mình cần."],
+      "structure": { "hook_style": "Tình huống quen thuộc", "pacing": "Rất nhanh", "ending": "Lợi ích thật", "cta": "Tag bạn bè, comment" },
+      "filming": "Nhiều cảnh ngắn, diễn tình huống.",
+      "editing": "Cắt theo nhịp, chữ vui, âm thanh trong thư viện nền tảng.",
+      "avoid": ["Nhạc bản quyền ngoài thư viện nền tảng", "Chê đối thủ"],
+      "pillars": ["san-pham", "hau-truong", "khach-hang", "huong-dan", "uu-dai"],
+      "sample": {
+        "title": "POV nhận hàng",
+        "hook": "POV: bạn vừa nhận đơn hàng của shop.",
+        "scenes": [
+          { "shot": "broll", "line": "", "visual": "Mở hộp hàng", "seconds": 4 },
+          { "shot": "product", "line": "Và đây là thứ bên trong.", "visual": "Cận sản phẩm", "seconds": 4 },
+          { "shot": "talking", "line": "Bạn muốn xem mở hộp món nào tiếp? Comment nhé.", "visual": "Người dẫn cười", "seconds": 4 }
+        ],
+        "cta": "Comment món muốn xem tiếp."
+      }
+    },
+    {
+      "id": "hau-truong-that",
+      "name": "Hậu trường thật thà",
+      "short": "Đời thường, ít dàn dựng.",
+      "description": "Quay đúng những gì diễn ra ở shop mỗi ngày.",
+      "tone": "Mộc, gần gũi.",
+      "self_pronoun": "mình",
+      "audience_pronoun": "mọi người",
+      "warmth": 4,
+      "humor": 3,
+      "hooks": ["Một ngày ở shop bắt đầu như thế này.", "Đơn hàng của bạn được chuẩn bị ra sao?", "Hôm nay shop nhập hàng mới."],
+      "structure": { "hook_style": "Khoảnh khắc thật", "pacing": "Vừa", "ending": "Một suy nghĩ ngắn", "cta": "Theo dõi shop" },
+      "filming": "Cầm máy quay theo, không dựng cảnh.",
+      "editing": "Đơn giản, giữ tiếng thật.",
+      "avoid": ["Lộ thông tin khách trên đơn hàng"],
+      "pillars": ["hau-truong", "cau-chuyen", "san-pham", "khach-hang", "uu-dai"],
+      "sample": {
+        "title": "Đóng gói đơn hàng",
+        "hook": "Đơn hàng của bạn được chuẩn bị như thế này.",
+        "scenes": [
+          { "shot": "broll", "line": "Đơn hàng của bạn được chuẩn bị như thế này.", "visual": "Bàn đóng gói", "seconds": 4 },
+          { "shot": "product", "line": "Kiểm tra từng món trước khi gói.", "visual": "Cận tay kiểm hàng", "seconds": 5 },
+          { "shot": "talking", "line": "Cẩn thận một chút để bạn nhận hàng yên tâm.", "visual": "Chủ shop nói với máy", "seconds": 4 }
+        ],
+        "cta": "Theo dõi shop."
+      }
+    },
+    {
+      "id": "ban-hang-truc-dien",
+      "name": "Bán hàng trực diện",
+      "short": "Rõ ưu đãi, rõ lợi ích, có lời kêu gọi.",
+      "description": "Nói thẳng sản phẩm, giá, ưu đãi và cách mua.",
+      "tone": "Rõ, nhiệt tình, không ép.",
+      "self_pronoun": "shop",
+      "audience_pronoun": "anh chị, các bạn",
+      "warmth": 3,
+      "humor": 1,
+      "hooks": ["Tuần này mua ... có thêm quà.", "Giá ... đã gồm những gì?", "Combo bán chạy nhất tháng của shop."],
+      "structure": { "hook_style": "Ưu đãi ngay câu đầu", "pacing": "Nhanh", "ending": "Nhắc hạn", "cta": "Nhắn shop để đặt" },
+      "filming": "Cầm sản phẩm, chữ giá lớn.",
+      "editing": "Màu nhận diện, chữ nổi bật.",
+      "avoid": ["Giá không có trong dữ liệu shop", "Khan hiếm giả"],
+      "pillars": ["uu-dai", "san-pham", "khach-hang", "giai-dap"],
+      "sample": {
+        "title": "Ưu đãi tuần này",
+        "hook": "Tuần này mua [sản phẩm] có thêm quà.",
+        "scenes": [
+          { "shot": "talking", "line": "Tuần này mua [sản phẩm] có thêm quà.", "visual": "Cầm sản phẩm", "seconds": 4 },
+          { "shot": "product", "line": "Giá [giá], tặng kèm [quà].", "visual": "Chữ giá lớn", "seconds": 5 },
+          { "shot": "talking", "line": "Áp dụng tới [hạn], nhắn shop để đặt nhé.", "visual": "Chỉ tay nút nhắn tin", "seconds": 4 }
+        ],
+        "cta": "Nhắn shop để đặt."
+      }
+    }
+  ],
+  "segments": [
+    {
+      "key": "mua-lan-dau",
+      "name": "Khách mua lần đầu",
+      "description": "Chưa biết shop, đang so sánh nhiều nơi.",
+      "pains": ["Sợ mua phải hàng kém", "Không biết chọn loại nào"],
+      "needs": ["Thấy sản phẩm thật", "Giá và chính sách đổi trả rõ ràng"],
+      "questions": ["Hàng có giống hình không?", "Đổi trả thế nào?"],
+      "barriers": ["Chưa tin shop"],
+      "angles": ["Sản phẩm thật quay tại shop", "Chính sách đổi trả nói rõ"]
+    },
+    {
+      "key": "khach-ban-ron",
+      "name": "Khách bận rộn",
+      "description": "Cần mua nhanh, đúng nhu cầu.",
+      "pains": ["Không có thời gian tìm hiểu"],
+      "needs": ["Gợi ý nhanh, đúng nhu cầu"],
+      "questions": ["Loại nào hợp với tôi?"],
+      "barriers": ["Ngại hỏi nhiều"],
+      "angles": ["Chọn nhanh trong 30 giây"]
+    },
+    {
+      "key": "khach-cu",
+      "name": "Khách cũ",
+      "description": "Đã mua, có thể mua lại hoặc giới thiệu bạn bè.",
+      "pains": ["Không biết có gì mới"],
+      "needs": ["Cập nhật hàng mới, ưu đãi cho khách quen"],
+      "questions": ["Có gì mới không?"],
+      "barriers": ["Quên shop"],
+      "angles": ["Hàng mới về", "Ưu đãi cho khách quen"]
+    }
+  ],
+  "templates": [
+    { "id": "review-that", "name": "Review chân thật", "pillar": "san-pham", "goal": "engage", "format": "Review", "difficulty": 1, "duration": [20, 40], "hook_pattern": "Dùng ... được ... ngày, đây là cảm nhận thật", "angle": "Ưu và nhược thật", "storytelling": "Kỳ vọng, trải nghiệm, kết luận", "pacing": "Vừa, cận sản phẩm", "cta": "Nhắn để được tư vấn", "engagement": "Tin vì có cả nhược điểm", "example_hook": "Dùng thử 7 ngày, đây là cảm nhận thật của mình.", "outline": ["Hook", "Điểm thích", "Điểm cần lưu ý", "Hợp với ai", "Mời nhắn"] },
+    { "id": "huong-dan-3-buoc", "name": "Hướng dẫn 3 bước", "pillar": "huong-dan", "goal": "engage", "format": "Hướng dẫn", "difficulty": 1, "duration": [20, 35], "hook_pattern": "Dùng ... đúng cách chỉ với 3 bước", "angle": "Một cách dùng cụ thể", "storytelling": "Vấn đề, ba bước, kết quả", "pacing": "Mỗi bước một cảnh", "cta": "Lưu lại để làm theo", "engagement": "Được lưu", "example_hook": "Dùng sản phẩm này đúng cách chỉ với 3 bước.", "outline": ["Hook", "Bước 1", "Bước 2", "Bước 3", "Mời lưu"] },
+    { "id": "sai-dung", "name": "Sai và đúng", "pillar": "huong-dan", "goal": "engage", "format": "Đúng/Sai", "difficulty": 1, "duration": [15, 30], "hook_pattern": "Đừng ... như thế này", "angle": "Đặt cách sai và đúng cạnh nhau", "storytelling": "Sai, vì sao, đúng", "pacing": "Nhanh", "cta": "Comment nếu bạn từng làm sai", "engagement": "Bình luận", "example_hook": "Đừng bảo quản sản phẩm như thế này.", "outline": ["Hook: cách sai", "Vì sao sai", "Cách đúng"] },
+    { "id": "tra-loi-binh-luan", "name": "Trả lời bình luận", "pillar": "giai-dap", "goal": "engage", "format": "Hỏi đáp", "difficulty": 1, "duration": [20, 35], "hook_pattern": "Có bạn hỏi: ...", "angle": "Một câu hỏi thật", "storytelling": "Câu hỏi, trả lời ngắn, giải thích", "pacing": "Trả lời trong 10 giây đầu", "cta": "Comment câu hỏi tiếp theo", "engagement": "Vòng hỏi đáp", "example_hook": "Có bạn hỏi: dùng bao lâu thì thấy khác?", "outline": ["Câu hỏi (che tên)", "Trả lời", "Giải thích", "Mời hỏi tiếp"] },
+    { "id": "khach-noi-gi", "name": "Khách nói gì", "pillar": "khach-hang", "goal": "brand", "format": "Đánh giá", "difficulty": 2, "duration": [20, 40], "hook_pattern": "Khách quay lại lần thứ ... và nói ...", "angle": "Cảm nhận thật của khách (đã đồng ý)", "storytelling": "Khách, nhu cầu, kết quả", "pacing": "Vừa", "cta": "Nhắn shop", "engagement": "Niềm tin", "example_hook": "Khách quay lại lần thứ ba và nói điều này.", "outline": ["Hook", "Khách là ai", "Họ nói gì", "Mời nhắn"] },
+    { "id": "dong-goi", "name": "Đóng gói đơn hàng", "pillar": "hau-truong", "goal": "brand", "format": "Hậu trường", "difficulty": 1, "duration": [15, 30], "hook_pattern": "Đơn hàng của bạn được chuẩn bị như thế này", "angle": "Sự cẩn thận phía sau", "storytelling": "Theo các bước đóng gói", "pacing": "Nhiều cảnh cận", "cta": "Theo dõi shop", "engagement": "Thiện cảm", "example_hook": "Đơn hàng của bạn được chuẩn bị như thế này.", "outline": ["Hook", "Kiểm hàng", "Đóng gói", "Gửi đi"] },
+    { "id": "vi-sao-bat-dau", "name": "Vì sao mở shop", "pillar": "cau-chuyen", "goal": "brand", "format": "Tâm sự", "difficulty": 1, "duration": [30, 60], "hook_pattern": "Mình bắt đầu shop này vì ...", "angle": "Câu chuyện cá nhân", "storytelling": "Bắt đầu, khó khăn, điều tin", "pacing": "Chậm", "cta": "Theo dõi shop", "engagement": "Kết nối với chủ shop", "example_hook": "Mình bắt đầu shop này từ một chuyện rất nhỏ.", "outline": ["Hook", "Bắt đầu", "Khó khăn", "Điều tin"] },
+    { "id": "thong-bao-uu-dai", "name": "Thông báo ưu đãi", "pillar": "uu-dai", "goal": "enroll", "format": "Thông báo", "difficulty": 1, "duration": [15, 30], "hook_pattern": "Tuần này mua ... có thêm ...", "angle": "Một ưu đãi rõ điều kiện và hạn", "storytelling": "Ưu đãi, điều kiện, hạn, cách mua", "pacing": "Nhanh", "cta": "Nhắn để đặt", "engagement": "Inbox", "example_hook": "Tuần này mua combo có thêm quà.", "outline": ["Ưu đãi", "Điều kiện", "Hạn", "Cách đặt"] },
+    { "id": "nhac-han", "name": "Nhắc hạn ưu đãi", "pillar": "uu-dai", "goal": "enroll", "format": "Nhắc nhở", "difficulty": 1, "duration": [10, 25], "hook_pattern": "Còn ... ngày nữa là hết ...", "angle": "Nhắc ngắn đúng hạn thật", "storytelling": "Hạn, lợi ích, cách mua", "pacing": "Rất ngắn", "cta": "Nhắn ngay", "engagement": "Thúc người phân vân", "example_hook": "Còn 2 ngày nữa là hết ưu đãi tháng này.", "outline": ["Hạn", "Lợi ích", "Cách đặt"] }
+  ],
+  "questions": [
+    { "id": "khach-hang", "text": "Khách chính của shop là ai?", "options": [
+      { "label": "Người trẻ, sinh viên", "scores": { "vui-trend": 3, "than-thien": 1 } },
+      { "label": "Người đi làm, cần nhanh gọn", "scores": { "chuyen-gia": 2, "ban-hang-truc-dien": 2 } },
+      { "label": "Phụ nữ, mẹ bỉm", "scores": { "than-thien": 3, "hau-truong-that": 1 } },
+      { "label": "Khách cần tư vấn kỹ", "scores": { "chuyen-gia": 3 } } ] },
+    { "id": "tinh-cach", "text": "Người dẫn video là người thế nào?", "options": [
+      { "label": "Thân thiện, hay chia sẻ", "scores": { "than-thien": 3 } },
+      { "label": "Vui tính", "scores": { "vui-trend": 3 } },
+      { "label": "Kỹ tính, hiểu sản phẩm", "scores": { "chuyen-gia": 3 } },
+      { "label": "Nhanh nhẹn, quyết đoán", "scores": { "ban-hang-truc-dien": 3 } } ] },
+    { "id": "giao-tiep", "text": "Bạn muốn nói với khách theo cách nào?", "options": [
+      { "label": "Kể chuyện, hậu trường", "scores": { "hau-truong-that": 3, "than-thien": 1 } },
+      { "label": "Hướng dẫn, giải thích", "scores": { "chuyen-gia": 3 } },
+      { "label": "Vui, bắt trend", "scores": { "vui-trend": 3 } },
+      { "label": "Nói thẳng ưu đãi", "scores": { "ban-hang-truc-dien": 3 } } ] },
+    { "id": "muc-tieu", "text": "Mục tiêu 3 tháng tới?", "options": [
+      { "label": "Nhiều người biết đến", "scores": { "vui-trend": 2, "hau-truong-that": 2 } },
+      { "label": "Khách tin shop hơn", "scores": { "than-thien": 2, "chuyen-gia": 2 } },
+      { "label": "Bán được nhiều hơn", "scores": { "ban-hang-truc-dien": 3 } },
+      { "label": "Giữ chân khách cũ", "scores": { "than-thien": 2, "hau-truong-that": 1 } } ] },
+    { "id": "kha-nang-quay", "text": "Bạn quay video được tới đâu?", "options": [
+      { "label": "Chỉ cầm điện thoại nói", "scores": { "than-thien": 2, "hau-truong-that": 2 } },
+      { "label": "Quay được sản phẩm đẹp", "scores": { "chuyen-gia": 2, "ban-hang-truc-dien": 1 } },
+      { "label": "Có khách sẵn sàng lên hình", "scores": { "than-thien": 1, "hau-truong-that": 1 } },
+      { "label": "Có người quay, dựng nhiều cảnh", "scores": { "vui-trend": 3 } } ] }
+  ],
+  "guards": {
+    "block": [
+      { "pattern": "trị dứt điểm", "reason": "Lời tuyệt đối về công dụng bị luật quảng cáo cấm." },
+      { "pattern": "khỏi hẳn", "reason": "Lời tuyệt đối về công dụng bị luật quảng cáo cấm." },
+      { "pattern": "cam kết khỏi", "reason": "Lời tuyệt đối về công dụng bị luật quảng cáo cấm." },
+      { "pattern": "100% hiệu quả", "reason": "Lời tuyệt đối về công dụng bị luật quảng cáo cấm." },
+      { "pattern": "hiệu quả 100%", "reason": "Lời tuyệt đối về công dụng bị luật quảng cáo cấm." },
+      { "pattern": "chữa khỏi", "reason": "Không được nói sản phẩm chữa bệnh khi không phải thuốc." },
+      { "pattern": "thay thế thuốc", "reason": "Không được nói sản phẩm thay thế thuốc." },
+      { "pattern": "không tác dụng phụ", "reason": "Lời tuyệt đối về an toàn." }
+    ],
+    "warn": [
+      { "pattern": "rẻ nhất", "reason": "Quảng cáo không được dùng từ 'nhất' khi không có chứng minh." },
+      { "pattern": "tốt nhất", "reason": "Quảng cáo không được dùng từ 'nhất' khi không có chứng minh." },
+      { "pattern": "số 1", "reason": "Quảng cáo không được tự nhận 'số 1' khi không có chứng minh." },
+      { "pattern": "duy nhất", "reason": "Cần có căn cứ khi nói 'duy nhất'." },
+      { "pattern": "chỉ còn", "reason": "Kiểm tra số lượng còn lại có đúng thật không." },
+      { "pattern": "chính hãng", "reason": "Chỉ nói chính hãng khi có giấy tờ chứng minh." }
+    ],
+    "review": [
+      { "pattern": "chứng nhận", "reason": "Chứng nhận: cần có giấy tờ thật." },
+      { "pattern": "bộ y tế", "reason": "Nhắc cơ quan nhà nước: cần kiểm tra." },
+      { "pattern": "fda", "reason": "Chứng nhận: cần có giấy tờ thật." },
+      { "pattern": "thành phần", "reason": "Thành phần phải đúng với nhãn sản phẩm." },
+      { "pattern": "bác sĩ", "reason": "Nhắc chuyên gia y tế: cần kiểm tra, luật quảng cáo hạn chế." }
+    ],
+    "consent": [
+      { "pattern": "khách hàng", "reason": "Có khách trong video: cần khách đồng ý." },
+      { "pattern": "phỏng vấn", "reason": "Có người được phỏng vấn: cần họ đồng ý." },
+      { "pattern": "tin nhắn của", "reason": "Dùng tin nhắn của khách: che tên, số điện thoại." },
+      { "pattern": "đơn hàng", "reason": "Che tên, địa chỉ, số điện thoại trên đơn hàng." }
+    ]
+  }
+}

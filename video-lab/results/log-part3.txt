@@ -1,0 +1,25 @@
+run 20261204-080726
+== frames
+== llm_script
+== llm_vision
+== llm_edl
+== audio_mix
+== render_draft
+  draft rep0: wall 9.944 cpu 43.86
+!! step render_draft failed: command failed (1): ffmpeg -y -hide_banner -nostdin -loglevel error -ss 2.1333 -t 0.0334 -i /cache/work/20261204-080726/norm/S1-T2.mp4 -ss 2.1667 -t 1.6000 -i /cache/work/20261204-080726/norm/S1-T2.mp4 -ss 3.7667 -t 7.0333 -i /cache/work/20261204-080726/norm/S1-T2.mp4 -ss 2.0333 -t 8.3667 -i /cache/work/20261204-080726/norm/S2-T2.mp4 -ss 2.2333 -t 8.7334 -i /cache/work/20261204-080726/norm/S3-T2.mp4 -ss 2.3333 -t 8.2
+/lab/results/20261204-080726/sample-draft.mp4: Invalid argument
+
+Traceback (most recent call last):
+  File "/lab/bench.py", line 1376, in <module>
+    main()
+  File "/lab/bench.py", line 1360, in main
+    fn(args)
+  File "/lab/bench.py", line 1149, in step_render_draft
+    render_video(m, pieces, total, rpath("captions.ass"), wpath("render", "final_audio.wav"), out, 540, 960,
+  File "/lab/bench.py", line 1114, in render_video
+    m.run(ff(*args, "-filter_complex", ";".join(fl), "-map", "[vout]", "-map", f"{n}:a",
+  File "/lab/bench.py", line 157, in run
+    raise RuntimeError(f"command failed ({p.returncode}): {' '.join(map(str, cmd))[:400]}\n{tail}")
+RuntimeError: command failed (1): ffmpeg -y -hide_banner -nostdin -loglevel error -ss 2.1333 -t 0.0334 -i /cache/work/20261204-080726/norm/S1-T2.mp4 -ss 2.1667 -t 1.6000 -i /cache/work/20261204-080726/norm/S1-T2.mp4 -ss 3.7667 -t 7.0333 -i /cache/work/20261204-080726/norm/S1-T2.mp4 -ss 2.0333 -t 8.3667 -i /cache/work/20261204-080726/norm/S2-T2.mp4 -ss 2.2333 -t 8.7334 -i /cache/work/20261204-080726/norm/S3-T2.mp4 -ss 2.3333 -t 8.2
+/lab/results/20261204-080726/sample-draft.mp4: Invalid argument
+

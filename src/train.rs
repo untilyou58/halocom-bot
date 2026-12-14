@@ -382,11 +382,11 @@ async fn train(
     );
     for _ in 0..6 {
         let request = json!({
-            "model": state.cfg.llm_model,
+            "model": state.settings().llm_model,
             "max_tokens": 8000,
             "system": system,
             "messages": messages,
-            "output_config": { "effort": state.cfg.llm_effort },
+            "output_config": { "effort": state.settings().llm_effort },
             "tools": tools(),
         });
         let resp = llm::send(&state, &request, false).await?;

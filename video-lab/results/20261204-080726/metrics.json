@@ -1,0 +1,1783 @@
+{
+ "run_id": "20261204-080726",
+ "meta": {
+  "cpu_model": "12th Gen Intel(R) Core(TM) i5-12400F",
+  "nproc": 8,
+  "mem_mb": 24034,
+  "ffmpeg": "ffmpeg version 5.1.9-0+deb12u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "faster_whisper": "1.1.1",
+  "ctranslate2": "4.9.1",
+  "python": "3.11.18",
+  "host_note": ""
+ },
+ "steps": {
+  "synth": {
+   "runs": [
+    {
+     "wall_s": 204.804,
+     "cpu_s": 802.69,
+     "user_s": 783.47,
+     "sys_s": 19.22,
+     "peak_rss_mb": 584.6,
+     "n_procs": 14,
+     "load_start": {
+      "load1": 2.81,
+      "load5": 2.88,
+      "load15": 2.19,
+      "uptime_s": 32351,
+      "at": "2026-12-04T08:15:19+00:00"
+     },
+     "load_end": {
+      "load1": 10.41,
+      "load5": 6.35,
+      "load15": 3.67,
+      "uptime_s": 32556,
+      "at": "2026-12-04T08:18:44+00:00"
+     }
+    }
+   ],
+   "note": "Generation of the synthetic input itself (not a pipeline cost).",
+   "tts_engine": [
+    "edge-tts vi-VN-HoaiMyNeural"
+   ],
+   "takes": 14,
+   "take_durations_s": {
+    "S1-T1": 22.98,
+    "S1-T2": 14.07,
+    "S2-T1": 22.64,
+    "S2-T2": 13.67,
+    "S3-T1": 23.13,
+    "S3-T2": 14.24,
+    "S4-T1": 22.23,
+    "S4-T2": 13.87,
+    "S5-T1": 23.57,
+    "S5-T2": 14.6,
+    "S6-T1": 21.97,
+    "S6-T2": 13.23,
+    "S7-T1": 23.47,
+    "S7-T2": 14.48
+   },
+   "raw_total_s": 258.14,
+   "raw_bytes": 389424428,
+   "raw_bitrate_mbps": 12.07,
+   "noise_vs_overall_mean_db": [
+    [
+     -52.0,
+     -28.9
+    ],
+    [
+     -51.9,
+     -28.6
+    ],
+    [
+     -52.1,
+     -28.7
+    ],
+    [
+     -52.2,
+     -28.4
+    ]
+   ],
+   "done": true,
+   "step_wall_s": 204.8
+  },
+  "normalize": {
+   "error": "command failed (1): ffmpeg -y -hide_banner -nostdin -loglevel error -i /cache/work/20261204-080726/raw/S1-T1.mp4 -vf scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p,setsar=1 -af loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000 -c:v libx264 -preset veryfast -crf 20 -g 30 -c:a aac -b:a 160k -ar 48000 -movflags +faststart /cache/work/20261204-080726/norm/S1-T1.mp\n[Parsed_aresample_1 @ 0x5e7c74a3dfc0] Cannot select channel layout for the link between filters Parsed_aresample_1 and format_out_0_1.\nError reinitializing filters!\nFailed to inject frame into filter network: Invalid argument\nError while processing the decoded data for stream #0:1\n",
+   "runs": [
+    {
+     "wall_s": 86.869,
+     "cpu_s": 464.86,
+     "user_s": 452.2,
+     "sys_s": 12.66,
+     "peak_rss_mb": 681.2,
+     "n_procs": 14,
+     "load_start": {
+      "load1": 7.08,
+      "load5": 5.89,
+      "load15": 3.58,
+      "uptime_s": 32577,
+      "at": "2026-12-04T08:19:05+00:00"
+     },
+     "load_end": {
+      "load1": 9.47,
+      "load5": 6.84,
+      "load15": 4.12,
+      "uptime_s": 32664,
+      "at": "2026-12-04T08:20:31+00:00"
+     },
+     "rep": 0
+    },
+    {
+     "wall_s": 93.122,
+     "cpu_s": 469.46,
+     "user_s": 456.64,
+     "sys_s": 12.82,
+     "peak_rss_mb": 681.3,
+     "n_procs": 14,
+     "load_start": {
+      "load1": 9.47,
+      "load5": 6.84,
+      "load15": 4.12,
+      "uptime_s": 32664,
+      "at": "2026-12-04T08:20:31+00:00"
+     },
+     "load_end": {
+      "load1": 12.18,
+      "load5": 8.47,
+      "load15": 4.97,
+      "uptime_s": 32757,
+      "at": "2026-12-04T08:22:05+00:00"
+     },
+     "rep": 1
+    }
+   ],
+   "summary": {
+    "n": 2,
+    "wall_min": 86.869,
+    "wall_median": 89.995,
+    "cpu_min": 464.86,
+    "cpu_median": 467.16,
+    "peak_rss_mb": 681.3
+   },
+   "settings": "x264 veryfast CRF20, AAC 160k 48k, single-pass loudnorm -16 LUFS",
+   "norm_bytes": 519742732,
+   "done": true,
+   "step_wall_s": 180.0
+  },
+  "audio": {
+   "runs": [
+    {
+     "wall_s": 3.577,
+     "cpu_s": 2.22,
+     "user_s": 1.76,
+     "sys_s": 0.46,
+     "peak_rss_mb": 59.7,
+     "n_procs": 28,
+     "load_start": {
+      "load1": 12.18,
+      "load5": 8.47,
+      "load15": 4.97,
+      "uptime_s": 32757,
+      "at": "2026-12-04T08:22:05+00:00"
+     },
+     "load_end": {
+      "load1": 12.18,
+      "load5": 8.47,
+      "load15": 4.97,
+      "uptime_s": 32761,
+      "at": "2026-12-04T08:22:08+00:00"
+     },
+     "rep": 0
+    },
+    {
+     "wall_s": 3.535,
+     "cpu_s": 2.31,
+     "user_s": 1.8,
+     "sys_s": 0.51,
+     "peak_rss_mb": 60.0,
+     "n_procs": 28,
+     "load_start": {
+      "load1": 12.18,
+      "load5": 8.47,
+      "load15": 4.97,
+      "uptime_s": 32761,
+      "at": "2026-12-04T08:22:08+00:00"
+     },
+     "load_end": {
+      "load1": 11.37,
+      "load5": 8.36,
+      "load15": 4.95,
+      "uptime_s": 32764,
+      "at": "2026-12-04T08:22:12+00:00"
+     },
+     "rep": 1
+    }
+   ],
+   "summary": {
+    "n": 2,
+    "wall_min": 3.535,
+    "wall_median": 3.556,
+    "cpu_min": 2.22,
+    "cpu_median": 2.265,
+    "peak_rss_mb": 60.0
+   },
+   "wav_bytes": 8264090,
+   "audio_total_s": 258.22,
+   "done": true,
+   "step_wall_s": 7.1
+  },
+  "asr": {
+   "models": {
+    "small/cpu/int8": {
+     "download": {
+      "bytes": 486212372,
+      "first_fetch_wall_s": 290.299
+     },
+     "runs": [
+      {
+       "wall_s": 126.968,
+       "cpu_s": 369.91,
+       "user_s": 289.33,
+       "sys_s": 80.58,
+       "peak_rss_mb": 833.6,
+       "n_procs": 1,
+       "load_start": {
+        "load1": 8.24,
+        "load5": 7.94,
+        "load15": 4.93,
+        "uptime_s": 32797,
+        "at": "2026-12-04T08:22:46+00:00"
+       },
+       "load_end": {
+        "load1": 5.12,
+        "load5": 6.97,
+        "load15": 4.96,
+        "uptime_s": 32924,
+        "at": "2026-12-04T08:24:53+00:00"
+       },
+       "rep": 0,
+       "load_s": 1.64,
+       "transcribe_s": 124.45,
+       "audio_s": 258.22,
+       "vram": {
+        "max_used_mb": null
+       },
+       "cpu_s_per_audio_min": 85.95,
+       "rtf_transcribe": 0.482
+      },
+      {
+       "wall_s": 130.274,
+       "cpu_s": 378.65,
+       "user_s": 299.32,
+       "sys_s": 79.33,
+       "peak_rss_mb": 833.8,
+       "n_procs": 1,
+       "load_start": {
+        "load1": 5.12,
+        "load5": 6.97,
+        "load15": 4.96,
+        "uptime_s": 32924,
+        "at": "2026-12-04T08:24:53+00:00"
+       },
+       "load_end": {
+        "load1": 5.64,
+        "load5": 6.65,
+        "load15": 5.12,
+        "uptime_s": 33055,
+        "at": "2026-12-04T08:27:03+00:00"
+       },
+       "rep": 1,
+       "load_s": 1.74,
+       "transcribe_s": 127.69,
+       "audio_s": 258.22,
+       "vram": {
+        "max_used_mb": null
+       },
+       "cpu_s_per_audio_min": 87.98,
+       "rtf_transcribe": 0.4945
+      }
+     ],
+     "summary": {
+      "n": 2,
+      "wall_min": 126.968,
+      "wall_median": 128.621,
+      "cpu_min": 369.91,
+      "cpu_median": 374.28,
+      "peak_rss_mb": 833.8
+     },
+     "cpu_s_per_audio_min_min": 85.95,
+     "cpu_s_per_audio_min_median": 86.97,
+     "load_s_min": 1.64,
+     "rtf_min": 0.482,
+     "wer_all": {
+      "wer": 0.1122,
+      "substitutions": 54,
+      "deletions": 0,
+      "insertions": 4,
+      "ref_words": 517,
+      "cer": 0.0453
+     },
+     "wer_clean_takes": {
+      "wer": 0.1137,
+      "substitutions": 22,
+      "deletions": 0,
+      "insertions": 2,
+      "ref_words": 211,
+      "cer": 0.0372
+     },
+     "wer_flub_takes": {
+      "wer": 0.1111,
+      "substitutions": 32,
+      "deletions": 0,
+      "insertions": 2,
+      "ref_words": 306,
+      "cer": 0.0511
+     },
+     "sample": {
+      "S1-T1": "Xong lì mà không hề khô, ờ em nói lại nha. Xong lì mà không hề khô muôi, có thật không mọi người. Hôm nay em, hôm nay em thử luôn chơi xong chêm về vết rô xế mới về của xót cho mọi người xem nhé.",
+      "S1-T2": "Xong lì mà không hệ khu mùi, có thật không mọi người. Hôm nay em thử luôn cây son kem về vết rô xé mới về của shop cho mọi người xem nha."
+     },
+     "done": true
+    },
+    "medium/cpu/int8": {
+     "download": {
+      "bytes": 1530571735,
+      "first_fetch_wall_s": 711.576
+     },
+     "runs": [
+      {
+       "wall_s": 270.519,
+       "cpu_s": 821.8,
+       "user_s": 656.22,
+       "sys_s": 165.58,
+       "peak_rss_mb": 2156.2,
+       "n_procs": 1,
+       "load_start": {
+        "load1": 1.3,
+        "load5": 4.25,
+        "load15": 4.46,
+        "uptime_s": 33232,
+        "at": "2026-12-04T08:30:00+00:00"
+       },
+       "load_end": {
+        "load1": 4.57,
+        "load5": 4.56,
+        "load15": 4.54,
+        "uptime_s": 33502,
+        "at": "2026-12-04T08:34:31+00:00"
+       },
+       "rep": 0,
+       "load_s": 3.78,
+       "transcribe_s": 265.85,
+       "audio_s": 258.22,
+       "vram": {
+        "max_used_mb": null
+       },
+       "cpu_s_per_audio_min": 190.95,
+       "rtf_transcribe": 1.0295
+      },
+      {
+       "wall_s": 264.191,
+       "cpu_s": 809.33,
+       "user_s": 648.8,
+       "sys_s": 160.53,
+       "peak_rss_mb": 2155.5,
+       "n_procs": 1,
+       "load_start": {
+        "load1": 4.57,
+        "load5": 4.56,
+        "load15": 4.54,
+        "uptime_s": 33502,
+        "at": "2026-12-04T08:34:31+00:00"
+       },
+       "load_end": {
+        "load1": 5.15,
+        "load5": 4.79,
+        "load15": 4.63,
+        "uptime_s": 33766,
+        "at": "2026-12-04T08:38:55+00:00"
+       },
+       "rep": 1,
+       "load_s": 3.97,
+       "transcribe_s": 259.29,
+       "audio_s": 258.22,
+       "vram": {
+        "max_used_mb": null
+       },
+       "cpu_s_per_audio_min": 188.06,
+       "rtf_transcribe": 1.0041
+      }
+     ],
+     "summary": {
+      "n": 2,
+      "wall_min": 264.191,
+      "wall_median": 267.355,
+      "cpu_min": 809.33,
+      "cpu_median": 815.565,
+      "peak_rss_mb": 2156.2
+     },
+     "cpu_s_per_audio_min_min": 188.06,
+     "cpu_s_per_audio_min_median": 189.5,
+     "load_s_min": 3.78,
+     "rtf_min": 1.0041,
+     "wer_all": {
+      "wer": 0.0542,
+      "substitutions": 26,
+      "deletions": 1,
+      "insertions": 1,
+      "ref_words": 517,
+      "cer": 0.0224
+     },
+     "wer_clean_takes": {
+      "wer": 0.0711,
+      "substitutions": 14,
+      "deletions": 0,
+      "insertions": 1,
+      "ref_words": 211,
+      "cer": 0.0293
+     },
+     "wer_flub_takes": {
+      "wer": 0.0425,
+      "substitutions": 12,
+      "deletions": 1,
+      "insertions": 0,
+      "ref_words": 306,
+      "cer": 0.0176
+     },
+     "sample": {
+      "S1-T1": "Rong lì mà không hề khô, ờ em nói lại nha Rong lì mà không hề khô môi, có thật không mọi người Hôm nay em, hôm nay em thử luôn trầy rong kem VVETROSAE mới về của shop cho mọi người xem nhé",
+      "S1-T2": "Rong lì mà không hề khô môi, có thật không mọi người? Hôm nay em thử luôn cây rong kem VVET Rô xé mới về của shop cho mọi người xem nhé!"
+     },
+     "done": true
+    },
+    "large-v3-turbo/cpu/int8": {
+     "download": {
+      "bytes": 1621665983,
+      "first_fetch_wall_s": 436.71
+     },
+     "runs": [
+      {
+       "wall_s": 129.369,
+       "cpu_s": 493.01,
+       "user_s": 424.57,
+       "sys_s": 68.44,
+       "peak_rss_mb": 2052.8,
+       "n_procs": 1,
+       "load_start": {
+        "load1": 2.11,
+        "load5": 3.45,
+        "load15": 4.13,
+        "uptime_s": 33943,
+        "at": "2026-12-04T08:41:52+00:00"
+       },
+       "load_end": {
+        "load1": 4.78,
+        "load5": 4.11,
+        "load15": 4.29,
+        "uptime_s": 34072,
+        "at": "2026-12-04T08:44:01+00:00"
+       },
+       "rep": 0,
+       "load_s": 3.48,
+       "transcribe_s": 124.75,
+       "audio_s": 258.22,
+       "vram": {
+        "max_used_mb": null
+       },
+       "cpu_s_per_audio_min": 114.56,
+       "rtf_transcribe": 0.4831
+      },
+      {
+       "wall_s": 130.547,
+       "cpu_s": 496.91,
+       "user_s": 428.23,
+       "sys_s": 68.68,
+       "peak_rss_mb": 2053.5,
+       "n_procs": 1,
+       "load_start": {
+        "load1": 4.78,
+        "load5": 4.11,
+        "load15": 4.29,
+        "uptime_s": 34072,
+        "at": "2026-12-04T08:44:01+00:00"
+       },
+       "load_end": {
+        "load1": 3.74,
+        "load5": 4.02,
+        "load15": 4.23,
+        "uptime_s": 34203,
+        "at": "2026-12-04T08:46:12+00:00"
+       },
+       "rep": 1,
+       "load_s": 3.55,
+       "transcribe_s": 125.81,
+       "audio_s": 258.22,
+       "vram": {
+        "max_used_mb": null
+       },
+       "cpu_s_per_audio_min": 115.46,
+       "rtf_transcribe": 0.4872
+      }
+     ],
+     "summary": {
+      "n": 2,
+      "wall_min": 129.369,
+      "wall_median": 129.958,
+      "cpu_min": 493.01,
+      "cpu_median": 494.96,
+      "peak_rss_mb": 2053.5
+     },
+     "cpu_s_per_audio_min_min": 114.56,
+     "cpu_s_per_audio_min_median": 115.01,
+     "load_s_min": 3.48,
+     "rtf_min": 0.4831,
+     "wer_all": {
+      "wer": 0.089,
+      "substitutions": 16,
+      "deletions": 15,
+      "insertions": 15,
+      "ref_words": 517,
+      "cer": 0.0734
+     },
+     "wer_clean_takes": {
+      "wer": 0.0284,
+      "substitutions": 5,
+      "deletions": 1,
+      "insertions": 0,
+      "ref_words": 211,
+      "cer": 0.0147
+     },
+     "wer_flub_takes": {
+      "wer": 0.1307,
+      "substitutions": 11,
+      "deletions": 14,
+      "insertions": 15,
+      "ref_words": 306,
+      "cer": 0.1149
+     },
+     "sample": {
+      "S1-T1": "Son lì mà không hề khô, ờ, em nói lại nha Son lì mà không hề khô môi, có thật không mọi người Hôm nay em, hôm nay em thử luôn chơi son kem VVT Rosé mới về của shop cho mọi người xem nhé",
+      "S1-T2": "Son lì mà không hề khô môi, có thật không mọi người Hôm nay em thử luôn cây son kem VVTroxé mới về của shop cho mọi người xem nhé"
+     },
+     "done": true
+    },
+    "large-v3-turbo+vad/cpu/int8": {
+     "download": {
+      "bytes": 1621665983,
+      "first_fetch_wall_s": 246.615
+     },
+     "runs": [
+      {
+       "wall_s": 123.309,
+       "cpu_s": 469.46,
+       "user_s": 399.06,
+       "sys_s": 70.4,
+       "peak_rss_mb": 2066.5,
+       "n_procs": 1,
+       "load_start": {
+        "load1": 0.42,
+        "load5": 0.45,
+        "load15": 1.6,
+        "uptime_s": 35306,
+        "at": "2026-12-04T09:04:35+00:00"
+       },
+       "load_end": {
+        "load1": 5.43,
+        "load5": 2.31,
+        "load15": 2.14,
+        "uptime_s": 35429,
+        "at": "2026-12-04T09:06:38+00:00"
+       },
+       "rep": 0,
+       "load_s": 3.6,
+       "transcribe_s": 118.63,
+       "audio_s": 258.22,
+       "vram": {
+        "max_used_mb": null
+       },
+       "cpu_s_per_audio_min": 109.08,
+       "rtf_transcribe": 0.4594
+      },
+      {
+       "wall_s": 122.177,
+       "cpu_s": 463.97,
+       "user_s": 394.92,
+       "sys_s": 69.05,
+       "peak_rss_mb": 2066.6,
+       "n_procs": 1,
+       "load_start": {
+        "load1": 5.43,
+        "load5": 2.31,
+        "load15": 2.14,
+        "uptime_s": 35429,
+        "at": "2026-12-04T09:06:38+00:00"
+       },
+       "load_end": {
+        "load1": 5.04,
+        "load5": 3.19,
+        "load15": 2.48,
+        "uptime_s": 35551,
+        "at": "2026-12-04T09:08:40+00:00"
+       },
+       "rep": 1,
+       "load_s": 3.35,
+       "transcribe_s": 117.76,
+       "audio_s": 258.22,
+       "vram": {
+        "max_used_mb": null
+       },
+       "cpu_s_per_audio_min": 107.81,
+       "rtf_transcribe": 0.456
+      }
+     ],
+     "summary": {
+      "n": 2,
+      "wall_min": 122.177,
+      "wall_median": 122.743,
+      "cpu_min": 463.97,
+      "cpu_median": 466.715,
+      "peak_rss_mb": 2066.6
+     },
+     "cpu_s_per_audio_min_min": 107.81,
+     "cpu_s_per_audio_min_median": 108.44,
+     "load_s_min": 3.35,
+     "rtf_min": 0.456,
+     "wer_all": {
+      "wer": 0.058,
+      "substitutions": 14,
+      "deletions": 16,
+      "insertions": 0,
+      "ref_words": 517,
+      "cer": 0.0393
+     },
+     "wer_clean_takes": {
+      "wer": 0.0332,
+      "substitutions": 6,
+      "deletions": 1,
+      "insertions": 0,
+      "ref_words": 211,
+      "cer": 0.018
+     },
+     "wer_flub_takes": {
+      "wer": 0.0752,
+      "substitutions": 8,
+      "deletions": 15,
+      "insertions": 0,
+      "ref_words": 306,
+      "cer": 0.0543
+     },
+     "sample": {
+      "S1-T1": "Son lì mà không hề khô, ờ em nói lại nha Son lì mà không hề khô môi, có thật không mọi người Hôm nay em, hôm nay em thử luôn tây son kem VVTroxé mới về của shop cho mọi người xem nhé",
+      "S1-T2": "Son lì mà không hề khô môi Có thật không mọi người Hôm nay em thử luôn cây son kem VVTroce mới về của shop cho mọi người xem nhé"
+     },
+     "done": true
+    },
+    "large-v3-turbo+vad+prompt/cpu/int8": {
+     "download": {
+      "bytes": 1621665983,
+      "first_fetch_wall_s": 240.555
+     },
+     "runs": [
+      {
+       "wall_s": 120.27,
+       "cpu_s": 457.89,
+       "user_s": 397.26,
+       "sys_s": 60.63,
+       "peak_rss_mb": 2075.1,
+       "n_procs": 1,
+       "load_start": {
+        "load1": 5.04,
+        "load5": 3.19,
+        "load15": 2.48,
+        "uptime_s": 35552,
+        "at": "2026-12-04T09:08:41+00:00"
+       },
+       "load_end": {
+        "load1": 4.59,
+        "load5": 3.63,
+        "load15": 2.73,
+        "uptime_s": 35673,
+        "at": "2026-12-04T09:10:41+00:00"
+       },
+       "rep": 0,
+       "load_s": 3.91,
+       "transcribe_s": 115.24,
+       "audio_s": 258.22,
+       "vram": {
+        "max_used_mb": null
+       },
+       "cpu_s_per_audio_min": 106.4,
+       "rtf_transcribe": 0.4463
+      },
+      {
+       "wall_s": 119.302,
+       "cpu_s": 455.4,
+       "user_s": 396.29,
+       "sys_s": 59.11,
+       "peak_rss_mb": 2073.7,
+       "n_procs": 1,
+       "load_start": {
+        "load1": 4.59,
+        "load5": 3.63,
+        "load15": 2.73,
+        "uptime_s": 35673,
+        "at": "2026-12-04T09:10:41+00:00"
+       },
+       "load_end": {
+        "load1": 4.36,
+        "load5": 3.92,
+        "load15": 2.95,
+        "uptime_s": 35792,
+        "at": "2026-12-04T09:12:41+00:00"
+       },
+       "rep": 1,
+       "load_s": 3.58,
+       "transcribe_s": 114.64,
+       "audio_s": 258.22,
+       "vram": {
+        "max_used_mb": null
+       },
+       "cpu_s_per_audio_min": 105.82,
+       "rtf_transcribe": 0.444
+      }
+     ],
+     "summary": {
+      "n": 2,
+      "wall_min": 119.302,
+      "wall_median": 119.786,
+      "cpu_min": 455.4,
+      "cpu_median": 456.645,
+      "peak_rss_mb": 2075.1
+     },
+     "cpu_s_per_audio_min_min": 105.82,
+     "cpu_s_per_audio_min_median": 106.11,
+     "load_s_min": 3.58,
+     "rtf_min": 0.444,
+     "wer_all": {
+      "wer": 0.1354,
+      "substitutions": 0,
+      "deletions": 70,
+      "insertions": 0,
+      "ref_words": 517,
+      "cer": 0.1276
+     },
+     "wer_clean_takes": {
+      "wer": 0.0,
+      "substitutions": 0,
+      "deletions": 0,
+      "insertions": 0,
+      "ref_words": 211,
+      "cer": 0.0
+     },
+     "wer_flub_takes": {
+      "wer": 0.2288,
+      "substitutions": 0,
+      "deletions": 70,
+      "insertions": 0,
+      "ref_words": 306,
+      "cer": 0.2179
+     },
+     "sample": {
+      "S1-T1": "Son lì mà không hề khô, ờ em nói lại nha. Son lì mà không hề khô môi, có thật không mọi người? Hôm nay em, hôm nay em thử luôn cây son kem Velvet Rosé mới về của shop cho mọi người xem nhé.",
+      "S1-T2": "Son lì mà không hề khô môi, có thật không mọi người? Hôm nay em thử luôn cây son kem Velvet Rosé mới về của shop cho mọi người xem nhé."
+     },
+     "done": true
+    }
+   },
+   "skipped": {
+    "large-v3/cpu/int8": "Hugging Face download of the 3.1 GB model stalled twice (at 1.9 GB and 1.1 GB, no progress for >10 min); skipped. large-v3-turbo is the faster distilled variant of the same model."
+   }
+  },
+  "frames": {
+   "variants": {
+    "h512": {
+     "runs": [
+      {
+       "wall_s": 20.717,
+       "cpu_s": 88.09,
+       "user_s": 82.73,
+       "sys_s": 5.36,
+       "peak_rss_mb": 163.8,
+       "n_procs": 14,
+       "load_start": {
+        "load1": 2.47,
+        "load5": 1.74,
+        "load15": 2.14,
+        "uptime_s": 36427,
+        "at": "2026-12-04T09:23:16+00:00"
+       },
+       "load_end": {
+        "load1": 3.29,
+        "load5": 1.97,
+        "load15": 2.2,
+        "uptime_s": 36448,
+        "at": "2026-12-04T09:23:37+00:00"
+       },
+       "rep": 0
+      },
+      {
+       "wall_s": 20.753,
+       "cpu_s": 87.55,
+       "user_s": 82.27,
+       "sys_s": 5.28,
+       "peak_rss_mb": 163.7,
+       "n_procs": 14,
+       "load_start": {
+        "load1": 3.29,
+        "load5": 1.97,
+        "load15": 2.2,
+        "uptime_s": 36448,
+        "at": "2026-12-04T09:23:37+00:00"
+       },
+       "load_end": {
+        "load1": 3.67,
+        "load5": 2.15,
+        "load15": 2.26,
+        "uptime_s": 36469,
+        "at": "2026-12-04T09:23:58+00:00"
+       },
+       "rep": 1
+      }
+     ],
+     "summary": {
+      "n": 2,
+      "wall_min": 20.717,
+      "wall_median": 20.735,
+      "cpu_min": 87.55,
+      "cpu_median": 87.82,
+      "peak_rss_mb": 163.8
+     },
+     "frame_w": 288,
+     "frame_h": 512,
+     "frames": 258,
+     "bytes": 7665714,
+     "est_tokens_per_frame": 197,
+     "est_tokens_total": 50826,
+     "frames_per_raw_min": 60.0,
+     "est_cost_usd_opus": 0.2033,
+     "est_cost_usd_sonnet": 0.1017,
+     "est_cost_usd_haiku": 0.0051
+    },
+    "h768": {
+     "runs": [
+      {
+       "wall_s": 20.747,
+       "cpu_s": 88.03,
+       "user_s": 82.71,
+       "sys_s": 5.32,
+       "peak_rss_mb": 176.9,
+       "n_procs": 14,
+       "load_start": {
+        "load1": 3.67,
+        "load5": 2.15,
+        "load15": 2.26,
+        "uptime_s": 36469,
+        "at": "2026-12-04T09:23:58+00:00"
+       },
+       "load_end": {
+        "load1": 3.45,
+        "load5": 2.22,
+        "load15": 2.28,
+        "uptime_s": 36490,
+        "at": "2026-12-04T09:24:18+00:00"
+       },
+       "rep": 0
+      },
+      {
+       "wall_s": 20.699,
+       "cpu_s": 88.34,
+       "user_s": 83.12,
+       "sys_s": 5.22,
+       "peak_rss_mb": 177.3,
+       "n_procs": 14,
+       "load_start": {
+        "load1": 3.45,
+        "load5": 2.22,
+        "load15": 2.28,
+        "uptime_s": 36490,
+        "at": "2026-12-04T09:24:18+00:00"
+       },
+       "load_end": {
+        "load1": 4.24,
+        "load5": 2.48,
+        "load15": 2.36,
+        "uptime_s": 36510,
+        "at": "2026-12-04T09:24:39+00:00"
+       },
+       "rep": 1
+      }
+     ],
+     "summary": {
+      "n": 2,
+      "wall_min": 20.699,
+      "wall_median": 20.723,
+      "cpu_min": 88.03,
+      "cpu_median": 88.185,
+      "peak_rss_mb": 177.3
+     },
+     "frame_w": 432,
+     "frame_h": 768,
+     "frames": 258,
+     "bytes": 15555428,
+     "est_tokens_per_frame": 442,
+     "est_tokens_total": 114036,
+     "frames_per_raw_min": 60.0,
+     "est_cost_usd_opus": 0.4561,
+     "est_cost_usd_sonnet": 0.2281,
+     "est_cost_usd_haiku": 0.0114
+    }
+   },
+   "raw_total_s": 258.14,
+   "done": true,
+   "step_wall_s": 82.9
+  },
+  "edl_fallback": {
+   "step_wall_s": 0.0
+  },
+  "audio_mix": {
+   "error": "object of type 'int' has no len()",
+   "runs": [
+    {
+     "wall_s": 3.905,
+     "cpu_s": 3.93,
+     "user_s": 3.67,
+     "sys_s": 0.26,
+     "peak_rss_mb": 153.8,
+     "n_procs": 3,
+     "load_start": {
+      "load1": 10.3,
+      "load5": 6.96,
+      "load15": 4.17,
+      "uptime_s": 36935,
+      "at": "2026-12-04T09:31:43+00:00"
+     },
+     "load_end": {
+      "load1": 10.52,
+      "load5": 7.06,
+      "load15": 4.22,
+      "uptime_s": 36939,
+      "at": "2026-12-04T09:31:47+00:00"
+     },
+     "rep": 0
+    },
+    {
+     "wall_s": 3.565,
+     "cpu_s": 3.57,
+     "user_s": 3.33,
+     "sys_s": 0.24,
+     "peak_rss_mb": 154.1,
+     "n_procs": 3,
+     "load_start": {
+      "load1": 10.52,
+      "load5": 7.06,
+      "load15": 4.22,
+      "uptime_s": 36939,
+      "at": "2026-12-04T09:31:47+00:00"
+     },
+     "load_end": {
+      "load1": 9.76,
+      "load5": 6.96,
+      "load15": 4.2,
+      "uptime_s": 36942,
+      "at": "2026-12-04T09:31:51+00:00"
+     },
+     "rep": 1
+    }
+   ],
+   "summary": {
+    "n": 2,
+    "wall_min": 3.565,
+    "wall_median": 3.735,
+    "cpu_min": 3.57,
+    "cpu_median": 3.75,
+    "peak_rss_mb": 154.1
+   },
+   "loudnorm_pass1": {
+    "input_i": "-16.40",
+    "input_tp": "-2.50",
+    "input_lra": "3.40",
+    "input_thresh": "-27.04",
+    "output_i": "-14.14",
+    "output_tp": "-1.50",
+    "output_lra": "3.10",
+    "output_thresh": "-24.68",
+    "normalization_type": "dynamic",
+    "target_offset": "0.14"
+   },
+   "caption_events": 55,
+   "caption_words": 211,
+   "output_duration_s": 61.93,
+   "pieces": 12,
+   "done": true,
+   "step_wall_s": 7.5
+  },
+  "render_draft": {
+   "runs": [
+    {
+     "wall_s": 10.11,
+     "cpu_s": 42.31,
+     "user_s": 39.8,
+     "sys_s": 2.51,
+     "peak_rss_mb": 1266.9,
+     "n_procs": 1,
+     "load_start": {
+      "load1": 9.76,
+      "load5": 6.96,
+      "load15": 4.2,
+      "uptime_s": 36942,
+      "at": "2026-12-04T09:31:51+00:00"
+     },
+     "load_end": {
+      "load1": 9.15,
+      "load5": 6.93,
+      "load15": 4.22,
+      "uptime_s": 36952,
+      "at": "2026-12-04T09:32:01+00:00"
+     },
+     "rep": 0
+    },
+    {
+     "wall_s": 10.137,
+     "cpu_s": 42.06,
+     "user_s": 39.5,
+     "sys_s": 2.56,
+     "peak_rss_mb": 1268.2,
+     "n_procs": 1,
+     "load_start": {
+      "load1": 9.15,
+      "load5": 6.93,
+      "load15": 4.22,
+      "uptime_s": 36952,
+      "at": "2026-12-04T09:32:01+00:00"
+     },
+     "load_end": {
+      "load1": 8.5,
+      "load5": 6.86,
+      "load15": 4.23,
+      "uptime_s": 36962,
+      "at": "2026-12-04T09:32:11+00:00"
+     },
+     "rep": 1
+    }
+   ],
+   "summary": {
+    "n": 2,
+    "wall_min": 10.11,
+    "wall_median": 10.123,
+    "cpu_min": 42.06,
+    "cpu_median": 42.185,
+    "peak_rss_mb": 1268.2
+   },
+   "bytes": 10666038,
+   "settings": "540x960 x264 veryfast CRF28, AAC 128k",
+   "output_s": 61.93,
+   "done": true,
+   "step_wall_s": 20.3,
+   "error": "command failed (1): ffmpeg -y -hide_banner -nostdin -loglevel error -ss 2.1333 -t 0.0334 -i /cache/work/20261204-080726/norm/S1-T2.mp4 -ss 2.1667 -t 1.6000 -i /cache/work/20261204-080726/norm/S1-T2.mp4 -ss 3.7667 -t 7.0333 -i /cache/work/20261204-080726/norm/S1-T2.mp4 -ss 2.0333 -t 8.3667 -i /cache/work/20261204-080726/norm/S2-T2.mp4 -ss 2.2333 -t 8.7334 -i /cache/work/20261204-080726/norm/S3-T2.mp4 -ss 2.3333 -t 8.2\n/lab/results/20261204-080726/sample-draft.mp4: Invalid argument\n"
+  },
+  "llm_script": {
+   "call": {
+    "label": "script",
+    "at": "2026-12-04T09:24:39+00:00",
+    "model": "claude-opus-5-5",
+    "request_bytes": 1470,
+    "latency_s": 32.3,
+    "http_status": 200,
+    "input_tokens": 607,
+    "output_tokens": 3232,
+    "stop_reason": "end_turn",
+    "cost_usd_opus": 0.06707
+   },
+   "valid_json": true,
+   "done": true,
+   "note": "Footage uses the fixed SCRIPT in bench.py so WER has stable ground truth.",
+   "step_wall_s": 32.3
+  },
+  "llm_vision": {
+   "call": {
+    "label": "vision",
+    "at": "2026-12-04T09:25:11+00:00",
+    "model": "claude-opus-5-5",
+    "request_bytes": 10246201,
+    "latency_s": 25.42,
+    "http_status": 200,
+    "input_tokens": 55395,
+    "output_tokens": 2264,
+    "stop_reason": "end_turn",
+    "cost_usd_opus": 0.26686
+   },
+   "images": 258,
+   "est_image_tokens": 50826,
+   "actual_input_tokens": 55395,
+   "tokens_per_image_actual": 214.7,
+   "valid_json": true,
+   "done": true,
+   "step_wall_s": 25.5
+  },
+  "llm_edl": {
+   "call": {
+    "label": "edl",
+    "at": "2026-12-04T09:25:37+00:00",
+    "model": "claude-opus-5-5",
+    "request_bytes": 10211,
+    "latency_s": 54.29,
+    "http_status": 200,
+    "input_tokens": 6117,
+    "output_tokens": 6608,
+    "stop_reason": "end_turn",
+    "cost_usd_opus": 0.15663
+   },
+   "asr_model_used": "medium/cpu/int8",
+   "validation_errors": [],
+   "edl_used": "llm",
+   "output_duration_s": 59.97,
+   "done": true,
+   "step_wall_s": 54.3
+  },
+  "llm_qa": {
+   "call": {
+    "label": "qa",
+    "at": "2026-12-04T09:27:35+00:00",
+    "model": "claude-opus-5-5",
+    "request_bytes": 1657965,
+    "latency_s": 38.92,
+    "http_status": 200,
+    "input_tokens": 10087,
+    "output_tokens": 3765,
+    "stop_reason": "end_turn",
+    "cost_usd_opus": 0.11565
+   },
+   "frames": 12,
+   "frame_size": "540x960",
+   "frame_extract": {
+    "wall_s": 40.59,
+    "cpu_s": 3.03,
+    "user_s": 2.46,
+    "sys_s": 0.57,
+    "peak_rss_mb": 94.4,
+    "n_procs": 12,
+    "load_start": {
+     "load1": 3.91,
+     "load5": 2.53,
+     "load15": 2.36,
+     "uptime_s": 36685,
+     "at": "2026-12-04T09:27:33+00:00"
+    },
+    "load_end": {
+     "load1": 2.28,
+     "load5": 2.27,
+     "load15": 2.28,
+     "uptime_s": 36725,
+     "at": "2026-12-04T09:28:14+00:00"
+    }
+   },
+   "est_image_tokens": 8294,
+   "valid_json": true,
+   "overall_pass": false,
+   "done": true,
+   "step_wall_s": 40.6
+  },
+  "render_final": {
+   "presets": {
+    "veryfast": {
+     "runs": [
+      {
+       "wall_s": 18.325,
+       "cpu_s": 100.69,
+       "user_s": 97.79,
+       "sys_s": 2.9,
+       "peak_rss_mb": 1590.7,
+       "n_procs": 1,
+       "load_start": {
+        "load1": 8.5,
+        "load5": 6.86,
+        "load15": 4.23,
+        "uptime_s": 36962,
+        "at": "2026-12-04T09:32:11+00:00"
+       },
+       "load_end": {
+        "load1": 9.52,
+        "load5": 7.2,
+        "load15": 4.4,
+        "uptime_s": 36981,
+        "at": "2026-12-04T09:32:29+00:00"
+       },
+       "rep": 0
+      },
+      {
+       "wall_s": 18.265,
+       "cpu_s": 100.04,
+       "user_s": 97.29,
+       "sys_s": 2.75,
+       "peak_rss_mb": 1589.6,
+       "n_procs": 1,
+       "load_start": {
+        "load1": 9.52,
+        "load5": 7.2,
+        "load15": 4.4,
+        "uptime_s": 36981,
+        "at": "2026-12-04T09:32:29+00:00"
+       },
+       "load_end": {
+        "load1": 9.89,
+        "load5": 7.39,
+        "load15": 4.5,
+        "uptime_s": 36999,
+        "at": "2026-12-04T09:32:48+00:00"
+       },
+       "rep": 1
+      }
+     ],
+     "summary": {
+      "n": 2,
+      "wall_min": 18.265,
+      "wall_median": 18.295,
+      "cpu_min": 100.04,
+      "cpu_median": 100.365,
+      "peak_rss_mb": 1590.7
+     },
+     "bytes": 64542063,
+     "done": true
+    },
+    "medium": {
+     "runs": [
+      {
+       "wall_s": 31.06,
+       "cpu_s": 208.85,
+       "user_s": 205.91,
+       "sys_s": 2.94,
+       "peak_rss_mb": 1813.4,
+       "n_procs": 1,
+       "load_start": {
+        "load1": 9.89,
+        "load5": 7.39,
+        "load15": 4.5,
+        "uptime_s": 36999,
+        "at": "2026-12-04T09:32:48+00:00"
+       },
+       "load_end": {
+        "load1": 10.55,
+        "load5": 7.85,
+        "load15": 4.77,
+        "uptime_s": 37030,
+        "at": "2026-12-04T09:33:19+00:00"
+       },
+       "rep": 0
+      },
+      {
+       "wall_s": 31.055,
+       "cpu_s": 208.81,
+       "user_s": 206.01,
+       "sys_s": 2.8,
+       "peak_rss_mb": 1812.9,
+       "n_procs": 1,
+       "load_start": {
+        "load1": 10.55,
+        "load5": 7.85,
+        "load15": 4.77,
+        "uptime_s": 37030,
+        "at": "2026-12-04T09:33:19+00:00"
+       },
+       "load_end": {
+        "load1": 12.08,
+        "load5": 8.48,
+        "load15": 5.08,
+        "uptime_s": 37061,
+        "at": "2026-12-04T09:33:50+00:00"
+       },
+       "rep": 1
+      }
+     ],
+     "summary": {
+      "n": 2,
+      "wall_min": 31.055,
+      "wall_median": 31.057,
+      "cpu_min": 208.81,
+      "cpu_median": 208.83,
+      "peak_rss_mb": 1813.4
+     },
+     "bytes": 64758914,
+     "done": true
+    },
+    "slow": {
+     "runs": [
+      {
+       "wall_s": 45.708,
+       "cpu_s": 298.83,
+       "user_s": 295.16,
+       "sys_s": 3.67,
+       "peak_rss_mb": 1890.8,
+       "n_procs": 1,
+       "load_start": {
+        "load1": 12.08,
+        "load5": 8.48,
+        "load15": 5.08,
+        "uptime_s": 37061,
+        "at": "2026-12-04T09:33:50+00:00"
+       },
+       "load_end": {
+        "load1": 12.74,
+        "load5": 9.14,
+        "load15": 5.46,
+        "uptime_s": 37107,
+        "at": "2026-12-04T09:34:36+00:00"
+       },
+       "rep": 0
+      },
+      {
+       "wall_s": 46.072,
+       "cpu_s": 298.26,
+       "user_s": 294.65,
+       "sys_s": 3.61,
+       "peak_rss_mb": 1891.0,
+       "n_procs": 1,
+       "load_start": {
+        "load1": 12.74,
+        "load5": 9.14,
+        "load15": 5.46,
+        "uptime_s": 37107,
+        "at": "2026-12-04T09:34:36+00:00"
+       },
+       "load_end": {
+        "load1": 12.49,
+        "load5": 9.58,
+        "load15": 5.79,
+        "uptime_s": 37153,
+        "at": "2026-12-04T09:35:22+00:00"
+       },
+       "rep": 1
+      }
+     ],
+     "summary": {
+      "n": 2,
+      "wall_min": 45.708,
+      "wall_median": 45.89,
+      "cpu_min": 298.26,
+      "cpu_median": 298.545,
+      "peak_rss_mb": 1891.0
+     },
+     "bytes": 64944562,
+     "done": true
+    }
+   },
+   "kept_preset": "medium",
+   "output_s": 61.93,
+   "done": true,
+   "settings": "1080x1920 30fps x264 High, ABR 9M (maxrate 10M), AAC 192k 48k",
+   "step_wall_s": 190.9
+  },
+  "verify": {
+   "files": {
+    "sample-final.mp4": {
+     "container": "mov,mp4,m4a,3gp,3g2,mj2",
+     "duration_s": 61.967,
+     "bytes": 64758914,
+     "total_bitrate_mbps": 8.36,
+     "video": {
+      "codec": "h264",
+      "profile": "High",
+      "w": 1080,
+      "h": 1920,
+      "fps": 30.0,
+      "pix_fmt": "yuv420p",
+      "bitrate_mbps": 8.16
+     },
+     "audio": {
+      "codec": "aac",
+      "sample_rate": 48000,
+      "channels": 2,
+      "bitrate_kbps": 192
+     },
+     "loudness": {
+      "integrated_lufs": -14.0,
+      "lra_lu": 3.1,
+      "true_peak_dbfs": -1.4
+     },
+     "checks": {
+      "1080x1920": true,
+      "30fps": true,
+      "h264_high": true,
+      "aac_48k": true,
+      "bitrate_8_12mbps": true,
+      "loudness_-14_pm1": true,
+      "true_peak_le_-1": true
+     }
+    },
+    "sample-draft.mp4": {
+     "container": "mov,mp4,m4a,3gp,3g2,mj2",
+     "duration_s": 61.967,
+     "bytes": 10666038,
+     "total_bitrate_mbps": 1.38,
+     "video": {
+      "codec": "h264",
+      "profile": "High",
+      "w": 540,
+      "h": 960,
+      "fps": 30.0,
+      "pix_fmt": "yuv420p",
+      "bitrate_mbps": 1.24
+     },
+     "audio": {
+      "codec": "aac",
+      "sample_rate": 48000,
+      "channels": 2,
+      "bitrate_kbps": 128
+     },
+     "loudness": {
+      "integrated_lufs": -14.0,
+      "lra_lu": 3.2,
+      "true_peak_dbfs": -1.5
+     }
+    }
+   },
+   "done": true,
+   "step_wall_s": 4.6
+  },
+  "disk": {
+   "bytes": {
+    "raw_footage": 389424428,
+    "tts_and_voice_inputs": 25551880,
+    "normalized": 519742732,
+    "wav16k": 8264090,
+    "frames_512": 7665714,
+    "frames_768": 15555428,
+    "render_intermediates": 22557348,
+    "final_all_presets": 194245539,
+    "sample_final": 64758914,
+    "sample_draft": 10666038,
+    "asr_json": 165191,
+    "whisper_models_cache": 10906241670
+   },
+   "done": true,
+   "step_wall_s": 0.0
+  },
+  "asr_gpu": {
+   "models": {
+    "large-v3-turbo/cuda/float16": {
+     "download": {
+      "bytes": 1621665983,
+      "first_fetch_wall_s": 23.275
+     },
+     "runs": [
+      {
+       "wall_s": 11.117,
+       "cpu_s": 21.91,
+       "user_s": 19.59,
+       "sys_s": 2.32,
+       "peak_rss_mb": 1747.1,
+       "n_procs": 1,
+       "load_start": {
+        "load1": 4.42,
+        "load5": 7.5,
+        "load15": 5.44,
+        "uptime_s": 37258,
+        "at": "2026-12-04T09:37:07+00:00"
+       },
+       "load_end": {
+        "load1": 3.89,
+        "load5": 7.29,
+        "load15": 5.39,
+        "uptime_s": 37269,
+        "at": "2026-12-04T09:37:18+00:00"
+       },
+       "rep": 0,
+       "load_s": 1.4,
+       "transcribe_s": 8.5,
+       "audio_s": 258.22,
+       "vram": {
+        "max_used_mb": 5828,
+        "before_mb": 3574
+       },
+       "cpu_s_per_audio_min": 5.09,
+       "rtf_transcribe": 0.0329
+      },
+      {
+       "wall_s": 11.047,
+       "cpu_s": 21.86,
+       "user_s": 19.63,
+       "sys_s": 2.23,
+       "peak_rss_mb": 1746.9,
+       "n_procs": 1,
+       "load_start": {
+        "load1": 3.89,
+        "load5": 7.29,
+        "load15": 5.39,
+        "uptime_s": 37269,
+        "at": "2026-12-04T09:37:18+00:00"
+       },
+       "load_end": {
+        "load1": 3.25,
+        "load5": 6.98,
+        "load15": 5.32,
+        "uptime_s": 37280,
+        "at": "2026-12-04T09:37:29+00:00"
+       },
+       "rep": 1,
+       "load_s": 1.46,
+       "transcribe_s": 8.46,
+       "audio_s": 258.22,
+       "vram": {
+        "max_used_mb": 5824,
+        "before_mb": 3568
+       },
+       "cpu_s_per_audio_min": 5.08,
+       "rtf_transcribe": 0.0328
+      }
+     ],
+     "summary": {
+      "n": 2,
+      "wall_min": 11.047,
+      "wall_median": 11.082,
+      "cpu_min": 21.86,
+      "cpu_median": 21.885,
+      "peak_rss_mb": 1747.1
+     },
+     "cpu_s_per_audio_min_min": 5.08,
+     "cpu_s_per_audio_min_median": 5.08,
+     "load_s_min": 1.4,
+     "rtf_min": 0.0328,
+     "wer_all": {
+      "wer": 0.0967,
+      "substitutions": 15,
+      "deletions": 14,
+      "insertions": 21,
+      "ref_words": 517,
+      "cer": 0.0827
+     },
+     "wer_clean_takes": {
+      "wer": 0.0284,
+      "substitutions": 6,
+      "deletions": 0,
+      "insertions": 0,
+      "ref_words": 211,
+      "cer": 0.0147
+     },
+     "wer_flub_takes": {
+      "wer": 0.1438,
+      "substitutions": 9,
+      "deletions": 14,
+      "insertions": 21,
+      "ref_words": 306,
+      "cer": 0.1309
+     },
+     "sample": {
+      "S1-T1": "Son lì mà không hề khô, ờ em nói lại nha Son lì mà không hề khô môi, có thật không mọi người Hôm nay em, hôm nay em thử luôn chơi son kem VVT Rosé mới về của shop cho mọi người xem nhé",
+      "S1-T2": "Son lì mà không hề khô môi, có thật không mọi người? Hôm nay em thử luôn cây son kem VVP Rose mới về của shop cho mọi người xem nhé"
+     },
+     "done": true
+    }
+   },
+   "done": true,
+   "step_wall_s": 106.2
+  },
+  "remotion": {
+   "runs": [
+    {
+     "wall_s": 136.52,
+     "cpu_s": 730.51,
+     "peak_rss_mb": 12383.8,
+     "load_start": [
+      "2.99",
+      "6.86",
+      "5.29"
+     ],
+     "at": "2026-12-04T09:37:37+00:00",
+     "concurrency": 4,
+     "bundle_wall_s": 12.05,
+     "bundle_cpu_s": 18.49,
+     "render_wall_s": 136.52,
+     "render_cpu_s_cgroup": 730.51,
+     "timev_user_s": 305.59,
+     "timev_sys_s": 14.96,
+     "timev_max_single_proc_rss_mb": 694.4,
+     "container_memory_peak_mb": 12383.8,
+     "load_end": [
+      "9.22",
+      "7.80",
+      "5.86"
+     ],
+     "returncode": 0,
+     "bytes": 71565156,
+     "output_s": 61.93
+    },
+    {
+     "wall_s": 141.14,
+     "cpu_s": 747.06,
+     "peak_rss_mb": 12404.9,
+     "load_start": [
+      "9.22",
+      "7.80",
+      "5.86"
+     ],
+     "at": "2026-12-04T09:40:07+00:00",
+     "concurrency": 4,
+     "bundle_wall_s": 14.59,
+     "bundle_cpu_s": 21.76,
+     "render_wall_s": 141.14,
+     "render_cpu_s_cgroup": 747.06,
+     "timev_user_s": 314.26,
+     "timev_sys_s": 14.79,
+     "timev_max_single_proc_rss_mb": 703.3,
+     "container_memory_peak_mb": 12404.9,
+     "load_end": [
+      "8.24",
+      "8.13",
+      "6.29"
+     ],
+     "returncode": 0,
+     "bytes": 71565156,
+     "output_s": 61.93
+    },
+    {
+     "wall_s": 141.7,
+     "cpu_s": 767.01,
+     "peak_rss_mb": 11002.4,
+     "load_start": [
+      "7.12",
+      "7.90",
+      "6.23"
+     ],
+     "at": "2026-12-04T09:42:51+00:00",
+     "concurrency": 4,
+     "bundle_wall_s": 14.02,
+     "bundle_cpu_s": 21.55,
+     "render_wall_s": 141.7,
+     "render_cpu_s_cgroup": 767.01,
+     "timev_user_s": 320.01,
+     "timev_sys_s": 16.01,
+     "timev_max_single_proc_rss_mb": 702.9,
+     "container_memory_peak_mb": 12564.9,
+     "anon_memory_peak_mb": 11002.4,
+     "load_end": [
+      "11.05",
+      "8.75",
+      "6.78"
+     ],
+     "returncode": 0,
+     "bytes": 71565156,
+     "output_s": 61.93
+    }
+   ],
+   "output_s": 61.93,
+   "done": true,
+   "settings": "Remotion 4.0.545, h264 x264 medium 9M, Chrome headless shell",
+   "runs_ok": [
+    {
+     "wall_s": 136.52,
+     "cpu_s": 730.51,
+     "peak_rss_mb": 12383.8,
+     "load_start": [
+      "2.99",
+      "6.86",
+      "5.29"
+     ],
+     "at": "2026-12-04T09:37:37+00:00",
+     "concurrency": 4,
+     "bundle_wall_s": 12.05,
+     "bundle_cpu_s": 18.49,
+     "render_wall_s": 136.52,
+     "render_cpu_s_cgroup": 730.51,
+     "timev_user_s": 305.59,
+     "timev_sys_s": 14.96,
+     "timev_max_single_proc_rss_mb": 694.4,
+     "container_memory_peak_mb": 12383.8,
+     "load_end": [
+      "9.22",
+      "7.80",
+      "5.86"
+     ],
+     "returncode": 0,
+     "bytes": 71565156,
+     "output_s": 61.93
+    },
+    {
+     "wall_s": 141.14,
+     "cpu_s": 747.06,
+     "peak_rss_mb": 12404.9,
+     "load_start": [
+      "9.22",
+      "7.80",
+      "5.86"
+     ],
+     "at": "2026-12-04T09:40:07+00:00",
+     "concurrency": 4,
+     "bundle_wall_s": 14.59,
+     "bundle_cpu_s": 21.76,
+     "render_wall_s": 141.14,
+     "render_cpu_s_cgroup": 747.06,
+     "timev_user_s": 314.26,
+     "timev_sys_s": 14.79,
+     "timev_max_single_proc_rss_mb": 703.3,
+     "container_memory_peak_mb": 12404.9,
+     "load_end": [
+      "8.24",
+      "8.13",
+      "6.29"
+     ],
+     "returncode": 0,
+     "bytes": 71565156,
+     "output_s": 61.93
+    },
+    {
+     "wall_s": 141.7,
+     "cpu_s": 767.01,
+     "peak_rss_mb": 11002.4,
+     "load_start": [
+      "7.12",
+      "7.90",
+      "6.23"
+     ],
+     "at": "2026-12-04T09:42:51+00:00",
+     "concurrency": 4,
+     "bundle_wall_s": 14.02,
+     "bundle_cpu_s": 21.55,
+     "render_wall_s": 141.7,
+     "render_cpu_s_cgroup": 767.01,
+     "timev_user_s": 320.01,
+     "timev_sys_s": 16.01,
+     "timev_max_single_proc_rss_mb": 702.9,
+     "container_memory_peak_mb": 12564.9,
+     "anon_memory_peak_mb": 11002.4,
+     "load_end": [
+      "11.05",
+      "8.75",
+      "6.78"
+     ],
+     "returncode": 0,
+     "bytes": 71565156,
+     "output_s": 61.93
+    }
+   ]
+  }
+ },
+ "llm_calls": [
+  {
+   "label": "script",
+   "at": "2026-12-04T09:24:39+00:00",
+   "model": "claude-opus-5-5",
+   "request_bytes": 1470,
+   "latency_s": 32.3,
+   "http_status": 200,
+   "input_tokens": 607,
+   "output_tokens": 3232,
+   "stop_reason": "end_turn",
+   "cost_usd_opus": 0.06707
+  },
+  {
+   "label": "vision",
+   "at": "2026-12-04T09:25:11+00:00",
+   "model": "claude-opus-5-5",
+   "request_bytes": 10246201,
+   "latency_s": 25.42,
+   "http_status": 200,
+   "input_tokens": 55395,
+   "output_tokens": 2264,
+   "stop_reason": "end_turn",
+   "cost_usd_opus": 0.26686
+  },
+  {
+   "label": "edl",
+   "at": "2026-12-04T09:25:37+00:00",
+   "model": "claude-opus-5-5",
+   "request_bytes": 10211,
+   "latency_s": 54.29,
+   "http_status": 200,
+   "input_tokens": 6117,
+   "output_tokens": 6608,
+   "stop_reason": "end_turn",
+   "cost_usd_opus": 0.15663
+  },
+  {
+   "label": "qa",
+   "at": "2026-12-04T09:27:35+00:00",
+   "model": "claude-opus-5-5",
+   "request_bytes": 1657965,
+   "latency_s": 38.92,
+   "http_status": 200,
+   "input_tokens": 10087,
+   "output_tokens": 3765,
+   "stop_reason": "end_turn",
+   "cost_usd_opus": 0.11565
+  }
+ ]
+}

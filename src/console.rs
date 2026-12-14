@@ -242,22 +242,30 @@ struct Conversation {
 }
 
 /// The assistant's conversations, most recently active first.
+#[derive(Deserialize)]
+struct PlatformQuery {
+    platform: Option<String>,
+}
+
 async fn list_conversations(
     State(state): State<AppState>,
     tenant: Tenant,
     Path(id): Path<Uuid>,
+    Query(q): Query<PlatformQuery>,
 ) -> Result<Json<Vec<Conversation>>, AppError> {
     require_notebook(&state, &tenant, id).await?;
-    let conversations = sqlx::query_as::<_, Conversation>(
+    let conversations = sqlx::query_as::<_, Conversation>(&format!(
         "SELECT c.id, c.external_id, c.customer_name, c.handoff_at,
                 last.content AS last_message, last.role AS last_role, last.created_at AS last_at
          FROM conversations c
          JOIN LATERAL (SELECT content, role, created_at FROM messages m
                        WHERE m.conversation_id = c.id ORDER BY m.id DESC LIMIT 1) last ON true
-         WHERE c.notebook_id = $1
+         WHERE c.notebook_id = $1 AND ($2::text IS NULL OR {} = $2)
          ORDER BY last.created_at DESC LIMIT 100",
-    )
+        crate::stats::platform_sql("c.external_id")
+    ))
     .bind(id)
+    .bind(q.platform.filter(|p| !p.is_empty()))
     .fetch_all(&state.db)
     .await?;
     Ok(Json(conversations))
@@ -336,6 +344,7 @@ struct Lead {
     note: Option<String>,
     status: String,
     created_at: DateTime<Utc>,
+    platform: String,
 }
 
 async fn list_leads(
@@ -344,10 +353,12 @@ async fn list_leads(
     Path(id): Path<Uuid>,
 ) -> Result<Json<Vec<Lead>>, AppError> {
     require_notebook(&state, &tenant, id).await?;
-    let leads = sqlx::query_as::<_, Lead>(
-        "SELECT id, conversation_id, name, phone, interest, note, status, created_at
-         FROM leads WHERE notebook_id = $1 ORDER BY created_at DESC LIMIT 300",
-    )
+    let leads = sqlx::query_as::<_, Lead>(&format!(
+        "SELECT l.id, l.conversation_id, l.name, l.phone, l.interest, l.note, l.status, l.created_at, {} AS platform
+         FROM leads l LEFT JOIN conversations c ON c.id = l.conversation_id
+         WHERE l.notebook_id = $1 ORDER BY l.created_at DESC LIMIT 300",
+        crate::stats::platform_sql("c.external_id")
+    ))
     .bind(id)
     .fetch_all(&state.db)
     .await?;
@@ -502,6 +513,7 @@ async fn public_chat(
             citation_markers: false,
             resume: false,
             stored: false,
+            extra_note: None,
         },
     )
     .await?;
@@ -626,6 +638,7 @@ async fn admin_delete_tenant(
     if done.rows_affected() == 0 {
         return Err(AppError::BadRequest("Không tìm thấy shop, hoặc đó là shop của quản trị viên.".into()));
     }
+    crate::video::remove_tenant_media(&state, id);
     Ok(StatusCode::NO_CONTENT)
 }
 

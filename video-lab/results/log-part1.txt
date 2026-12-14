@@ -1,0 +1,19 @@
+run 20261204-080726
+== normalize
+  normalize rep0: wall 86.869s cpu 464.86s
+  normalize rep1: wall 93.122s cpu 469.46s
+== audio
+== asr
+  ASR small/cpu/int8
+    rep0: wall 126.968s cpu 369.91s rss 833.6MB load 1.64s transcribe 124.45s
+    rep1: wall 130.274s cpu 378.65s rss 833.8MB load 1.74s transcribe 127.69s
+    WER {'wer': 0.1122, 'substitutions': 54, 'deletions': 0, 'insertions': 4, 'ref_words': 517, 'cer': 0.0453}
+  ASR medium/cpu/int8
+    rep0: wall 270.519s cpu 821.8s rss 2156.2MB load 3.78s transcribe 265.85s
+    rep1: wall 264.191s cpu 809.33s rss 2155.5MB load 3.97s transcribe 259.29s
+    WER {'wer': 0.0542, 'substitutions': 26, 'deletions': 1, 'insertions': 1, 'ref_words': 517, 'cer': 0.0224}
+  ASR large-v3-turbo/cpu/int8
+    rep0: wall 129.369s cpu 493.01s rss 2052.8MB load 3.48s transcribe 124.75s
+    rep1: wall 130.547s cpu 496.91s rss 2053.5MB load 3.55s transcribe 125.81s
+    WER {'wer': 0.089, 'substitutions': 16, 'deletions': 15, 'insertions': 15, 'ref_words': 517, 'cer': 0.0734}
+  ASR large-v3/cpu/int8

@@ -1,0 +1,72 @@
+# Isolated test stack: its own database, a mock for Facebook/Telegram/Resend,
+# and the debug build of the app on port 8799. Does not touch the live stack.
+name: halocom-test
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: pancake
+      POSTGRES_PASSWORD: pancake
+      POSTGRES_DB: pancake
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pancake"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  mock:
+    image: python:3.12-slim
+    command: python -u /mock/mock.py
+    volumes:
+      - ./mock:/mock
+    ports:
+      - "9009:9000"
+  app:
+    image: rust:1-bookworm
+    command: /target/debug/pancake
+    env_file: ../../.env
+    environment:
+      DATABASE_URL: postgres://pancake:pancake@db:5432/pancake
+      BIND_ADDR: 0.0.0.0:8787
+      RUST_LOG: info
+      FB_GRAPH_URL: http://mock:9000/graph
+      NOTIFY_PAGE_ID: "999000"
+      NOTIFY_PAGE_TOKEN: test-page-token
+      TELEGRAM_BOT_TOKEN: "123:TEST"
+      TELEGRAM_API_URL: http://mock:9000/tg
+      RESEND_API_KEY: re_test
+      EMAIL_FROM: "Halocom <noreply@test.local>"
+      RESEND_API_URL: http://mock:9000/resend
+      PUBLIC_URL: https://test.halocom.local
+      TUNNEL_TOKEN: ""
+      MEDIA_DIR: /media
+    volumes:
+      - pancake_target:/target:ro
+      - media:/media
+    ports:
+      - "8799:8787"
+    depends_on:
+      db:
+        condition: service_healthy
+      mock:
+        condition: service_started
+  worker:
+    build: ../../video-worker
+    env_file: ../../.env
+    environment:
+      DATABASE_URL: postgres://pancake:pancake@db:5432/pancake
+      MEDIA_DIR: /media
+      WORKER_THREADS: "6"
+    volumes:
+      - media:/media
+      - whisper_models:/models
+    stop_grace_period: 20s
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  whisper_models:
+    name: halocom_whisper_models
+    external: true
+  media:
+  pancake_target:
+    external: true

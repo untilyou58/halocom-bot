@@ -1,0 +1,214 @@
+{
+ "segments": [
+  {
+   "shot_id": "S1",
+   "take_id": "S1-T2",
+   "in": 2.13,
+   "out": 10.81,
+   "reason": "Take 2 đọc đủ và trôi chảy. Take 1 vấp 'ờ em nói lại nha' và lặp 'Hôm nay em'.",
+   "zooms": [
+    {
+     "at": 2.18,
+     "dur": 1.6,
+     "scale": 1.15
+    }
+   ],
+   "caption_lines": [
+    {
+     "text": "Son lì mà không hề khô môi,"
+    },
+    {
+     "text": "có thật không mọi người?"
+    },
+    {
+     "text": "Hôm nay em thử luôn"
+    },
+    {
+     "text": "cây son kem Velvet Rosé"
+    },
+    {
+     "text": "mới về của shop"
+    },
+    {
+     "text": "cho mọi người xem nhé!"
+    }
+   ]
+  },
+  {
+   "shot_id": "S2",
+   "take_id": "S2-T2",
+   "in": 2.05,
+   "out": 10.4,
+   "reason": "Take 2 sạch và đủ lời. Take 1 vấp ở câu đầu và lặp 'Nên trước giờ'.",
+   "zooms": [],
+   "caption_lines": [
+    {
+     "text": "Chắc nhiều chị em cũng giống em,"
+    },
+    {
+     "text": "cứ đánh son lì là"
+    },
+    {
+     "text": "một lúc sau môi"
+    },
+    {
+     "text": "khô căng, bong da."
+    },
+    {
+     "text": "Nên trước giờ em khá ngại"
+    },
+    {
+     "text": "dùng son lì."
+    }
+   ]
+  },
+  {
+   "shot_id": "S3",
+   "take_id": "S3-T2",
+   "in": 2.22,
+   "out": 10.97,
+   "reason": "Take 2 đọc đủ, không vấp. Take 1 vấp câu đầu và lặp 'Đầu cọ thon'.",
+   "zooms": [],
+   "caption_lines": [
+    {
+     "text": "Đây là cây son kem"
+    },
+    {
+     "text": "màu đỏ gạch,"
+    },
+    {
+     "text": "vỏ bọc nhung cầm rất chắc tay."
+    },
+    {
+     "text": "Đầu cọ thon và mảnh,"
+    },
+    {
+     "text": "kẻ viền môi rất dễ,"
+    },
+    {
+     "text": "không bị lem ra ngoài."
+    }
+   ]
+  },
+  {
+   "shot_id": "S4",
+   "take_id": "S4-T2",
+   "in": 2.33,
+   "out": 10.58,
+   "reason": "Take 2 trôi chảy, đủ lời. Take 1 vấp và lặp 'Chất son mềm'.",
+   "zooms": [],
+   "caption_lines": [
+    {
+     "text": "Giờ em đánh thử một lớp nha."
+    },
+    {
+     "text": "Chất son mềm, lướt rất êm,"
+    },
+    {
+     "text": "chỉ một lớp mỏng là"
+    },
+    {
+     "text": "lên màu chuẩn rồi,"
+    },
+    {
+     "text": "môi không hề bị lộ vân."
+    }
+   ]
+  },
+  {
+   "shot_id": "S5",
+   "take_id": "S5-T2",
+   "in": 2.07,
+   "out": 11.32,
+   "reason": "Take 2 sạch và đủ lời. Take 1 vấp và lặp 'Màu son vẫn'.",
+   "zooms": [
+    {
+     "at": 7.28,
+     "dur": 2.0,
+     "scale": 1.12
+    }
+   ],
+   "caption_lines": [
+    {
+     "text": "Còn đây là sau bốn tiếng"
+    },
+    {
+     "text": "em đi làm, ăn trưa"
+    },
+    {
+     "text": "và uống nước bình thường."
+    },
+    {
+     "text": "Màu son vẫn còn khoảng"
+    },
+    {
+     "text": "tám mươi phần trăm,"
+    },
+    {
+     "text": "môi vẫn mềm, không thấy khô."
+    }
+   ]
+  },
+  {
+   "shot_id": "S6",
+   "take_id": "S6-T2",
+   "in": 2.13,
+   "out": 9.95,
+   "reason": "Take 2 đọc đủ, không lặp. Take 1 vấp và lặp 'tuần này shop'.",
+   "zooms": [
+    {
+     "at": 3.46,
+     "dur": 1.8,
+     "scale": 1.15
+    }
+   ],
+   "caption_lines": [
+    {
+     "text": "Giá của cây son này là"
+    },
+    {
+     "text": "một trăm tám mươi chín nghìn."
+    },
+    {
+     "text": "Tuần này shop đang tặng kèm"
+    },
+    {
+     "text": "một cây son dưỡng mini"
+    },
+    {
+     "text": "cho mọi người đặt hàng sớm nha."
+    }
+   ]
+  },
+  {
+   "shot_id": "S7",
+   "take_id": "S7-T2",
+   "in": 2.34,
+   "out": 11.21,
+   "reason": "Take 2 sạch và đủ lời. Take 1 vấp và lặp 'Cảm ơn mọi'.",
+   "zooms": [],
+   "caption_lines": [
+    {
+     "text": "Mọi người muốn em tư vấn"
+    },
+    {
+     "text": "màu hợp với làn da của mình"
+    },
+    {
+     "text": "thì nhắn tin cho shop nha."
+    },
+    {
+     "text": "Cảm ơn mọi người đã xem video,"
+    },
+    {
+     "text": "hẹn gặp lại ở video sau."
+    }
+   ]
+  }
+ ],
+ "hook_text": "Son lì mà không khô môi?",
+ "cta_text": "Nhắn tin shop để được tư vấn màu nhé!",
+ "music_volume": 0.25,
+ "_source": "llm",
+ "_asr_model": "medium/cpu/int8"
+}

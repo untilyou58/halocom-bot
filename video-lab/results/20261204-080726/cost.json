@@ -1,0 +1,280 @@
+{
+ "volume_month_usd": {
+  "100": {
+   "A_scribe+shotstack_payg+opus": 250,
+   "B_scribe+remotion_lambda+opus": 314,
+   "C_own_server_whisper+ffmpeg+opus": 207,
+   "D_scribe+own_server_ffmpeg+opus": 209,
+   "A_scribe+shotstack_payg+mix": 206,
+   "B_scribe+remotion_lambda+mix": 269,
+   "C_own_server_whisper+ffmpeg+mix": 163,
+   "D_scribe+own_server_ffmpeg+mix": 164
+  },
+  "1000": {
+   "A_scribe+shotstack_payg+opus": 1353,
+   "B_scribe+remotion_lambda+opus": 1091,
+   "C_own_server_whisper+ffmpeg+opus": 923,
+   "D_scribe+own_server_ffmpeg+opus": 940,
+   "A_scribe+shotstack_payg+mix": 908,
+   "B_scribe+remotion_lambda+mix": 647,
+   "C_own_server_whisper+ffmpeg+mix": 479,
+   "D_scribe+own_server_ffmpeg+mix": 495
+  },
+  "6000": {
+   "A_scribe+shotstack_payg+opus": 7479,
+   "B_scribe+remotion_lambda+opus": 5431,
+   "C_own_server_whisper+ffmpeg+opus": 4902,
+   "D_scribe+own_server_ffmpeg+opus": 5002,
+   "A_scribe+shotstack_payg+mix": 4812,
+   "B_scribe+remotion_lambda+mix": 2765,
+   "C_own_server_whisper+ffmpeg+mix": 2235,
+   "D_scribe+own_server_ffmpeg+mix": 2335
+  }
+ },
+ "llm_mix_note": "mix = Sonnet script, Haiku take scoring, Opus EDL, Sonnet QA",
+ "turnaround_s": {
+  "normalize": 104.6,
+  "audio_extract_silence": 4.1,
+  "asr_large-v3-turbo+vad/cpu/int8": 142.6,
+  "frames": 24.1,
+  "llm_vision": 25.4,
+  "llm_edl": 54.3,
+  "audio_mix": 3.7,
+  "render_draft": 10.1,
+  "llm_qa_x2": 77.8,
+  "render_final": 31.1
+ },
+ "turnaround_total_s": 477.8,
+ "assumptions": {
+  "VIDEO": {
+   "raw_minutes": 5.0,
+   "output_seconds": null,
+   "draft_renders": 1,
+   "final_renders": 1,
+   "qa_rounds": 2,
+   "final_preset": "medium",
+   "storage_months": 2
+  },
+  "UTILISATION": 0.7,
+  "REFERENCE_SERVER": "hetzner_ccx33",
+  "SERVERS": {
+   "hetzner_ccx33": {
+    "vcpu": 8,
+    "usd_month": 127.42920000000001,
+    "src": "https://www.hetzner.com/cloud/general-purpose/ (CCX33 8 dedicated vCPU/32GB, EUR 117.99 HEL1, excl. VAT)"
+   },
+   "hetzner_ax42": {
+    "vcpu": 16,
+    "usd_month": 106.92,
+    "src": "https://www.hetzner.com/dedicated-rootserver/matrix-ax/ (AX42 Ryzen 7 PRO 8700GE 8C/16T, EUR 99 + EUR 49 setup)"
+   },
+   "viettel_t2gen05": {
+    "vcpu": 8,
+    "usd_month": 94.23076923076924,
+    "src": "https://www.whtop.com/plans/viettelidc.com.vn/147284 (Viettel IDC T2.Gen 05 8vCPU/16GB, 2.45M VND, third-party listing)"
+   },
+   "aws_c7i_2xlarge": {
+    "vcpu": 8,
+    "usd_month": 260.61,
+    "src": "https://calculator.holori.com/aws/ec2/c7i.2xlarge/us-east-1 ($0.357/h on-demand us-east-1)"
+   },
+   "aws_c7g_2xlarge": {
+    "vcpu": 8,
+    "usd_month": 211.7,
+    "src": "https://www.economize.cloud/resources/aws/pricing/ec2/c7g.2xlarge/ ($0.29/h; ARM, speed not measured here)"
+   }
+  },
+  "GPU": {
+   "runpod_4090_community_hr": 0.34,
+   "runpod_4090_secure_hr": 0.89,
+   "runpod_serverless_24gb_hr": 0.75,
+   "runpod_serverless_4090_hr": 1.34,
+   "serverless_overhead_s": 20.0,
+   "src": "https://www.runpod.io/pricing (checked 2026-12-04)"
+  },
+  "API": {
+   "scribe_usd_per_audio_hour": 0.2,
+   "shotstack_usd_per_min": [
+    0.05,
+    0.2
+   ],
+   "remotion_lambda_usd_per_min": [
+    0.02,
+    0.03
+   ],
+   "remotion_licence_per_render": 0.01,
+   "remotion_licence_min_month": 100.0,
+   "r2_usd_per_gb_month": 0.015
+  },
+  "LLM_PRICES": {
+   "opus-5.5": [
+    4.0,
+    20.0
+   ],
+   "sonnet-5.5": [
+    2.0,
+    10.0
+   ],
+   "haiku-5.5": [
+    0.1,
+    0.5
+   ]
+  }
+ },
+ "scaling": {
+  "raw_s_bench": 258.14,
+  "raw_s_assumed": 300.0,
+  "out_s": 61.93
+ },
+ "vcpu_second_usd": {
+  "hetzner_ccx33": 8.65875733855186e-06,
+  "hetzner_ax42": 3.6325831702544037e-06,
+  "viettel_t2gen05": 6.402938765952466e-06,
+  "aws_c7i_2xlarge": 1.7708333333333338e-05,
+  "aws_c7g_2xlarge": 1.4384920634920635e-05
+ },
+ "cpu_s_per_video": {
+  "normalize": 542.9,
+  "audio_extract_silence": 2.6,
+  "frames_512": 102.1,
+  "audio_mix": 3.8,
+  "render_draft_540p": 42.2,
+  "render_final": 208.8,
+  "remotion_render_both": 1494.1,
+  "asr_small/cpu/int8": 434.9,
+  "asr_medium/cpu/int8": 947.5,
+  "asr_large-v3-turbo/cpu/int8": 575.1,
+  "asr_large-v3-turbo+vad/cpu/int8": 542.2,
+  "asr_large-v3-turbo+vad+prompt/cpu/int8": 530.5
+ },
+ "llm_tokens_per_video": {
+  "script": [
+   607,
+   3232
+  ],
+  "take_scoring_vision": [
+   64378,
+   2264
+  ],
+  "edl": [
+   7109,
+   6608
+  ],
+  "qa_x2": [
+   20174,
+   7530
+  ]
+ },
+ "llm_usd_per_video": {
+  "opus-5.5": {
+   "script": 0.0671,
+   "take_scoring_vision": 0.3028,
+   "edl": 0.1606,
+   "qa_x2": 0.2313,
+   "total": 0.7618
+  },
+  "sonnet-5.5": {
+   "script": 0.0335,
+   "take_scoring_vision": 0.1514,
+   "edl": 0.0803,
+   "qa_x2": 0.1156,
+   "total": 0.3809
+  },
+  "haiku-5.5": {
+   "script": 0.0017,
+   "take_scoring_vision": 0.0076,
+   "edl": 0.004,
+   "qa_x2": 0.0058,
+   "total": 0.019
+  }
+ },
+ "storage_usd_per_video": 0.034,
+ "storage_gb_per_video": 1.132,
+ "asr_usd_per_video": {
+  "api_elevenlabs_scribe": 0.01667,
+  "self_cpu_small/cpu/int8": 0.00377,
+  "self_cpu_medium/cpu/int8": 0.0082,
+  "self_cpu_large-v3-turbo/cpu/int8": 0.00498,
+  "self_cpu_large-v3-turbo+vad/cpu/int8": 0.00469,
+  "self_cpu_large-v3-turbo+vad+prompt/cpu/int8": 0.00459,
+  "gpu_serverless_large-v3-turbo/cuda/float16": 0.00622,
+  "gpu_pod_4090_community_large-v3-turbo/cuda/float16_at70pct": 0.00133
+ },
+ "render_usd_per_video": {
+  "api_shotstack_volume_plan": 0.1032,
+  "api_shotstack_payg": 0.4129,
+  "remotion_lambda_low": 0.0613,
+  "remotion_lambda_high": 0.0819,
+  "self_cpu_ffmpeg": 0.0022,
+  "self_cpu_remotion": 0.0129
+ },
+ "totals_usd_per_video": {
+  "A_all_api (Scribe + Shotstack PAYG + opus-5.5)": 1.231,
+  "B_api_asr + remotion_lambda mid + opus-5.5": 0.89,
+  "C_self_cpu (whisper large-v3-turbo+vad/cpu/int8 + ffmpeg) + opus-5.5": 0.808,
+  "D_api_asr + self ffmpeg + opus-5.5": 0.82,
+  "A_all_api (Scribe + Shotstack PAYG + sonnet-5.5)": 0.85,
+  "B_api_asr + remotion_lambda mid + sonnet-5.5": 0.509,
+  "C_self_cpu (whisper large-v3-turbo+vad/cpu/int8 + ffmpeg) + sonnet-5.5": 0.427,
+  "D_api_asr + self ffmpeg + sonnet-5.5": 0.439,
+  "A_all_api (Scribe + Shotstack PAYG + haiku-5.5)": 0.488,
+  "B_api_asr + remotion_lambda mid + haiku-5.5": 0.147,
+  "C_self_cpu (whisper large-v3-turbo+vad/cpu/int8 + ffmpeg) + haiku-5.5": 0.066,
+  "D_api_asr + self ffmpeg + haiku-5.5": 0.077
+ },
+ "capacity_per_server": {
+  "hetzner_ccx33": {
+   "vcpu_s_per_month_at_util": 14716800,
+   "videos_month_ffmpeg_only_api_asr": 16309,
+   "videos_month_with_local_asr": 10187,
+   "usd_per_video_at_full_load_ffmpeg_only": 0.0078
+  },
+  "hetzner_ax42": {
+   "vcpu_s_per_month_at_util": 29433600,
+   "videos_month_ffmpeg_only_api_asr": 32618,
+   "videos_month_with_local_asr": 20375,
+   "usd_per_video_at_full_load_ffmpeg_only": 0.0033
+  },
+  "viettel_t2gen05": {
+   "vcpu_s_per_month_at_util": 14716800,
+   "videos_month_ffmpeg_only_api_asr": 16309,
+   "videos_month_with_local_asr": 10187,
+   "usd_per_video_at_full_load_ffmpeg_only": 0.0058
+  },
+  "aws_c7i_2xlarge": {
+   "vcpu_s_per_month_at_util": 14716800,
+   "videos_month_ffmpeg_only_api_asr": 16309,
+   "videos_month_with_local_asr": 10187,
+   "usd_per_video_at_full_load_ffmpeg_only": 0.016
+  },
+  "aws_c7g_2xlarge": {
+   "vcpu_s_per_month_at_util": 14716800,
+   "videos_month_ffmpeg_only_api_asr": 16309,
+   "videos_month_with_local_asr": 10187,
+   "usd_per_video_at_full_load_ffmpeg_only": 0.013
+  }
+ },
+ "break_even": {
+  "asr": {
+   "api_usd_per_video": 0.016666666666666666,
+   "server_usd_month": 127.42920000000001,
+   "break_even_videos_month": 7645.752,
+   "one_server_capacity_videos_month": 27142.75175212098,
+   "note": "server only wins if break-even <= capacity"
+  },
+  "render_vs_shotstack_payg": {
+   "api_usd_per_video": 0.4128666666666667,
+   "server_usd_month": 127.42920000000001,
+   "one_server_capacity_videos_month": 57766.17667261986,
+   "break_even_videos_month": 308.64492168577425
+  },
+  "render_vs_remotion_lambda_mid": {
+   "api_usd_per_video": 0.07160833333333333,
+   "server_usd_month": 127.42920000000001,
+   "one_server_capacity_videos_month": 57766.17667261986,
+   "note": "Remotion licence min $100/month for companies >3 people not included per video",
+   "break_even_videos_month": 1779.5303153729783
+  }
+ },
+ "best_asr_model": "large-v3-turbo+vad/cpu/int8"
+}

@@ -9,8 +9,8 @@ use crate::orders::{self, OrderCtx};
 use crate::leads;
 use crate::AppState;
 
-const API_URL: &str = "https://api.anthropic.com/v1/messages";
-const API_VERSION: &str = "2026-10-21";
+pub(crate) const API_URL: &str = "https://api.anthropic.com/v1/messages";
+pub(crate) const API_VERSION: &str = "2026-10-21";
 const FALLBACK_BETA: &str = "server-side-fallback-2026-07-01";
 const MAX_TOKENS: u32 = 8000;
 
@@ -52,7 +52,7 @@ pub async fn complete(
     // `None` for turns that must not place orders (follow-up nudges).
     order_ctx: Option<&OrderCtx>,
 ) -> Result<Reply, AppError> {
-    let cfg = &state.cfg;
+    let cfg = state.settings();
     if cfg.anthropic_api_key.is_empty() {
         return Err(AppError::Upstream("ANTHROPIC_API_KEY is not configured".into()));
     }
@@ -185,14 +185,19 @@ fn parse_cites(citations: &Value) -> Vec<RawCite> {
 }
 
 pub(crate) async fn send(state: &AppState, body: &Value, fallbacks: bool) -> Result<Value, AppError> {
+    send_timeout(state, body, fallbacks, 180).await
+}
+
+/// `send` with its own per-attempt timeout, for long structured outputs.
+pub(crate) async fn send_timeout(state: &AppState, body: &Value, fallbacks: bool, seconds: u64) -> Result<Value, AppError> {
     let mut attempt = 0;
     loop {
         attempt += 1;
         let mut req = state
             .http
             .post(API_URL)
-            .timeout(Duration::from_secs(180))
-            .header("x-api-key", &state.cfg.anthropic_api_key)
+            .timeout(Duration::from_secs(seconds))
+            .header("x-api-key", state.settings().anthropic_api_key)
             .header("anthropic-version", API_VERSION)
             .json(body);
         if fallbacks {

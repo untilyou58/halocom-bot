@@ -1,0 +1,72 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Be Vietnam Pro ExtraBold,78,&H0000E6FF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,6,3,2,110,170,580,1
+Style: Hook,Be Vietnam Pro ExtraBold,92,&H00FFFFFF,&H00FFFFFF,&H004B1EDC,&H004B1EDC,0,0,0,0,100,100,0,0,3,18,0,8,110,170,300,1
+Style: CTA,Be Vietnam Pro ExtraBold,76,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,6,4,5,110,170,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.05,0:00:01.37,Cap,,0,0,0,,{\k44}Son {\k26}lì {\k20}mà {\k24}không {\k18}hề
+Dialogue: 1,0:00:01.37,0:00:02.16,Cap,,0,0,0,,{\k26}khô {\k28}môi,
+Dialogue: 1,0:00:02.19,0:00:02.89,Cap,,0,0,0,,{\k8}có {\k20}thật {\k20}không {\k22}mọi
+Dialogue: 1,0:00:02.89,0:00:03.78,Cap,,0,0,0,,{\k64}người?
+Dialogue: 1,0:00:04.53,0:00:05.53,Cap,,0,0,0,,{\k16}Hôm {\k18}nay {\k20}em {\k22}thử {\k24}luôn
+Dialogue: 1,0:00:05.53,0:00:06.51,Cap,,0,0,0,,{\k12}cây {\k22}son {\k24}kem {\k40}Velvet
+Dialogue: 1,0:00:06.51,0:00:07.73,Cap,,0,0,0,,{\k40}Rosé {\k20}mới {\k22}về {\k22}của {\k18}shop
+Dialogue: 1,0:00:07.73,0:00:08.67,Cap,,0,0,0,,{\k22}cho {\k20}mọi {\k18}người {\k24}xem {\k10}nhé!
+Dialogue: 1,0:00:08.73,0:00:10.01,Cap,,0,0,0,,{\k44}Chắc {\k20}nhiều {\k26}chị {\k22}em {\k16}cũng
+Dialogue: 1,0:00:10.01,0:00:10.81,Cap,,0,0,0,,{\k20}giống {\k44}em,
+Dialogue: 1,0:00:10.81,0:00:11.71,Cap,,0,0,0,,{\k12}cứ {\k18}đánh {\k24}son {\k18}lì {\k18}là
+Dialogue: 1,0:00:11.71,0:00:12.65,Cap,,0,0,0,,{\k20}một {\k12}lúc {\k22}sau {\k16}môi {\k24}khô
+Dialogue: 1,0:00:12.65,0:00:13.21,Cap,,0,0,0,,{\k40}căng,
+Dialogue: 1,0:00:13.21,0:00:13.90,Cap,,0,0,0,,{\k18}bong {\k26}da.
+Dialogue: 1,0:00:14.99,0:00:16.17,Cap,,0,0,0,,{\k24}Nên {\k18}trước {\k26}giờ {\k26}em {\k24}khá
+Dialogue: 1,0:00:16.17,0:00:17.03,Cap,,0,0,0,,{\k22}ngại {\k24}dùng {\k26}son {\k14}lì.
+Dialogue: 1,0:00:17.38,0:00:18.26,Cap,,0,0,0,,{\k1}Đây {\k20}là {\k16}cây {\k24}son {\k28}kem
+Dialogue: 1,0:00:18.26,0:00:19.18,Cap,,0,0,0,,{\k24}màu {\k14}đỏ {\k36}gạch,
+Dialogue: 1,0:00:19.18,0:00:20.10,Cap,,0,0,0,,{\k6}vỏ {\k22}bọc {\k22}nhung {\k22}cầm {\k20}rất
+Dialogue: 1,0:00:20.10,0:00:21.05,Cap,,0,0,0,,{\k26}chắc {\k44}tay.
+Dialogue: 1,0:00:22.00,0:00:23.44,Cap,,0,0,0,,{\k16}Đầu {\k18}cọ {\k30}thon {\k24}và {\k44}mảnh,
+Dialogue: 1,0:00:23.44,0:00:24.76,Cap,,0,0,0,,{\k10}kẻ {\k24}viền {\k20}môi {\k24}rất {\k42}dễ,
+Dialogue: 1,0:00:24.76,0:00:25.77,Cap,,0,0,0,,{\k18}không {\k22}bị {\k18}lem {\k28}ra {\k15}ngoài.
+Dialogue: 1,0:00:25.77,0:00:27.09,Cap,,0,0,0,,{\k37}Giờ {\k22}em {\k22}đánh {\k26}thử {\k26}một
+Dialogue: 1,0:00:27.09,0:00:28.69,Cap,,0,0,0,,{\k20}lớp {\k140}nha.
+Dialogue: 1,0:00:28.69,0:00:29.89,Cap,,0,0,0,,{\k36}Chất {\k18}son {\k56}mềm,
+Dialogue: 1,0:00:29.89,0:00:30.81,Cap,,0,0,0,,{\k12}lướt {\k16}rất {\k40}êm,
+Dialogue: 1,0:00:30.81,0:00:31.67,Cap,,0,0,0,,{\k8}chỉ {\k20}một {\k20}lớp {\k18}mỏng {\k20}là
+Dialogue: 1,0:00:31.67,0:00:32.90,Cap,,0,0,0,,{\k18}lên {\k28}màu {\k18}chuẩn {\k34}rồi,
+Dialogue: 1,0:00:32.91,0:00:33.83,Cap,,0,0,0,,{\k8}môi {\k28}không {\k18}hề {\k24}bị {\k14}lộ
+Dialogue: 1,0:00:33.83,0:00:34.00,Cap,,0,0,0,,{\k17}vân.
+Dialogue: 1,0:00:34.05,0:00:35.33,Cap,,0,0,0,,{\k44}Còn {\k28}đây {\k18}là {\k14}sau {\k24}bốn
+Dialogue: 1,0:00:35.33,0:00:36.54,Cap,,0,0,0,,{\k22}tiếng {\k22}em {\k20}đi {\k32}làm,
+Dialogue: 1,0:00:36.59,0:00:37.57,Cap,,0,0,0,,{\k18}ăn {\k20}trưa {\k22}và {\k18}uống {\k20}nước
+Dialogue: 1,0:00:37.57,0:00:38.34,Cap,,0,0,0,,{\k30}bình {\k22}thường.
+Dialogue: 1,0:00:39.21,0:00:40.55,Cap,,0,0,0,,{\k44}Màu {\k24}son {\k20}vẫn {\k22}còn {\k24}khoảng
+Dialogue: 1,0:00:40.55,0:00:41.53,Cap,,0,0,0,,{\k24}tám {\k25}mươi {\k24}phần {\k24}trăm,
+Dialogue: 1,0:00:41.53,0:00:42.67,Cap,,0,0,0,,{\k32}môi {\k22}vẫn {\k50}mềm,
+Dialogue: 1,0:00:42.67,0:00:43.27,Cap,,0,0,0,,{\k18}không {\k20}thấy {\k21}khô.
+Dialogue: 1,0:00:43.31,0:00:44.59,Cap,,0,0,0,,{\k44}Giá {\k22}của {\k18}cây {\k12}son {\k32}này
+Dialogue: 1,0:00:44.59,0:00:45.64,Cap,,0,0,0,,{\k20}là {\k21}một {\k21}trăm {\k21}tám {\k21}mươi
+Dialogue: 1,0:00:45.64,0:00:46.46,Cap,,0,0,0,,{\k21}chín {\k36}nghìn.
+Dialogue: 1,0:00:47.01,0:00:48.11,Cap,,0,0,0,,{\k44}Tuần {\k28}này {\k14}shop {\k24}đang
+Dialogue: 1,0:00:48.11,0:00:49.09,Cap,,0,0,0,,{\k22}tặng {\k12}kèm {\k20}một {\k16}cây {\k28}son
+Dialogue: 1,0:00:49.09,0:00:50.09,Cap,,0,0,0,,{\k16}dưỡng {\k36}mini {\k26}cho {\k22}mọi
+Dialogue: 1,0:00:50.09,0:00:50.93,Cap,,0,0,0,,{\k16}người {\k20}đặt {\k18}hàng {\k30}sớm
+Dialogue: 1,0:00:50.93,0:00:51.07,Cap,,0,0,0,,{\k13}nha.
+Dialogue: 1,0:00:51.37,0:00:52.21,Cap,,0,0,0,,{\k1}Mọi {\k14}người {\k22}muốn {\k30}em {\k18}tư
+Dialogue: 1,0:00:52.21,0:00:53.27,Cap,,0,0,0,,{\k20}vấn {\k28}màu {\k18}hợp {\k16}với {\k24}làn
+Dialogue: 1,0:00:53.27,0:00:54.23,Cap,,0,0,0,,{\k14}da {\k22}của {\k20}mình {\k20}thì {\k20}nhắn
+Dialogue: 1,0:00:54.23,0:00:56.34,Cap,,0,0,0,,{\k18}tin {\k30}cho {\k14}shop {\k124}nha.
+Dialogue: 1,0:00:56.51,0:00:57.41,Cap,,0,0,0,,{\k16}Cảm {\k10}ơn {\k20}mọi {\k24}người {\k20}đã
+Dialogue: 1,0:00:57.41,0:00:58.46,Cap,,0,0,0,,{\k18}xem {\k62}video,
+Dialogue: 1,0:00:58.53,0:00:59.69,Cap,,0,0,0,,{\k12}hẹn {\k20}gặp {\k20}lại {\k22}ở {\k42}video
+Dialogue: 1,0:00:59.69,0:00:59.93,Cap,,0,0,0,,{\k24}sau.
+Dialogue: 2,0:00:00.05,0:00:03.00,Hook,,0,0,0,,{\fad(120,200)}Son lì mà không khô môi?
+Dialogue: 2,0:00:59.93,0:01:01.93,CTA,,0,0,0,,{\fad(200,0)}Nhắn tin shop để được tư vấn màu nhé!

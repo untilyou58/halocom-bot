@@ -21,7 +21,7 @@ use crate::error::AppError;
 use crate::AppState;
 
 const PENDING_TTL: Duration = Duration::from_secs(15 * 60);
-const SCOPES: &str = "pages_show_list,pages_messaging,pages_manage_metadata";
+const SCOPES: &str = "pages_show_list,pages_messaging,pages_manage_metadata,pages_read_engagement,pages_manage_engagement,pages_read_user_content,read_insights";
 
 /// One sign-in in progress, keyed by the `state` value sent through Facebook.
 pub struct Pending {
@@ -35,6 +35,10 @@ pub struct Pending {
 
 pub type PendingLogins = Arc<Mutex<HashMap<String, Pending>>>;
 
+/// Page webhook fields: comments on posts (feed), customer messages, staff replies (echoes), and the button
+/// taps and m.me referrals that staff reminders sent through the Page use.
+pub const PAGE_FIELDS: &str = "messages,message_echoes,messaging_postbacks,messaging_referrals,feed";
+
 pub fn router() -> Router<AppState> {
     Router::new()
         .route("/v1/facebook/config", get(config))
@@ -44,7 +48,8 @@ pub fn router() -> Router<AppState> {
 }
 
 fn enabled(state: &AppState) -> bool {
-    !state.cfg.fb_app_id.is_empty() && !state.cfg.fb_app_secret.is_empty()
+    let s = state.settings();
+    !s.fb_app_id.is_empty() && !s.fb_app_secret.is_empty()
 }
 
 async fn config(State(state): State<AppState>, _tenant: Tenant) -> Json<Value> {
@@ -52,7 +57,7 @@ async fn config(State(state): State<AppState>, _tenant: Tenant) -> Json<Value> {
 }
 
 /// The address the browser reached this server at, for the OAuth redirect.
-fn public_origin(state: &AppState, headers: &HeaderMap) -> String {
+pub(crate) fn public_origin(state: &AppState, headers: &HeaderMap) -> String {
     if !state.cfg.public_url.is_empty() {
         return state.cfg.public_url.trim_end_matches('/').to_string();
     }
@@ -83,15 +88,16 @@ async fn start(
     let key = format!("{}{}", Uuid::new_v4().simple(), Uuid::new_v4().simple());
     let mut url = url::Url::parse("https://www.facebook.com/dialog/oauth").map_err(|e| anyhow::anyhow!(e))?;
     url.query_pairs_mut()
-        .append_pair("client_id", &state.cfg.fb_app_id)
+        .append_pair("client_id", &state.settings().fb_app_id)
         .append_pair("redirect_uri", &redirect_uri)
         .append_pair("state", &key)
         .append_pair("response_type", "code");
     // Apps with Facebook Login for Business take the permissions from a configuration.
-    if state.cfg.fb_login_config_id.is_empty() {
+    let config_id = state.settings().fb_login_config_id;
+    if config_id.is_empty() {
         url.query_pairs_mut().append_pair("scope", SCOPES);
     } else {
-        url.query_pairs_mut().append_pair("config_id", &state.cfg.fb_login_config_id);
+        url.query_pairs_mut().append_pair("config_id", &config_id);
     }
 
     let mut logins = state.fb_logins.lock().unwrap();
@@ -115,7 +121,7 @@ async fn graph_get(state: &AppState, path: &str, query: &[(&str, &str)]) -> Resu
     let status = resp.status();
     let body: Value = resp.json().await.unwrap_or(Value::Null);
     if !status.is_success() {
-        tracing::warn!(%status, error = %body["error"]["message"], "Facebook API error");
+        tracing::warn!(%status, %path, error = %body["error"]["message"], code = %body["error"]["code"], subcode = %body["error"]["error_subcode"], "Facebook API error");
         return Err(AppError::Upstream(format!("Facebook returned {status}")));
     }
     Ok(body)
@@ -125,12 +131,19 @@ async fn graph_get(state: &AppState, path: &str, query: &[(&str, &str)]) -> Resu
 struct Callback {
     code: Option<String>,
     state: Option<String>,
+    error: Option<String>,
+    error_reason: Option<String>,
+    error_description: Option<String>,
 }
 
 /// Facebook sends the browser back here. Nothing in the query is trusted beyond
 /// `state`, which must match a sign-in this server started.
 async fn callback(State(state): State<AppState>, Query(query): Query<Callback>) -> Redirect {
     let failed = || Redirect::to("/?fb_error=1");
+    tracing::info!(has_code = query.code.is_some(), has_state = query.state.is_some(), "Facebook callback reached");
+    if query.error.is_some() {
+        tracing::warn!(error = ?query.error, reason = ?query.error_reason, description = ?query.error_description, "Facebook sign-in was refused");
+    }
     let (Some(code), Some(key)) = (query.code, query.state) else {
         return failed(); // the person cancelled, or the link was tampered with
     };
@@ -138,11 +151,14 @@ async fn callback(State(state): State<AppState>, Query(query): Query<Callback>) 
         let logins = state.fb_logins.lock().unwrap();
         match logins.get(&key).filter(|p| p.started.elapsed() < PENDING_TTL) {
             Some(pending) => pending.redirect_uri.clone(),
-            None => return failed(),
+            None => {
+                tracing::warn!("Facebook callback: unknown or expired state (server restarted, or more than 15 minutes passed)");
+                return failed();
+            }
         }
     };
     let pages = async {
-        let cfg = &state.cfg;
+        let cfg = state.settings();
         let short = graph_get(
             &state,
             "oauth/access_token",
@@ -177,10 +193,15 @@ async fn callback(State(state): State<AppState>, Query(query): Query<Callback>) 
         Ok::<_, AppError>(pages)
     }
     .await;
-    let Ok(pages) = pages else {
-        state.fb_logins.lock().unwrap().remove(&key);
-        return failed();
+    let pages = match pages {
+        Ok(pages) => pages,
+        Err(e) => {
+            tracing::warn!(error = %e, "Facebook callback: could not get the Pages list");
+            state.fb_logins.lock().unwrap().remove(&key);
+            return failed();
+        }
     };
+    tracing::info!(count = pages.len(), "Facebook callback: Pages found");
     if let Some(pending) = state.fb_logins.lock().unwrap().get_mut(&key) {
         pending.pages = pages;
     }
@@ -227,7 +248,7 @@ async fn connect(
     let resp = state
         .http
         .post(url)
-        .query(&[("subscribed_fields", "messages,message_echoes"), ("access_token", token.as_str())])
+        .query(&[("subscribed_fields", PAGE_FIELDS), ("access_token", token.as_str())])
         .send()
         .await
         .map_err(|e| AppError::Upstream(format!("Facebook request failed: {e}")))?;
@@ -257,6 +278,7 @@ async fn connect(
     .fetch_optional(&state.db)
     .await?;
     saved.ok_or_else(|| AppError::BadRequest("Trang này đang được kết nối với một shop khác.".into()))?;
+    crate::comments::adopt(&state, tenant.id, notebook_id, &page_id).await;
     state.fb_logins.lock().unwrap().remove(&key);
     Ok(Json(json!({ "page_id": page_id, "name": name, "notebook_id": notebook_id })))
 }

@@ -1,0 +1,70 @@
+```json
+{
+  "title": "Review thật son kem lì Velvet Rosé đỏ gạch: thoa 1 lớp, ăn uống nhẹ, giữ màu bao lâu?",
+  "hook": "Một lớp son, ăn uống xong còn màu không? Mình thử thật cho mọi người xem nè!",
+  "shots": [
+    {
+      "id": "S1",
+      "type": "talking_head",
+      "line": "Một lớp son, ăn uống xong còn màu không? Mình thử thật cho mọi người xem nè!",
+      "duration_s": 3,
+      "camera_note": "Cầm điện thoại dọc (9:16), ngang tầm mắt, cách mặt khoảng một cánh tay. Đứng hoặc ngồi quay mặt về phía cửa sổ để ánh sáng tự nhiên chiếu thẳng vào mặt, không ngồi quay lưng ra cửa sổ. Tay kia giơ cây son lên cạnh má ngay từ giây đầu tiên. Nói nhanh, giọng hào hứng, không chào hỏi dài dòng."
+    },
+    {
+      "id": "S2",
+      "type": "product_closeup",
+      "line": "Đây là son kem lì Velvet Rosé, màu đỏ gạch. Vỏ bọc nhung cầm rất thích tay, còn đầu cọ thì thon, dễ tán viền môi.",
+      "duration_s": 7,
+      "camera_note": "Kê điện thoại dọc lên chồng sách hoặc giá đỡ, đặt cách mặt bàn khoảng 20-30cm, gần cửa sổ. Trải khăn hoặc giấy trơn màu sáng làm nền. Dùng ngón tay vuốt nhẹ lên lớp vỏ nhung, xoay cây son chậm. Sau đó mở nắp, đưa đầu cọ lại gần ống kính, giữ yên khoảng 2 giây. Chạm vào màn hình chỗ cây son để máy lấy nét."
+    },
+    {
+      "id": "S3",
+      "type": "product_closeup",
+      "line": "Mình chỉ đánh đúng một lớp thôi nha. Lên màu chuẩn luôn, không cần tô lại lần hai.",
+      "duration_s": 9,
+      "camera_note": "Quay cận môi, điện thoại dọc, cách mặt khoảng 15-20cm, mặt hướng về cửa sổ. Quay liền một đoạn từ lúc môi chưa đánh son, rồi tô một lớp từ giữa môi ra hai bên. Tô chậm để thấy rõ đầu cọ đi viền. Không dùng filter hay chế độ làm đẹp, để màu son lên đúng thực tế. Nếu máy mất nét thì chạm vào màn hình chỗ môi."
+    },
+    {
+      "id": "S4",
+      "type": "product_closeup",
+      "line": "Mọi người nhìn gần nè: chất son mềm, mím môi vẫn thấy dễ chịu, và không bị lộ vân môi.",
+      "duration_s": 8,
+      "camera_note": "Giữ khung cận môi như cảnh trước, đưa điện thoại lại gần thêm một chút, khoảng 10-15cm. Mím môi nhẹ rồi mở ra, sau đó nghiêng mặt sang trái rồi sang phải thật chậm để ánh sáng cửa sổ chiếu lên bề mặt son. Giữ tay thật vững, có thể tì khuỷu tay lên bàn cho đỡ rung."
+    },
+    {
+      "id": "S5",
+      "type": "broll",
+      "line": "Giờ mình đi ăn trưa, uống nước bình thường. Khoảng bốn tiếng sau quay lại cho mọi người xem nha.",
+      "duration_s": 9,
+      "camera_note": "Quay 3 đoạn ngắn, mỗi đoạn 2-3 giây, rồi ghép lại. Đoạn 1: cận cảnh đĩa cơm hoặc món ăn nhẹ. Đoạn 2: cầm ly nước uống, quay nghiêng thấy môi chạm ly. Đoạn 3: quay đồng hồ hoặc màn hình điện thoại hiện giờ thật, ví dụ trước 12h và sau khoảng 4 tiếng. Khi dựng, chèn chữ to lên màn hình: 'Sau khoảng 4 tiếng - ăn uống nhẹ'. Ghi chú: phải quay thật đủ thời gian, không dựng giả."
+    },
+    {
+      "id": "S6",
+      "type": "talking_head",
+      "line": "Bốn tiếng rồi nè. Màu vẫn còn khá ổn, môi mình cũng không thấy khô. Mà nói thật, mình chỉ ăn uống nhẹ thôi nha, ăn đồ nhiều dầu mỡ thì mọi người nên dặm lại.",
+      "duration_s": 9,
+      "camera_note": "Quay giống cảnh S1: điện thoại dọc ngang tầm mắt, đứng ở cùng chỗ gần cửa sổ để màu son so được với lúc đầu. Nói xong câu đầu thì đưa điện thoại lại gần môi khoảng 2 giây cho thấy rõ màu son còn lại. Không đánh thêm son trước khi quay cảnh này."
+    },
+    {
+      "id": "S7",
+      "type": "talking_head",
+      "line": "Velvet Rosé giá 189 nghìn. Tuần này shop tặng kèm một son dưỡng mini cho đơn đặt sớm. Ai thích màu đỏ gạch thì nhắn tin cho Mộc Lan để được tư vấn nha!",
+      "duration_s": 9,
+      "camera_note": "Điện thoại dọc ngang tầm mắt, tay cầm cây son giơ cạnh mặt. Khi nói 'nhắn tin cho Mộc Lan' thì chỉ tay xuống phía dưới màn hình, chỗ nút nhắn tin hoặc bình luận. Khi dựng, chèn chữ: '189.000đ - Tặng son dưỡng mini cho đơn đặt sớm tuần này - Inbox shop'. Cười tự nhiên, nói chậm hơn ở phần giá để người xem kịp nghe."
+    }
+  ],
+  "post_caption": "Mình test thật son kem lì Velvet Rosé màu đỏ gạch: chỉ đánh 1 lớp đã lên màu chuẩn. Chất son mềm, không lộ vân môi. Khi ăn uống nhẹ, son giữ màu khoảng 4 tiếng và môi mình không bị khô. Vỏ bọc nhung cầm rất thích, đầu cọ thon nên tán viền dễ. 💄\n\nGiá 189.000đ. Tuần này shop tặng kèm 1 son dưỡng mini cho đơn đặt sớm 🎁\n\n👉 Nhắn tin cho Mộc Lan Cosmetics để được tư vấn và đặt hàng nha!",
+  "hashtags": [
+    "#MocLanCosmetics",
+    "#VelvetRose",
+    "#sonkemli",
+    "#sondogach",
+    "#reviewson",
+    "#reviewthat",
+    "#sonmoi",
+    "#lamdep",
+    "#tiktokbeauty",
+    "#reels"
+  ]
+}
+```

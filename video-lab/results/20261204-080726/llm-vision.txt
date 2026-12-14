@@ -1,0 +1,18 @@
+```json
+{"takes": {
+"S1-T1": {"sharpness":5,"stability":5,"lighting":5,"legibility":5,"best_cover_second":0,"note":"Nét, ổn định, màu chuẩn. Khối xám và các đường nhiễu thay đổi theo chu kỳ 4 giây, nên chọn khung không có khối xám (giây 0, 4, 8...)."},
+"S1-T2": {"sharpness":5,"stability":5,"lighting":5,"legibility":5,"best_cover_second":0,"note":"Giống T1 nhưng ngắn hơn (14s), chất lượng tương đương. Ưu tiên T2 nếu cần gọn."},
+"S2-T1": {"sharpness":4,"stability":3,"lighting":5,"legibility":5,"best_cover_second":0,"note":"Mốc REC bị nhòe ở các giây 3, 4, 7, 8, 17, 18, 22, có dấu hiệu rung hoặc nhòe chuyển động. Chữ vẫn rõ."},
+"S2-T2": {"sharpness":4,"stability":3,"lighting":5,"legibility":5,"best_cover_second":5,"note":"Nhòe ở giây 0, 1, 8, 9. Đoạn giây 2–7 và 10–13 ổn định, dùng được."},
+"S3-T1": {"sharpness":2,"stability":2,"lighting":1,"legibility":3,"best_cover_second":9,"note":"Thiếu sáng, nhiễu hạt dày. Mốc REC rung và nhòe suốt take. Cảnh cận sản phẩm nhưng không thấy rõ sản phẩm, nên quay lại với đủ sáng."},
+"S3-T2": {"sharpness":2,"stability":2,"lighting":1,"legibility":3,"best_cover_second":6,"note":"Thiếu sáng, nhiễu nặng. Khung lệch hoặc giật ở giây 4–5. Không đạt cho cảnh cận sản phẩm."},
+"S4-T1": {"sharpness":3,"stability":4,"lighting":3,"legibility":4,"best_cover_second":0,"note":"Màu bệt, lệch tông (phơi sáng hoặc cân bằng trắng sai), có vết nén. Ổn định, chữ đọc được."},
+"S4-T2": {"sharpness":3,"stability":4,"lighting":3,"legibility":4,"best_cover_second":0,"note":"Tương tự T1, cần chỉnh màu hậu kỳ."},
+"S5-T1": {"sharpness":5,"stability":5,"lighting":5,"legibility":5,"best_cover_second":0,"note":"Sạch, nét, ổn định. Take tốt."},
+"S5-T2": {"sharpness":5,"stability":5,"lighting":5,"legibility":5,"best_cover_second":0,"note":"Chất lượng như T1, ngắn hơn."},
+"S6-T1": {"sharpness":2,"stability":4,"lighting":2,"legibility":4,"best_cover_second":4,"note":"Nhiễu hạt mạnh, tối, mốc REC không đọc được. Chữ phụ đề vẫn rõ. Nên giảm nhiễu hoặc quay lại."},
+"S6-T2": {"sharpness":2,"stability":4,"lighting":2,"legibility":4,"best_cover_second":2,"note":"Tương tự T1, nhiễu hạt nặng."},
+"S7-T1": {"sharpness":3,"stability":5,"lighting":3,"legibility":4,"best_cover_second":0,"note":"Quá bão hòa màu và quá nét, có viền halo quanh chữ và cạnh. Ổn định, cần giảm saturation."},
+"S7-T2": {"sharpness":3,"stability":5,"lighting":3,"legibility":4,"best_cover_second":0,"note":"Tương tự T1, ngắn hơn."}
+}}
+```

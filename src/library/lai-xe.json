@@ -1,0 +1,973 @@
+{
+  "id": "lai-xe",
+  "name": "Đào tạo lái xe",
+  "updated": "2026-12-14",
+  "context": [
+    "Ngành: dạy lái xe và tuyển sinh học lái (xe máy hạng A1, A; ô tô hạng B và các hạng cao hơn như C1, C). Người làm kênh thường là một thầy dạy lái hoặc một trung tâm.",
+    "Người học chọn nơi học vì tin người thầy: thầy có kiên nhẫn không, giải thích có dễ hiểu không, học phí có rõ ràng không, lịch học có linh hoạt không, sân tập và xe có gần và tốt không.",
+    "Từ ngữ quen thuộc: lý thuyết, mô phỏng tình huống, sa hình, đường trường, DAT (thiết bị ghi thời gian và quãng đường học thực hành), cabin học lái, xe số sàn, xe số tự động, hồ sơ, khám sức khoẻ, thi sát hạch, khai giảng khoá, bổ túc tay lái.",
+    "Quy định về hạng bằng, nội dung thi, số câu hỏi, điểm đạt, số giờ và số km học, mức phạt đã thay đổi theo Luật Trật tự, an toàn giao thông đường bộ 2024 (áp dụng từ 1/1/2025) và các văn bản hướng dẫn. Không tự nêu các con số hay điều khoản này nếu kiến thức của shop không có; video nói về luật, biển báo, mức phạt, quy trình thi luôn phải để thầy duyệt.",
+    "Không hứa đậu, không 'bao đậu', không gợi ý mua bằng, học hộ, thi hộ hay lách quy trình. Có thể nói về cách ôn hiệu quả và kinh nghiệm của học viên, không cam kết kết quả.",
+    "An toàn khi quay: không quay khi người cầm máy đang tự lái trên đường đông; cảnh trong xe quay khi xe đứng yên ở sân tập hoặc khi có người khác lái và máy gắn cố định. Luôn đội mũ bảo hiểm, thắt dây an toàn trong mọi cảnh. Không dựng cảnh vi phạm luật cho vui.",
+    "Hình ảnh và giọng nói học viên là dữ liệu cá nhân: chỉ quay, đăng khi học viên đồng ý; không nêu họ tên đầy đủ, số điện thoại, số căn cước của học viên."
+  ],
+  "pillars": [
+    { "key": "meo-lai", "name": "Mẹo lái và an toàn", "description": "Mẹo thực hành dễ làm theo: kiểm tra xe trước khi đi, chỉnh ghế gương, côn ga phanh, quay đầu, lùi chuồng, đi mưa, đi đêm.", "goal": "engage" },
+    { "key": "on-thi", "name": "Kinh nghiệm ôn thi", "description": "Cách ôn lý thuyết, mô phỏng, sa hình, đường trường; lỗi hay mất điểm; tâm lý ngày thi.", "goal": "engage" },
+    { "key": "giai-dap", "name": "Giải đáp thắc mắc", "description": "Mỗi video trả lời một câu người học hay hỏi: học bao lâu, số sàn hay tự động, hồ sơ gồm gì, lớn tuổi học được không.", "goal": "engage" },
+    { "key": "hoc-vien", "name": "Học viên và câu chuyện thật", "description": "Hành trình của học viên: từ sợ đến tự tin, ngày nhận bằng, cảm nhận sau khoá (có sự đồng ý của học viên).", "goal": "brand" },
+    { "key": "hau-truong", "name": "Hậu trường lớp học", "description": "Một buổi dạy, sân tập, xe tập, khai giảng, ôn tập, chuẩn bị trước ngày thi.", "goal": "brand" },
+    { "key": "nghe-thay", "name": "Chuyện nghề người thầy", "description": "Góc nhìn và kinh nghiệm của thầy: vì sao làm nghề, học viên đáng nhớ, điều thầy luôn dặn.", "goal": "brand" },
+    { "key": "tuyen-sinh", "name": "Tuyển sinh và ưu đãi", "description": "Khai giảng, lịch học, học phí, ưu đãi, cách đăng ký. Giá chỉ lấy từ dữ liệu shop.", "goal": "enroll" },
+    { "key": "bo-tuc", "name": "Bổ túc tay lái", "description": "Cho người có bằng lâu không lái, sợ đường đông, mới mua xe.", "goal": "enroll" },
+    { "key": "luat-bien-bao", "name": "Luật, biển báo, tình huống", "description": "Đố vui tình huống, quyền ưu tiên, biển báo dễ nhầm. Luôn cần thầy duyệt kỹ.", "goal": "engage" }
+  ],
+  "stages": {
+    "foundation": {
+      "label": "Xây nền",
+      "description": "Kênh mới hoặc chưa có tương tác ổn định. Ưu tiên nội dung làm quen, chia sẻ kiến thức và tạo thói quen đăng đều.",
+      "per_week": 3,
+      "mix": [
+        { "key": "meo-lai", "share": 30 },
+        { "key": "giai-dap", "share": 25 },
+        { "key": "nghe-thay", "share": 20 },
+        { "key": "hau-truong", "share": 15 },
+        { "key": "tuyen-sinh", "share": 10 }
+      ]
+    },
+    "trust": {
+      "label": "Xây niềm tin",
+      "description": "Kênh đã có người xem và tương tác. Ưu tiên chuyên môn, trải nghiệm học viên, giải đáp và hậu trường.",
+      "per_week": 4,
+      "mix": [
+        { "key": "hoc-vien", "share": 25 },
+        { "key": "giai-dap", "share": 25 },
+        { "key": "meo-lai", "share": 20 },
+        { "key": "on-thi", "share": 15 },
+        { "key": "tuyen-sinh", "share": 15 }
+      ]
+    },
+    "convert": {
+      "label": "Đẩy tuyển sinh",
+      "description": "Kênh đã có lượng xem ổn và có khách hỏi. Tăng nội dung ưu đãi, khai giảng, chiến dịch và lời kêu gọi đăng ký.",
+      "per_week": 5,
+      "mix": [
+        { "key": "tuyen-sinh", "share": 30 },
+        { "key": "hoc-vien", "share": 25 },
+        { "key": "giai-dap", "share": 25 },
+        { "key": "on-thi", "share": 10 },
+        { "key": "hau-truong", "share": 10 }
+      ]
+    }
+  },
+  "readiness": {
+    "min_followers": 1000,
+    "min_posts_per_week": 2,
+    "trust_min_avg_views": 500,
+    "convert_min_avg_views": 2000,
+    "convert_min_inbox_per_month": 10
+  },
+  "styles": [
+    {
+      "id": "thay-kien-nhan",
+      "name": "Người thầy kiên nhẫn",
+      "short": "Nhẹ nhàng, gần gũi, tạo cảm giác yên tâm.",
+      "description": "Thầy nói chậm, giải thích từng bước như đang ngồi cạnh học viên. Hợp với người mới, người sợ lái, phụ huynh tìm thầy cho con.",
+      "tone": "Ấm áp, từ tốn, động viên. Câu ngắn, ví dụ đời thường, không dùng từ chuyên môn khi chưa giải thích.",
+      "self_pronoun": "thầy",
+      "audience_pronoun": "các bạn, anh chị",
+      "warmth": 5,
+      "humor": 2,
+      "hooks": [
+        "Lần đầu cầm vô lăng mà tay run, đừng lo, ai cũng từng như vậy.",
+        "Đạp côn mà xe cứ giật, các bạn thử thả chậm đúng 3 nhịp như thầy làm đây.",
+        "Nếu bạn sợ lái xe, video này dành cho bạn."
+      ],
+      "structure": {
+        "hook_style": "Gọi đúng nỗi lo của người xem rồi trấn an",
+        "pacing": "Chậm, mỗi cảnh một ý, có thời gian để người xem kịp làm theo",
+        "ending": "Một câu động viên ngắn",
+        "cta": "Mời nhắn thầy nếu còn lo lắng, thầy giải thích thêm"
+      },
+      "filming": "Quay ở sân tập hoặc trong xe đứng yên, thầy nhìn thẳng máy, ánh sáng tự nhiên. Cận tay chân khi làm mẫu.",
+      "editing": "Cắt gọn khoảng lặng, phụ đề to dễ đọc, nhạc nền nhẹ.",
+      "avoid": ["Nói nhanh, dồn nhiều ý", "Chê học viên", "Giọng ra lệnh, doạ trượt"],
+      "pillars": ["meo-lai", "giai-dap", "nghe-thay", "hoc-vien", "tuyen-sinh"],
+      "sample": {
+        "title": "3 bước khởi hành xe số sàn không bị giật",
+        "hook": "Xe cứ giật cục mỗi lần khởi hành? Thầy chỉ bạn 3 bước này.",
+        "scenes": [
+          { "shot": "talking", "line": "Xe cứ giật cục mỗi lần khởi hành? Thầy chỉ bạn 3 bước này.", "visual": "Thầy ngồi ghế lái, xe đứng yên trong sân tập", "seconds": 4 },
+          { "shot": "product", "line": "Bước một, đạp côn hết, vào số một.", "visual": "Cận chân đạp côn và tay vào số", "seconds": 5 },
+          { "shot": "product", "line": "Bước hai, nhả côn thật chậm tới khi thấy xe hơi rung, giữ chân ở đó.", "visual": "Cận chân trái nhả côn từ từ", "seconds": 7 },
+          { "shot": "product", "line": "Bước ba, nhả phanh tay, xe tự bò, lúc đó mới thêm chút ga.", "visual": "Cận tay nhả phanh tay, xe lăn nhẹ", "seconds": 7 },
+          { "shot": "talking", "line": "Tập vài lần là quen tay. Bạn còn vướng chỗ nào thì nhắn thầy nhé.", "visual": "Thầy quay sang máy, mỉm cười", "seconds": 5 }
+        ],
+        "cta": "Bạn còn vướng chỗ nào thì nhắn thầy nhé."
+      }
+    },
+    {
+      "id": "thuc-chien",
+      "name": "Thực chiến, nói thẳng",
+      "short": "Ngắn gọn, trực tiếp, tập trung vào kinh nghiệm.",
+      "description": "Vào thẳng vấn đề, nói như người đã dạy hàng trăm học viên. Hợp với người đi làm bận rộn, người muốn học nhanh và chắc.",
+      "tone": "Thẳng thắn, chắc chắn, không vòng vo. Nói lỗi sai rồi nói cách sửa ngay.",
+      "self_pronoun": "tôi",
+      "audience_pronoun": "anh chị",
+      "warmth": 3,
+      "humor": 2,
+      "hooks": [
+        "90% học viên mất điểm ở bài này chỉ vì một thói quen.",
+        "Đừng làm điều này khi lùi chuồng.",
+        "Học lái mà chỉ nhìn gương là sai cách."
+      ],
+      "structure": {
+        "hook_style": "Nêu lỗi sai hoặc sự thật gây bất ngờ",
+        "pacing": "Nhanh, mỗi câu một thông tin",
+        "ending": "Chốt lại bằng một câu dễ nhớ",
+        "cta": "Lưu video lại, hoặc nhắn để được tư vấn lịch học"
+      },
+      "filming": "Thầy đứng ngay tại sân tập, cầm máy dọc ngang ngực. Xen cảnh xe làm mẫu.",
+      "editing": "Cắt nhanh, chữ nổi bật từ khoá, không nhạc ồn.",
+      "avoid": ["Nói con số không có nguồn (ví dụ '90%' khi không có số liệu thật)", "Chê bai nơi khác", "Hứa đậu"],
+      "pillars": ["meo-lai", "on-thi", "giai-dap", "nghe-thay", "tuyen-sinh"],
+      "sample": {
+        "title": "Lỗi hay gặp khi lùi chuồng",
+        "hook": "Lùi chuồng mà cứ chạm vạch? Lỗi thường nằm ở chỗ nhìn.",
+        "scenes": [
+          { "shot": "talking", "line": "Lùi chuồng mà cứ chạm vạch? Lỗi thường nằm ở chỗ nhìn.", "visual": "Thầy đứng cạnh bài lùi chuồng", "seconds": 4 },
+          { "shot": "broll", "line": "Nhiều người chỉ nhìn một gương nên xe lệch mà không biết.", "visual": "Cảnh xe lùi, góc từ trên cao", "seconds": 6 },
+          { "shot": "product", "line": "Cách đúng: nhìn luân phiên hai gương, chậm, đều.", "visual": "Cận gương trái rồi gương phải", "seconds": 6 },
+          { "shot": "talking", "line": "Nhớ câu này: chậm mà đều thì vào chuồng gọn.", "visual": "Thầy nhìn thẳng máy", "seconds": 4 }
+        ],
+        "cta": "Lưu lại để tập, cần lịch học thì nhắn tôi."
+      }
+    },
+    {
+      "id": "vui-trend",
+      "name": "Vui vẻ và bắt trend",
+      "short": "Trẻ trung, hài hước, dễ tiếp cận.",
+      "description": "Dùng tình huống hài, âm thanh và định dạng đang thịnh hành để dạy một điều có ích. Hợp với sinh viên, người trẻ.",
+      "tone": "Vui, gần gũi, có chút tự trào. Luôn kết thúc bằng một kiến thức đúng.",
+      "self_pronoun": "mình",
+      "audience_pronoun": "các bạn",
+      "warmth": 4,
+      "humor": 5,
+      "hooks": [
+        "Học viên ngày đầu tiên và học viên ngày thi.",
+        "Khi bạn nghĩ đã quên hết thì thầy hỏi câu này.",
+        "POV: lần đầu lên xe tập với thầy."
+      ],
+      "structure": {
+        "hook_style": "Tình huống quen thuộc dạng hài, trong 2 giây đầu",
+        "pacing": "Rất nhanh, nhiều cảnh ngắn",
+        "ending": "Bài học thật sau phần vui",
+        "cta": "Tag đứa bạn đang học lái, comment trải nghiệm của bạn"
+      },
+      "filming": "Diễn tình huống ngắn ở sân tập, nhiều góc. Có thể nhờ học viên tham gia (khi họ đồng ý).",
+      "editing": "Cắt theo nhịp, chữ hài, hiệu ứng nhẹ. Dùng âm thanh thịnh hành có trong thư viện của nền tảng.",
+      "avoid": ["Diễn cảnh vi phạm luật hay nguy hiểm cho vui", "Chế giễu học viên", "Dùng nhạc có bản quyền ngoài thư viện nền tảng"],
+      "pillars": ["meo-lai", "on-thi", "hau-truong", "luat-bien-bao", "tuyen-sinh"],
+      "sample": {
+        "title": "Ngày đầu tập lái và ngày thi",
+        "hook": "Học viên ngày đầu tiên và học viên ngày thi.",
+        "scenes": [
+          { "shot": "broll", "line": "Ngày đầu tiên.", "visual": "Học viên ngồi cứng đơ, hai tay bám chặt vô lăng (diễn, xe đứng yên)", "seconds": 3 },
+          { "shot": "broll", "line": "Ngày thi.", "visual": "Học viên tự tin thắt dây, chỉnh gương", "seconds": 3 },
+          { "shot": "talking", "line": "Khác nhau ở đâu? Ở mấy chục giờ tập đúng cách.", "visual": "Thầy nói với máy, cười", "seconds": 5 },
+          { "shot": "talking", "line": "Bạn đang ở ngày nào rồi? Comment cho mình biết.", "visual": "Thầy chỉ tay xuống phần bình luận", "seconds": 4 }
+        ],
+        "cta": "Comment bạn đang ở ngày nào, tag đứa bạn đang học lái."
+      }
+    },
+    {
+      "id": "chuyen-gia",
+      "name": "Chuyên gia chuẩn mực",
+      "short": "Nghiêm túc, chuyên môn, đáng tin cậy.",
+      "description": "Trình bày rõ ràng, có hệ thống, như một giáo viên giỏi trên lớp. Hợp với phụ huynh, người cần thông tin chính xác.",
+      "tone": "Lịch sự, rõ ràng, chính xác. Tránh nói quá. Nêu nguồn khi nói quy định.",
+      "self_pronoun": "tôi",
+      "audience_pronoun": "quý anh chị, các bạn",
+      "warmth": 3,
+      "humor": 1,
+      "hooks": [
+        "Ba điều cần chuẩn bị trước khi đăng ký học lái ô tô.",
+        "Số sàn hay số tự động: chọn thế nào cho đúng nhu cầu?",
+        "Trước ngày thi sát hạch, hãy kiểm tra lại năm điều này."
+      ],
+      "structure": {
+        "hook_style": "Tiêu đề rõ ràng, hứa một danh sách cụ thể",
+        "pacing": "Vừa phải, có đánh số từng ý",
+        "ending": "Tóm tắt lại các ý",
+        "cta": "Nhắn để nhận tư vấn chi tiết theo trường hợp của mình"
+      },
+      "filming": "Thầy mặc đồng phục gọn gàng, nền sân tập hoặc phòng học sạch. Máy đặt chân máy, khung hình ổn định.",
+      "editing": "Chữ đánh số từng ý, màu nhận diện của kênh, nhạc nền rất nhẹ.",
+      "avoid": ["Nêu điều luật, con số khi chưa chắc", "Thuật ngữ khó mà không giải thích", "Giọng khoe khoang"],
+      "pillars": ["giai-dap", "on-thi", "meo-lai", "luat-bien-bao", "tuyen-sinh"],
+      "sample": {
+        "title": "Chuẩn bị gì trước khi đăng ký học lái",
+        "hook": "Ba điều cần chuẩn bị trước khi đăng ký học lái ô tô.",
+        "scenes": [
+          { "shot": "talking", "line": "Ba điều cần chuẩn bị trước khi đăng ký học lái ô tô.", "visual": "Thầy đứng trước xe tập", "seconds": 4 },
+          { "shot": "talking", "line": "Một, chọn hạng bằng đúng với nhu cầu lái xe của mình.", "visual": "Chữ số 1 hiện trên màn hình", "seconds": 5 },
+          { "shot": "talking", "line": "Hai, chuẩn bị hồ sơ và giấy khám sức khoẻ theo hướng dẫn của trung tâm.", "visual": "Cận tập hồ sơ mẫu, che thông tin cá nhân", "seconds": 6 },
+          { "shot": "talking", "line": "Ba, sắp xếp lịch tập đều đặn, đừng để cách quãng quá lâu.", "visual": "Cảnh lịch học dán ở văn phòng", "seconds": 5 },
+          { "shot": "talking", "line": "Anh chị cần tư vấn theo trường hợp cụ thể thì nhắn tôi.", "visual": "Thầy nhìn thẳng máy", "seconds": 4 }
+        ],
+        "cta": "Nhắn để được tư vấn theo trường hợp cụ thể."
+      }
+    },
+    {
+      "id": "ke-chuyen-hoc-vien",
+      "name": "Kể chuyện học viên",
+      "short": "Tập trung vào trải nghiệm và câu chuyện thực tế.",
+      "description": "Mỗi video là hành trình của một học viên: lo lắng ban đầu, khó khăn, bước ngoặt, kết quả. Rất hợp để xây niềm tin.",
+      "tone": "Chân thật, cảm xúc vừa phải, để học viên tự nói là chính.",
+      "self_pronoun": "thầy",
+      "audience_pronoun": "các bạn, anh chị",
+      "warmth": 5,
+      "humor": 2,
+      "hooks": [
+        "Chị ấy 45 tuổi, từng nghĩ mình không bao giờ lái được ô tô.",
+        "Từ người sợ đến mức không dám ngồi ghế lái, đến ngày cầm bằng.",
+        "Hỏi học viên vừa thi xong: điều gì khó nhất?"
+      ],
+      "structure": {
+        "hook_style": "Một chi tiết cụ thể về học viên tạo tò mò",
+        "pacing": "Kể theo hành trình: trước, trong, sau",
+        "ending": "Câu nói của học viên hoặc lời nhắn của thầy",
+        "cta": "Bạn cũng đang lo như vậy? Nhắn thầy để được hướng dẫn"
+      },
+      "filming": "Phỏng vấn ngắn học viên (đã đồng ý), cảnh tập thật, khoảnh khắc nhận bằng. Ánh sáng tự nhiên, micro cài áo nếu có.",
+      "editing": "Giữ lời thật của học viên, phụ đề đầy đủ, nhạc cảm xúc nhẹ.",
+      "avoid": ["Quay hoặc đăng khi học viên chưa đồng ý", "Bịa chi tiết câu chuyện", "Nêu họ tên đầy đủ, giấy tờ của học viên"],
+      "pillars": ["hoc-vien", "nghe-thay", "hau-truong", "giai-dap", "tuyen-sinh"],
+      "sample": {
+        "title": "Từ sợ lái đến ngày cầm bằng",
+        "hook": "Từ người không dám ngồi ghế lái, đến ngày cầm bằng.",
+        "scenes": [
+          { "shot": "talking", "line": "Từ người không dám ngồi ghế lái, đến ngày cầm bằng.", "visual": "Ảnh học viên buổi đầu (đã xin phép)", "seconds": 4 },
+          { "shot": "talking", "line": "Buổi đầu em run lắm, đạp phanh mà chân cứ cứng lại.", "visual": "Học viên kể, quay trung cảnh", "seconds": 6 },
+          { "shot": "broll", "line": "", "visual": "Cảnh tập ở sân, thầy ngồi ghế phụ hướng dẫn", "seconds": 4 },
+          { "shot": "talking", "line": "Thầy cho em tập chậm từng bài, sai thì làm lại, không la.", "visual": "Học viên kể tiếp", "seconds": 6 },
+          { "shot": "talking", "line": "Ai đang sợ như mình ngày xưa thì cứ bắt đầu thôi.", "visual": "Học viên cười, cầm bằng (che số)", "seconds": 4 }
+        ],
+        "cta": "Bạn cũng đang lo như vậy? Nhắn thầy để được hướng dẫn."
+      }
+    },
+    {
+      "id": "hau-truong-that",
+      "name": "Hậu trường thật thà",
+      "short": "Tự nhiên, đời thường, ít dàn dựng.",
+      "description": "Quay đúng những gì diễn ra mỗi ngày ở sân tập, khai giảng, ôn thi. Hợp với thầy bận, không có nhiều thời gian dựng cảnh.",
+      "tone": "Mộc, đời thường, như kể cho bạn bè nghe hôm nay làm gì.",
+      "self_pronoun": "mình, thầy",
+      "audience_pronoun": "mọi người",
+      "warmth": 4,
+      "humor": 3,
+      "hooks": [
+        "Một buổi sáng ở sân tập bắt đầu như thế này.",
+        "Hôm nay khai giảng khoá mới, cùng xem lớp có gì.",
+        "Đây là chiếc xe đã đưa hàng trăm học viên đến ngày thi."
+      ],
+      "structure": {
+        "hook_style": "Mở bằng khoảnh khắc thật đang diễn ra",
+        "pacing": "Vừa, theo diễn biến trong ngày",
+        "ending": "Một suy nghĩ ngắn của thầy",
+        "cta": "Theo dõi kênh để xem hành trình của lớp"
+      },
+      "filming": "Cầm máy dọc quay theo thầy, không cần dựng. Ghi lại khoảnh khắc thật.",
+      "editing": "Dựng đơn giản, giữ tiếng thật, chữ giờ giấc trong ngày.",
+      "avoid": ["Quay mặt học viên khi chưa xin phép", "Quay khi đang tự lái trên đường", "Lộ giấy tờ, số điện thoại"],
+      "pillars": ["hau-truong", "nghe-thay", "hoc-vien", "meo-lai", "tuyen-sinh"],
+      "sample": {
+        "title": "Một buổi sáng ở sân tập",
+        "hook": "Một buổi sáng ở sân tập bắt đầu như thế này.",
+        "scenes": [
+          { "shot": "broll", "line": "Một buổi sáng ở sân tập bắt đầu như thế này.", "visual": "Thầy mở cổng sân tập lúc sáng sớm", "seconds": 4 },
+          { "shot": "product", "line": "Việc đầu tiên: kiểm tra xe, lốp, dầu, phanh.", "visual": "Cận thầy kiểm tra lốp và nắp capo", "seconds": 6 },
+          { "shot": "broll", "line": "", "visual": "Học viên đến, chào thầy", "seconds": 3 },
+          { "shot": "talking", "line": "Mỗi buổi chỉ cần tiến bộ một chút là đủ.", "visual": "Thầy nói với máy cạnh xe", "seconds": 4 }
+        ],
+        "cta": "Theo dõi kênh để xem hành trình của lớp."
+      }
+    },
+    {
+      "id": "ban-hang-truc-dien",
+      "name": "Bán hàng trực diện",
+      "short": "Rõ ưu đãi, rõ lợi ích, có lời kêu gọi.",
+      "description": "Nói thẳng khoá học có gì, học phí, ưu đãi, hạn đăng ký. Hợp khi kênh đã có người xem và đang có chiến dịch.",
+      "tone": "Rõ ràng, nhiệt tình nhưng không ép. Mọi con số đúng với dữ liệu shop.",
+      "self_pronoun": "thầy, trung tâm",
+      "audience_pronoun": "anh chị, các bạn",
+      "warmth": 3,
+      "humor": 1,
+      "hooks": [
+        "Khai giảng khoá mới, còn nhận thêm học viên tới hết tuần này.",
+        "Học phí đã gồm những gì? Thầy nói rõ trong 30 giây.",
+        "Đăng ký học lái tháng này có gì khác?"
+      ],
+      "structure": {
+        "hook_style": "Nêu ưu đãi hoặc thông tin khoá học ngay câu đầu",
+        "pacing": "Nhanh, mỗi cảnh một lợi ích",
+        "ending": "Nhắc hạn và cách đăng ký",
+        "cta": "Nhắn Fanpage hoặc Zalo để giữ chỗ"
+      },
+      "filming": "Thầy đứng cạnh xe tập hoặc trước trung tâm, cầm tờ thông tin khoá học. Xen cảnh lớp học.",
+      "editing": "Chữ lớn cho học phí và hạn, màu nhận diện, nhạc sôi động vừa phải.",
+      "avoid": ["Giá không có trong dữ liệu shop", "Hứa đậu, cam kết kết quả", "Tạo khan hiếm giả ('chỉ còn 2 suất' khi không đúng)"],
+      "pillars": ["tuyen-sinh", "hoc-vien", "giai-dap", "hau-truong", "bo-tuc"],
+      "sample": {
+        "title": "Học phí đã gồm những gì",
+        "hook": "Học phí đã gồm những gì? Thầy nói rõ trong 30 giây.",
+        "scenes": [
+          { "shot": "talking", "line": "Học phí đã gồm những gì? Thầy nói rõ trong 30 giây.", "visual": "Thầy đứng cạnh xe tập", "seconds": 4 },
+          { "shot": "talking", "line": "Học phí khoá [hạng] là [giá], đã gồm [các khoản đã gồm].", "visual": "Chữ học phí hiện to", "seconds": 7 },
+          { "shot": "talking", "line": "Chưa gồm [các khoản chưa gồm], thầy báo trước để anh chị không bất ngờ.", "visual": "Chữ liệt kê khoản chưa gồm", "seconds": 7 },
+          { "shot": "talking", "line": "Muốn giữ chỗ khoá gần nhất thì nhắn thầy ngay nhé.", "visual": "Thầy chỉ tay lên nút nhắn tin", "seconds": 4 }
+        ],
+        "cta": "Nhắn thầy để giữ chỗ khoá gần nhất."
+      }
+    },
+    {
+      "id": "hoi-nhanh-dap-gon",
+      "name": "Hỏi nhanh đáp gọn",
+      "short": "Mỗi video tập trung giải đáp một câu hỏi.",
+      "description": "Đọc một câu hỏi thật của người xem (bình luận, tin nhắn) rồi trả lời gọn trong 20 đến 40 giây. Dễ quay, dễ làm đều.",
+      "tone": "Rõ ràng, thân thiện, đi thẳng vào câu trả lời.",
+      "self_pronoun": "thầy",
+      "audience_pronoun": "bạn",
+      "warmth": 4,
+      "humor": 2,
+      "hooks": [
+        "Có bạn hỏi: 50 tuổi học lái ô tô có muộn không?",
+        "Câu hỏi thầy nhận nhiều nhất tuần này: học số tự động hay số sàn?",
+        "Trả lời bình luận: thi trượt sa hình thì sao?"
+      ],
+      "structure": {
+        "hook_style": "Đọc nguyên văn câu hỏi của người xem",
+        "pacing": "Nhanh, trả lời ngay trong 10 giây đầu, sau đó giải thích",
+        "ending": "Mời đặt câu hỏi tiếp theo",
+        "cta": "Comment câu hỏi của bạn, thầy trả lời ở video sau"
+      },
+      "filming": "Thầy nói trước máy, chèn ảnh chụp câu hỏi (che tên người hỏi). Một bối cảnh cố định cho cả loạt.",
+      "editing": "Ảnh câu hỏi ở đầu video, phụ đề, cùng một khung cho cả series.",
+      "avoid": ["Lộ tên, ảnh đại diện của người hỏi", "Trả lời quy định khi chưa chắc", "Dài dòng trước khi vào câu trả lời"],
+      "pillars": ["giai-dap", "on-thi", "meo-lai", "bo-tuc", "tuyen-sinh"],
+      "sample": {
+        "title": "50 tuổi học lái ô tô có muộn không",
+        "hook": "Có bạn hỏi: 50 tuổi học lái ô tô có muộn không?",
+        "scenes": [
+          { "shot": "screen", "line": "Có bạn hỏi: 50 tuổi học lái ô tô có muộn không?", "visual": "Ảnh chụp bình luận, đã che tên", "seconds": 4 },
+          { "shot": "talking", "line": "Câu trả lời ngắn: không muộn, miễn là sức khoẻ đạt yêu cầu khám.", "visual": "Thầy nói trước máy", "seconds": 6 },
+          { "shot": "talking", "line": "Người lớn tuổi thường cẩn thận hơn, chỉ cần tập chậm và đều.", "visual": "Thầy nói tiếp", "seconds": 6 },
+          { "shot": "talking", "line": "Bạn còn câu hỏi gì, comment để thầy trả lời ở video sau.", "visual": "Thầy chỉ xuống phần bình luận", "seconds": 4 }
+        ],
+        "cta": "Comment câu hỏi của bạn, thầy trả lời ở video sau."
+      }
+    }
+  ],
+  "segments": [
+    {
+      "key": "sinh-vien",
+      "name": "Sinh viên và người mới đi làm",
+      "description": "18 đến 25 tuổi, học xe máy hoặc ô tô lần đầu, ngân sách hạn chế, dùng TikTok nhiều.",
+      "pains": ["Lo học phí cao so với thu nhập", "Sợ trượt rồi tốn tiền thi lại", "Lịch học trên trường, giờ làm thêm khó sắp xếp"],
+      "needs": ["Học phí rõ ràng, có thể chia đợt nếu shop có", "Lịch học buổi tối hoặc cuối tuần", "Mẹo ôn lý thuyết nhanh"],
+      "questions": ["Học hết bao nhiêu tiền, gồm những gì?", "Học bao lâu thì thi được?", "Có lớp buổi tối hay cuối tuần không?"],
+      "barriers": ["Sợ bị 'phát sinh' chi phí", "Nghĩ có thể tự học trên mạng"],
+      "angles": ["Chi phí thật của việc học lái, nói rõ khoản đã gồm và chưa gồm", "Lịch học cho người vừa học vừa làm", "Mẹo ôn lý thuyết trong thời gian ngắn"]
+    },
+    {
+      "key": "ban-ron",
+      "name": "Người đi làm bận rộn",
+      "description": "25 đến 45 tuổi, cần bằng ô tô cho công việc hoặc gia đình, ít thời gian.",
+      "pains": ["Không có thời gian đi học cố định", "Ngại học chung với người trẻ", "Sợ học lâu, kéo dài nhiều tháng"],
+      "needs": ["Lịch học linh hoạt, hẹn giờ với thầy", "Biết rõ tổng thời gian từ lúc đăng ký đến lúc thi", "Học đúng trọng tâm"],
+      "questions": ["Bận đi làm thì học kiểu gì?", "Mất bao lâu từ lúc nộp hồ sơ đến lúc có bằng?", "Học số tự động có nhanh hơn không?"],
+      "barriers": ["Sợ mất thời gian đi lại", "Không chắc sắp xếp được lịch thi"],
+      "angles": ["Một tuần học lái của người đi làm", "Số sàn hay số tự động cho người bận rộn", "Lộ trình từ đăng ký đến ngày thi, từng bước"]
+    },
+    {
+      "key": "so-lai",
+      "name": "Người sợ lái xe",
+      "description": "Mọi độ tuổi, thường là nữ hoặc người từng gặp va chạm, rất lo lắng khi cầm lái.",
+      "pains": ["Run tay chân khi ngồi ghế lái", "Sợ bị thầy la", "Sợ đường đông, sợ gây tai nạn"],
+      "needs": ["Thầy kiên nhẫn, giải thích từ từ", "Tập ở nơi vắng trước", "Thấy người giống mình đã làm được"],
+      "questions": ["Người nhát có học được không?", "Thầy có la học viên không?", "Bao giờ mới dám ra đường?"],
+      "barriers": ["Nghĩ mình không có năng khiếu", "Xấu hổ khi làm sai trước người khác"],
+      "angles": ["Câu chuyện học viên từ sợ đến tự tin", "Thầy làm gì khi học viên run", "Bài tập đầu tiên cho người sợ lái"]
+    },
+    {
+      "key": "phu-huynh",
+      "name": "Phụ huynh đăng ký cho con",
+      "description": "Bố mẹ tìm nơi học uy tín cho con vừa đủ tuổi, quan tâm an toàn và sự nghiêm túc.",
+      "pains": ["Lo con học không nghiêm túc", "Lo con lái ẩu sau khi có bằng", "Không biết nơi nào uy tín"],
+      "needs": ["Thầy nghiêm túc, dạy cả ý thức an toàn", "Thông tin học phí và quy trình rõ ràng", "Được cập nhật tiến độ của con"],
+      "questions": ["Con vừa đủ tuổi thì học hạng nào?", "Trung tâm dạy những gì ngoài thi?", "Học phí đóng một lần hay nhiều lần?"],
+      "barriers": ["Chưa tin vào nơi học", "Lo chi phí phát sinh"],
+      "angles": ["Điều thầy luôn dặn học viên trẻ", "Bố mẹ nên hỏi gì trước khi đăng ký cho con", "Một buổi học thật của học viên mới đủ tuổi"]
+    },
+    {
+      "key": "nang-hang",
+      "name": "Người muốn nâng hạng bằng",
+      "description": "Đã có bằng, muốn học hạng cao hơn để lái xe tải, xe khách hoặc làm nghề lái xe.",
+      "pains": ["Không rõ điều kiện nâng hạng", "Lo thời gian học ảnh hưởng công việc", "Sợ thi phần thực hành xe lớn"],
+      "needs": ["Biết điều kiện, hồ sơ cần có", "Tập trên xe đúng loại sẽ thi", "Lịch học phù hợp người đang đi làm"],
+      "questions": ["Cần điều kiện gì để nâng hạng?", "Học nâng hạng mất bao lâu?", "Xe tập có giống xe thi không?"],
+      "barriers": ["Thông tin quy định khó hiểu, hay thay đổi", "Chưa biết chi phí"],
+      "angles": ["Lái xe lớn khác xe nhỏ ở đâu", "Hồ sơ nâng hạng, từng bước (cần thầy duyệt)", "Một buổi tập trên xe tải của học viên nâng hạng"]
+    },
+    {
+      "key": "bo-tuc",
+      "name": "Có bằng nhưng lâu không lái",
+      "description": "Đã có bằng nhiều năm, mới mua xe hoặc cần lái lại, mất tự tin khi ra đường.",
+      "pains": ["Có bằng mà không dám lái", "Ngại đường đông, đỗ xe, lùi xe", "Ngại hỏi vì sợ bị chê"],
+      "needs": ["Bổ túc ngắn, đúng chỗ còn yếu", "Tập trên chính xe của mình nếu có", "Thầy kiên nhẫn"],
+      "questions": ["Có bằng rồi có cần học lại không?", "Bổ túc mấy buổi là lái được?", "Tập bằng xe nhà được không?"],
+      "barriers": ["Nghĩ tự tập là được", "Xấu hổ vì có bằng mà không lái được"],
+      "angles": ["Có bằng mà không dám lái, bạn không phải người duy nhất", "Ba kỹ năng cần ôn lại đầu tiên", "Một buổi bổ túc tay lái trông như thế nào"]
+    }
+  ],
+  "templates": [
+    {
+      "id": "meo-3-buoc",
+      "name": "Mẹo trong 3 bước",
+      "pillar": "meo-lai",
+      "goal": "engage",
+      "format": "Hướng dẫn",
+      "difficulty": 1,
+      "duration": [20, 35],
+      "hook_pattern": "Nêu đúng lỗi người xem hay gặp, hứa cách sửa trong 3 bước",
+      "angle": "Một kỹ năng cụ thể, làm theo được ngay",
+      "storytelling": "Vấn đề, ba bước, kết quả",
+      "pacing": "Mỗi bước một cảnh, cận tay chân khi làm mẫu",
+      "cta": "Lưu lại để tập, hỏi thầy nếu còn vướng",
+      "engagement": "Người xem lưu video để tập theo",
+      "example_hook": "Xe cứ chết máy khi lên dốc? Làm đúng 3 bước này.",
+      "outline": ["Hook: lỗi hay gặp", "Bước 1 (cận thao tác)", "Bước 2 (cận thao tác)", "Bước 3 (cận thao tác)", "Chốt và mời lưu video"]
+    },
+    {
+      "id": "loi-sai-sua",
+      "name": "Lỗi sai và cách sửa",
+      "pillar": "meo-lai",
+      "goal": "engage",
+      "format": "Đúng/Sai",
+      "difficulty": 1,
+      "duration": [20, 35],
+      "hook_pattern": "Đừng làm điều này khi ... / Đa số học viên sai ở ...",
+      "angle": "So sánh làm sai và làm đúng ngay cạnh nhau",
+      "storytelling": "Cảnh sai, giải thích vì sao sai, cảnh đúng",
+      "pacing": "Nhanh, có chữ SAI và ĐÚNG trên màn hình",
+      "cta": "Comment nếu bạn từng mắc lỗi này",
+      "engagement": "Người xem tự nhận ra mình từng sai và bình luận",
+      "example_hook": "Đừng đánh lái như thế này khi quay đầu xe.",
+      "outline": ["Hook: cảnh làm sai", "Vì sao sai", "Cảnh làm đúng", "Câu chốt dễ nhớ"]
+    },
+    {
+      "id": "kiem-tra-xe",
+      "name": "Kiểm tra xe trước chuyến đi",
+      "pillar": "meo-lai",
+      "goal": "engage",
+      "format": "Checklist",
+      "difficulty": 1,
+      "duration": [25, 45],
+      "hook_pattern": "Chỉ mất 1 phút trước mỗi chuyến đi, nhưng ...",
+      "angle": "Thói quen an toàn đơn giản ai cũng làm được",
+      "storytelling": "Hậu quả nếu bỏ qua, danh sách kiểm tra từng mục",
+      "pacing": "Mỗi mục kiểm tra một cảnh cận",
+      "cta": "Chia sẻ cho người thân hay đi xa",
+      "engagement": "Dễ được chia sẻ cho người thân",
+      "example_hook": "Một phút kiểm tra lốp có thể cứu cả chuyến đi.",
+      "outline": ["Hook: hậu quả nếu bỏ qua", "Mục 1", "Mục 2", "Mục 3", "Mời chia sẻ"]
+    },
+    {
+      "id": "doi-tinh-huong",
+      "name": "Đố vui tình huống giao thông",
+      "pillar": "luat-bien-bao",
+      "goal": "engage",
+      "format": "Đố vui",
+      "difficulty": 2,
+      "duration": [20, 40],
+      "hook_pattern": "Xe nào được đi trước? Comment đáp án của bạn",
+      "angle": "Một tình huống thật, để người xem đoán trước khi nghe đáp án",
+      "storytelling": "Câu đố, thời gian suy nghĩ, đáp án, giải thích ngắn",
+      "pacing": "Dừng 2 đến 3 giây để người xem đoán",
+      "cta": "Comment đáp án trước khi xem giải thích",
+      "engagement": "Rất nhiều bình luận đoán đáp án",
+      "example_hook": "6 xe cùng vào giao lộ, xe nào được đi trước?",
+      "outline": ["Hook: câu đố kèm hình tình huống", "Dừng để đoán", "Đáp án", "Giải thích ngắn (thầy duyệt)", "Mời comment"]
+    },
+    {
+      "id": "bien-bao-de-nham",
+      "name": "Biển báo dễ nhầm",
+      "pillar": "luat-bien-bao",
+      "goal": "engage",
+      "format": "So sánh",
+      "difficulty": 1,
+      "duration": [20, 35],
+      "hook_pattern": "Hai biển này khác nhau ở đâu?",
+      "angle": "Hai biển trông giống nhau nhưng ý nghĩa khác",
+      "storytelling": "Đặt cạnh nhau, chỉ điểm khác, mẹo nhớ",
+      "pacing": "Nhanh, có hình biển báo rõ nét",
+      "cta": "Lưu lại để ôn thi",
+      "engagement": "Người ôn thi lưu lại",
+      "example_hook": "Hai biển này nhìn gần giống nhau, nhầm là mất điểm.",
+      "outline": ["Hook: hai biển đặt cạnh nhau", "Điểm khác", "Mẹo nhớ", "Mời lưu"]
+    },
+    {
+      "id": "on-thi-mot-bai",
+      "name": "Ôn một bài sa hình",
+      "pillar": "on-thi",
+      "goal": "engage",
+      "format": "Hướng dẫn",
+      "difficulty": 2,
+      "duration": [30, 50],
+      "hook_pattern": "Bài này hay làm học viên mất điểm nhất",
+      "angle": "Đi một bài thi từ đầu đến cuối, chỉ chỗ dễ sai",
+      "storytelling": "Giới thiệu bài, các mốc cần nhớ, lỗi hay gặp",
+      "pacing": "Theo diễn biến bài thi, có chữ mốc quan trọng",
+      "cta": "Comment bài bạn thấy khó nhất",
+      "engagement": "Học viên đang ôn thi lưu và hỏi thêm",
+      "example_hook": "Bài dừng và khởi hành ngang dốc, đừng để mất điểm vì điều này.",
+      "outline": ["Hook: bài khó", "Mốc 1", "Mốc 2", "Lỗi hay gặp", "Mời comment bài khó"]
+    },
+    {
+      "id": "tam-ly-ngay-thi",
+      "name": "Tâm lý ngày thi",
+      "pillar": "on-thi",
+      "goal": "brand",
+      "format": "Lời khuyên",
+      "difficulty": 1,
+      "duration": [20, 40],
+      "hook_pattern": "Đêm trước ngày thi, đừng làm điều này",
+      "angle": "Giúp học viên bình tĩnh, chuẩn bị đúng",
+      "storytelling": "Nỗi lo, lời khuyên cụ thể, động viên",
+      "pacing": "Vừa, giọng ấm",
+      "cta": "Gửi video cho bạn sắp thi",
+      "engagement": "Được chia sẻ cho người sắp thi",
+      "example_hook": "Ngày mai thi sát hạch? Nghe thầy dặn 3 điều.",
+      "outline": ["Hook", "Điều 1", "Điều 2", "Điều 3", "Động viên"]
+    },
+    {
+      "id": "hoi-dap-binh-luan",
+      "name": "Trả lời bình luận",
+      "pillar": "giai-dap",
+      "goal": "engage",
+      "format": "Hỏi đáp",
+      "difficulty": 1,
+      "duration": [20, 40],
+      "hook_pattern": "Có bạn hỏi: ...",
+      "angle": "Một câu hỏi thật, trả lời ngay",
+      "storytelling": "Đọc câu hỏi, câu trả lời ngắn, giải thích, mời hỏi tiếp",
+      "pacing": "Trả lời trong 10 giây đầu",
+      "cta": "Comment câu hỏi tiếp theo",
+      "engagement": "Tạo vòng hỏi đáp liên tục, ra được cả series",
+      "example_hook": "Có bạn hỏi: học số tự động thì có lái được số sàn không?",
+      "outline": ["Ảnh câu hỏi (che tên)", "Câu trả lời ngắn", "Giải thích", "Mời hỏi tiếp"]
+    },
+    {
+      "id": "lam-ro-chi-phi",
+      "name": "Nói rõ chi phí",
+      "pillar": "giai-dap",
+      "goal": "enroll",
+      "format": "Giải thích",
+      "difficulty": 1,
+      "duration": [25, 45],
+      "hook_pattern": "Vì sao học lái có 2 đến 3 mức giá khác nhau?",
+      "angle": "Minh bạch khoản đã gồm và chưa gồm, gỡ nỗi lo bị phát sinh",
+      "storytelling": "Nỗi lo, bóc tách từng khoản, chốt tổng",
+      "pacing": "Chữ liệt kê từng khoản",
+      "cta": "Nhắn để nhận bảng chi phí chi tiết",
+      "engagement": "Người đang so sánh nơi học sẽ nhắn hỏi",
+      "example_hook": "Học lái hết bao nhiêu tiền? Thầy bóc tách từng khoản.",
+      "outline": ["Hook: nỗi lo chi phí", "Khoản đã gồm", "Khoản chưa gồm", "Chốt và mời nhắn"]
+    },
+    {
+      "id": "so-san-tu-dong",
+      "name": "Số sàn hay số tự động",
+      "pillar": "giai-dap",
+      "goal": "engage",
+      "format": "So sánh",
+      "difficulty": 1,
+      "duration": [25, 45],
+      "hook_pattern": "Học số sàn hay số tự động? Trả lời 2 câu này trước",
+      "angle": "Giúp người xem tự chọn theo nhu cầu",
+      "storytelling": "Hai lựa chọn, ai hợp cái nào, lời khuyên",
+      "pacing": "Chia màn hình hoặc hai cảnh xe",
+      "cta": "Comment bạn đang nghiêng về loại nào",
+      "engagement": "Câu hỏi rất nhiều người phân vân",
+      "example_hook": "Học số sàn hay số tự động? Trả lời 2 câu này là biết.",
+      "outline": ["Hook", "Ai hợp số sàn", "Ai hợp số tự động", "Lời khuyên", "Mời comment"]
+    },
+    {
+      "id": "hanh-trinh-hoc-vien",
+      "name": "Hành trình học viên",
+      "pillar": "hoc-vien",
+      "goal": "brand",
+      "format": "Câu chuyện",
+      "difficulty": 2,
+      "duration": [35, 60],
+      "hook_pattern": "Một chi tiết cụ thể về học viên trước khi học",
+      "angle": "Trước và sau của một người thật",
+      "storytelling": "Lo lắng ban đầu, khó khăn, bước ngoặt, kết quả",
+      "pacing": "Kể theo thời gian, xen cảnh tập thật",
+      "cta": "Bạn cũng đang lo như vậy? Nhắn thầy",
+      "engagement": "Người giống nhân vật thấy mình trong câu chuyện",
+      "example_hook": "Chị ấy từng nghĩ mình không bao giờ lái được ô tô.",
+      "outline": ["Hook: chi tiết về học viên", "Lúc mới bắt đầu", "Khó khăn", "Bước ngoặt", "Kết quả và lời nhắn"]
+    },
+    {
+      "id": "phong-van-sau-thi",
+      "name": "Hỏi nhanh học viên vừa thi xong",
+      "pillar": "hoc-vien",
+      "goal": "brand",
+      "format": "Phỏng vấn",
+      "difficulty": 2,
+      "duration": [25, 45],
+      "hook_pattern": "Hỏi học viên vừa thi xong: điều gì khó nhất?",
+      "angle": "Cảm xúc thật ngay sau khi thi",
+      "storytelling": "Một đến ba câu hỏi ngắn, câu trả lời thật",
+      "pacing": "Nhanh, giữ nguyên cảm xúc",
+      "cta": "Comment nếu bạn sắp thi",
+      "engagement": "Chân thật, dễ tạo niềm tin",
+      "example_hook": "Vừa bước ra khỏi phòng thi, em ấy nói gì?",
+      "outline": ["Hook", "Câu hỏi 1", "Câu hỏi 2", "Lời khuyên của học viên", "Mời comment"]
+    },
+    {
+      "id": "khoanh-khac-nhan-bang",
+      "name": "Khoảnh khắc nhận bằng",
+      "pillar": "hoc-vien",
+      "goal": "brand",
+      "format": "Khoảnh khắc",
+      "difficulty": 1,
+      "duration": [15, 30],
+      "hook_pattern": "Ngày này cách đây vài tháng, em ấy còn chưa dám ngồi ghế lái",
+      "angle": "Niềm vui thật, ngắn, giàu cảm xúc",
+      "storytelling": "Đối lập trước và sau trong vài cảnh",
+      "pacing": "Ngắn, nhạc cảm xúc",
+      "cta": "Theo dõi để xem hành trình của các học viên khác",
+      "engagement": "Bình luận chúc mừng",
+      "example_hook": "Vài tháng trước còn run tay, hôm nay đã cầm bằng.",
+      "outline": ["Cảnh trước (ảnh cũ)", "Cảnh nhận bằng (che số)", "Câu nói ngắn", "Mời theo dõi"]
+    },
+    {
+      "id": "mot-ngay-cua-thay",
+      "name": "Một ngày của thầy dạy lái",
+      "pillar": "hau-truong",
+      "goal": "brand",
+      "format": "Hậu trường",
+      "difficulty": 2,
+      "duration": [30, 50],
+      "hook_pattern": "Một ngày của thầy dạy lái bắt đầu từ ... giờ sáng",
+      "angle": "Cho người xem thấy công việc thật phía sau",
+      "storytelling": "Theo mốc giờ trong ngày",
+      "pacing": "Nhiều cảnh ngắn, chữ giờ giấc",
+      "cta": "Theo dõi kênh",
+      "engagement": "Tò mò về nghề, tạo thiện cảm",
+      "example_hook": "Một ngày của thầy dạy lái bắt đầu từ 5 giờ sáng.",
+      "outline": ["Hook: giờ bắt đầu", "Kiểm tra xe", "Buổi dạy", "Cuối ngày", "Suy nghĩ của thầy"]
+    },
+    {
+      "id": "khai-giang",
+      "name": "Khai giảng khoá mới",
+      "pillar": "hau-truong",
+      "goal": "enroll",
+      "format": "Sự kiện",
+      "difficulty": 1,
+      "duration": [20, 40],
+      "hook_pattern": "Hôm nay khai giảng khoá ..., cùng xem lớp có gì",
+      "angle": "Không khí thật của buổi khai giảng, gợi ý khoá kế tiếp",
+      "storytelling": "Không khí, thầy phát biểu ngắn, thông tin khoá sau",
+      "pacing": "Vừa, nhiều cảnh lớp học (đã xin phép)",
+      "cta": "Nhắn để giữ chỗ khoá tiếp theo",
+      "engagement": "Người đang tìm lớp thấy được không khí thật",
+      "example_hook": "Hôm nay khai giảng khoá mới, cùng xem lớp có gì.",
+      "outline": ["Hook", "Không khí lớp", "Lời thầy", "Thông tin khoá sau (từ dữ liệu shop)", "Mời nhắn"]
+    },
+    {
+      "id": "xe-tap-san-tap",
+      "name": "Giới thiệu xe tập và sân tập",
+      "pillar": "hau-truong",
+      "goal": "brand",
+      "format": "Giới thiệu",
+      "difficulty": 1,
+      "duration": [20, 40],
+      "hook_pattern": "Đây là nơi hàng trăm học viên đã tập trước ngày thi",
+      "angle": "Cho người xem thấy điều kiện học thật",
+      "storytelling": "Đi một vòng sân tập, giới thiệu xe",
+      "pacing": "Một cảnh đi liền, xen cận",
+      "cta": "Nhắn để hẹn đến xem sân tập",
+      "engagement": "Tạo niềm tin bằng hình ảnh thật",
+      "example_hook": "Đi một vòng sân tập trước khi bạn quyết định học ở đâu.",
+      "outline": ["Hook", "Sân tập", "Xe tập", "Khu ôn bài", "Mời hẹn"]
+    },
+    {
+      "id": "vi-sao-lam-nghe",
+      "name": "Vì sao thầy làm nghề",
+      "pillar": "nghe-thay",
+      "goal": "brand",
+      "format": "Tâm sự",
+      "difficulty": 1,
+      "duration": [30, 60],
+      "hook_pattern": "Làm nghề dạy lái ... năm, điều tôi hiểu nhất là ...",
+      "angle": "Câu chuyện cá nhân tạo kết nối với người thầy",
+      "storytelling": "Bắt đầu nghề, một kỷ niệm, điều thầy tin",
+      "pacing": "Chậm, một cảnh nói chính, xen cảnh dạy",
+      "cta": "Theo dõi để học cùng thầy",
+      "engagement": "Xây thương hiệu cá nhân, người xem nhớ tới thầy",
+      "example_hook": "Làm nghề dạy lái, điều tôi hiểu nhất là học viên sợ nhất ngày đầu tiên.",
+      "outline": ["Hook: một suy nghĩ thật", "Bắt đầu nghề", "Một kỷ niệm", "Điều thầy tin", "Mời theo dõi"]
+    },
+    {
+      "id": "dieu-thay-luon-dan",
+      "name": "Điều thầy luôn dặn",
+      "pillar": "nghe-thay",
+      "goal": "brand",
+      "format": "Lời khuyên",
+      "difficulty": 1,
+      "duration": [15, 30],
+      "hook_pattern": "Học viên nào của tôi cũng phải nhớ câu này",
+      "angle": "Một nguyên tắc an toàn hay thái độ lái xe",
+      "storytelling": "Câu dặn, lý do, ví dụ thật",
+      "pacing": "Ngắn, chắc",
+      "cta": "Chia sẻ cho người mới lái",
+      "engagement": "Dễ chia sẻ, dễ nhớ",
+      "example_hook": "Học viên nào của tôi cũng phải nhớ câu này trước khi ra đường.",
+      "outline": ["Hook", "Câu dặn", "Vì sao", "Ví dụ thật", "Mời chia sẻ"]
+    },
+    {
+      "id": "thong-bao-uu-dai",
+      "name": "Thông báo ưu đãi",
+      "pillar": "tuyen-sinh",
+      "goal": "enroll",
+      "format": "Thông báo",
+      "difficulty": 1,
+      "duration": [15, 30],
+      "hook_pattern": "Đăng ký học lái tháng này có gì khác?",
+      "angle": "Một ưu đãi cụ thể, rõ điều kiện và hạn",
+      "storytelling": "Ưu đãi, điều kiện, hạn, cách đăng ký",
+      "pacing": "Nhanh, chữ lớn cho con số",
+      "cta": "Nhắn để giữ ưu đãi trước hạn",
+      "engagement": "Tạo inbox trực tiếp",
+      "example_hook": "Đăng ký trong tuần này, anh chị được thêm quyền lợi này.",
+      "outline": ["Hook: ưu đãi", "Điều kiện", "Hạn", "Cách đăng ký"]
+    },
+    {
+      "id": "giai-thich-dieu-kien",
+      "name": "Giải thích điều kiện ưu đãi",
+      "pillar": "tuyen-sinh",
+      "goal": "enroll",
+      "format": "Giải thích",
+      "difficulty": 1,
+      "duration": [20, 40],
+      "hook_pattern": "Ưu đãi này áp dụng cho ai? Thầy nói rõ",
+      "angle": "Gỡ thắc mắc trước khi khách nhắn hỏi",
+      "storytelling": "Ai được áp dụng, cần làm gì, lưu ý",
+      "pacing": "Đánh số từng điều kiện",
+      "cta": "Nhắn để kiểm tra bạn có được áp dụng không",
+      "engagement": "Giảm câu hỏi lặp lại, tăng inbox chất lượng",
+      "example_hook": "Ưu đãi tháng này áp dụng cho ai? Thầy nói rõ trong 30 giây.",
+      "outline": ["Hook", "Điều kiện 1", "Điều kiện 2", "Lưu ý", "Mời nhắn"]
+    },
+    {
+      "id": "nhac-han",
+      "name": "Nhắc hạn đăng ký",
+      "pillar": "tuyen-sinh",
+      "goal": "enroll",
+      "format": "Nhắc nhở",
+      "difficulty": 1,
+      "duration": [15, 25],
+      "hook_pattern": "Còn ... ngày nữa là hết hạn ...",
+      "angle": "Nhắc ngắn gọn, đúng hạn thật",
+      "storytelling": "Hạn, lợi ích tóm tắt, cách đăng ký",
+      "pacing": "Rất ngắn",
+      "cta": "Nhắn ngay để kịp hạn",
+      "engagement": "Thúc người đang phân vân",
+      "example_hook": "Chỉ còn 3 ngày để đăng ký khoá khai giảng tháng này.",
+      "outline": ["Hook: hạn", "Lợi ích", "Cách đăng ký"]
+    },
+    {
+      "id": "giai-dap-uu-dai",
+      "name": "Giải đáp thắc mắc về ưu đãi",
+      "pillar": "tuyen-sinh",
+      "goal": "enroll",
+      "format": "Hỏi đáp",
+      "difficulty": 1,
+      "duration": [20, 35],
+      "hook_pattern": "Nhiều bạn hỏi về ưu đãi lần này, thầy trả lời 3 câu hay gặp",
+      "angle": "Những câu hỏi khách thật đã nhắn",
+      "storytelling": "Ba câu hỏi, ba câu trả lời ngắn",
+      "pacing": "Nhanh, chữ câu hỏi trên màn hình",
+      "cta": "Còn thắc mắc thì nhắn thầy",
+      "engagement": "Gỡ rào cản cuối cùng trước khi đăng ký",
+      "example_hook": "Ba câu hỏi về ưu đãi lần này mà thầy nhận nhiều nhất.",
+      "outline": ["Hook", "Câu hỏi 1", "Câu hỏi 2", "Câu hỏi 3", "Mời nhắn"]
+    },
+    {
+      "id": "bo-tuc-co-bang",
+      "name": "Có bằng mà không dám lái",
+      "pillar": "bo-tuc",
+      "goal": "enroll",
+      "format": "Đồng cảm",
+      "difficulty": 1,
+      "duration": [25, 45],
+      "hook_pattern": "Có bằng mấy năm mà vẫn không dám lái? Bạn không phải người duy nhất",
+      "angle": "Đồng cảm rồi đưa giải pháp bổ túc",
+      "storytelling": "Nỗi ngại, vì sao xảy ra, buổi bổ túc giúp gì",
+      "pacing": "Vừa, giọng ấm",
+      "cta": "Nhắn thầy để tập lại cho tự tin",
+      "engagement": "Người trong tình huống này rất nhiều và ngại hỏi",
+      "example_hook": "Có bằng mấy năm mà vẫn không dám lái? Bạn không phải người duy nhất.",
+      "outline": ["Hook", "Vì sao mất tự tin", "Buổi bổ túc tập gì", "Mời nhắn"]
+    },
+    {
+      "id": "series-thu-thach",
+      "name": "Series nhiều tập",
+      "pillar": "meo-lai",
+      "goal": "engage",
+      "format": "Series",
+      "difficulty": 2,
+      "duration": [20, 40],
+      "hook_pattern": "Tập ... của series ...: hôm nay học ...",
+      "angle": "Chia một chủ đề lớn thành nhiều tập, người xem quay lại xem tiếp",
+      "storytelling": "Nhắc tập trước, nội dung tập này, gợi tập sau",
+      "pacing": "Cùng một khung mở đầu cho cả series",
+      "cta": "Theo dõi để xem tập tiếp theo",
+      "engagement": "Giữ người xem quay lại kênh",
+      "example_hook": "Tập 2 của series lái xe cho người mới: cách cầm vô lăng đúng.",
+      "outline": ["Khung mở đầu series", "Nhắc tập trước", "Nội dung chính", "Gợi tập sau"]
+    }
+  ],
+  "questions": [
+    {
+      "id": "khach-hang",
+      "text": "Người xem bạn muốn hướng tới nhiều nhất là ai?",
+      "options": [
+        { "label": "Sinh viên, người trẻ", "scores": { "vui-trend": 3, "hoi-nhanh-dap-gon": 2, "thuc-chien": 1 } },
+        { "label": "Người đi làm bận rộn", "scores": { "thuc-chien": 3, "hoi-nhanh-dap-gon": 2, "chuyen-gia": 1 } },
+        { "label": "Người sợ lái, người lớn tuổi", "scores": { "thay-kien-nhan": 3, "ke-chuyen-hoc-vien": 2 } },
+        { "label": "Phụ huynh tìm nơi học cho con", "scores": { "chuyen-gia": 3, "thay-kien-nhan": 2, "ke-chuyen-hoc-vien": 1 } }
+      ]
+    },
+    {
+      "id": "tinh-cach",
+      "text": "Ngoài đời, người dẫn video là người thế nào?",
+      "options": [
+        { "label": "Hiền, kiên nhẫn, hay động viên", "scores": { "thay-kien-nhan": 3, "ke-chuyen-hoc-vien": 1 } },
+        { "label": "Thẳng tính, nói ngắn gọn", "scores": { "thuc-chien": 3, "hoi-nhanh-dap-gon": 1 } },
+        { "label": "Vui tính, hay đùa", "scores": { "vui-trend": 3, "hau-truong-that": 1 } },
+        { "label": "Nghiêm túc, chỉn chu", "scores": { "chuyen-gia": 3, "ban-hang-truc-dien": 1 } }
+      ]
+    },
+    {
+      "id": "giao-tiep",
+      "text": "Bạn muốn nói chuyện với người xem theo cách nào?",
+      "options": [
+        { "label": "Kể chuyện thật, chuyện học viên", "scores": { "ke-chuyen-hoc-vien": 3, "hau-truong-that": 2 } },
+        { "label": "Chỉ mẹo, hướng dẫn cụ thể", "scores": { "thuc-chien": 2, "thay-kien-nhan": 2, "chuyen-gia": 1 } },
+        { "label": "Trả lời câu hỏi của người xem", "scores": { "hoi-nhanh-dap-gon": 3, "chuyen-gia": 1 } },
+        { "label": "Nói rõ khoá học và ưu đãi", "scores": { "ban-hang-truc-dien": 3 } }
+      ]
+    },
+    {
+      "id": "muc-tieu",
+      "text": "Mục tiêu chính của kênh trong 3 tháng tới?",
+      "options": [
+        { "label": "Có nhiều người biết đến", "scores": { "vui-trend": 2, "hau-truong-that": 2, "thuc-chien": 1 } },
+        { "label": "Tạo niềm tin, được nhớ đến như một người thầy tốt", "scores": { "ke-chuyen-hoc-vien": 2, "thay-kien-nhan": 2, "chuyen-gia": 1 } },
+        { "label": "Có thêm học viên đăng ký", "scores": { "ban-hang-truc-dien": 2, "hoi-nhanh-dap-gon": 2, "ke-chuyen-hoc-vien": 1 } },
+        { "label": "Chia sẻ kiến thức, giúp người học lái", "scores": { "chuyen-gia": 2, "thay-kien-nhan": 2, "hoi-nhanh-dap-gon": 1 } }
+      ]
+    },
+    {
+      "id": "kha-nang-quay",
+      "text": "Bạn quay video được tới đâu?",
+      "options": [
+        { "label": "Chỉ cầm điện thoại nói, quay nhanh", "scores": { "hoi-nhanh-dap-gon": 3, "hau-truong-that": 2, "thuc-chien": 1 } },
+        { "label": "Quay được ở sân tập, có xe làm mẫu", "scores": { "thay-kien-nhan": 2, "thuc-chien": 2, "chuyen-gia": 1 } },
+        { "label": "Có học viên sẵn sàng lên hình", "scores": { "ke-chuyen-hoc-vien": 3, "vui-trend": 1 } },
+        { "label": "Có người quay giúp, dựng được nhiều cảnh", "scores": { "vui-trend": 2, "chuyen-gia": 1, "ke-chuyen-hoc-vien": 1 } }
+      ]
+    }
+  ],
+  "guards": {
+    "block": [
+      { "pattern": "bao đậu", "reason": "Không được hứa đậu." },
+      { "pattern": "bao đỗ", "reason": "Không được hứa đậu." },
+      { "pattern": "cam kết đậu", "reason": "Không được cam kết kết quả thi." },
+      { "pattern": "cam kết đỗ", "reason": "Không được cam kết kết quả thi." },
+      { "pattern": "đảm bảo đậu", "reason": "Không được cam kết kết quả thi." },
+      { "pattern": "đảm bảo đỗ", "reason": "Không được cam kết kết quả thi." },
+      { "pattern": "chắc chắn đậu", "reason": "Không được cam kết kết quả thi." },
+      { "pattern": "chắc chắn đỗ", "reason": "Không được cam kết kết quả thi." },
+      { "pattern": "100% đậu", "reason": "Không được cam kết kết quả thi." },
+      { "pattern": "đậu 100%", "reason": "Không được cam kết kết quả thi." },
+      { "pattern": "đỗ 100%", "reason": "Không được cam kết kết quả thi." },
+      { "pattern": "100% đỗ", "reason": "Không được cam kết kết quả thi." },
+      { "pattern": "học là đậu", "reason": "Ngầm hứa đậu." },
+      { "pattern": "học là đỗ", "reason": "Ngầm hứa đậu." },
+      { "pattern": "không đậu hoàn tiền", "reason": "Cam kết kết quả thi (trừ khi shop có chính sách thật và thầy xác nhận)." },
+      { "pattern": "mua bằng", "reason": "Gợi ý hành vi trái pháp luật." },
+      { "pattern": "bằng giả", "reason": "Gợi ý hành vi trái pháp luật." },
+      { "pattern": "thi hộ", "reason": "Gợi ý hành vi trái pháp luật." },
+      { "pattern": "học hộ", "reason": "Gợi ý hành vi trái pháp luật." },
+      { "pattern": "không cần thi", "reason": "Sai quy định cấp bằng." },
+      { "pattern": "không cần học lý thuyết", "reason": "Sai quy định đào tạo." },
+      { "pattern": "chạy điểm", "reason": "Gợi ý hành vi trái pháp luật." },
+      { "pattern": "lo trọn gói thi", "reason": "Dễ hiểu là lách thi; nói rõ dịch vụ thật nếu có." }
+    ],
+    "warn": [
+      { "pattern": "rẻ nhất", "reason": "Quảng cáo không được dùng từ 'nhất' khi không có chứng minh." },
+      { "pattern": "tốt nhất", "reason": "Quảng cáo không được dùng từ 'nhất' khi không có chứng minh." },
+      { "pattern": "uy tín nhất", "reason": "Quảng cáo không được dùng từ 'nhất' khi không có chứng minh." },
+      { "pattern": "số 1", "reason": "Quảng cáo không được tự nhận 'số 1' khi không có chứng minh." },
+      { "pattern": "duy nhất", "reason": "Cần có căn cứ khi nói 'duy nhất'." },
+      { "pattern": "tỷ lệ đậu", "reason": "Chỉ nêu tỷ lệ đậu khi có số liệu thật của trung tâm." },
+      { "pattern": "tỉ lệ đậu", "reason": "Chỉ nêu tỷ lệ đậu khi có số liệu thật của trung tâm." },
+      { "pattern": "chỉ còn", "reason": "Kiểm tra số suất còn lại có đúng thật không." },
+      { "pattern": "cấp tốc", "reason": "Kiểm tra thời gian đào tạo nói trong video có đúng quy định không." },
+      { "pattern": "ra đường ngay", "reason": "Dễ khuyến khích lái khi chưa đủ điều kiện." }
+    ],
+    "review": [
+      { "pattern": "mức phạt", "reason": "Mức phạt theo nghị định hiện hành: cần thầy kiểm tra." },
+      { "pattern": "phạt tiền", "reason": "Mức phạt theo nghị định hiện hành: cần thầy kiểm tra." },
+      { "pattern": "bị phạt", "reason": "Mức phạt theo nghị định hiện hành: cần thầy kiểm tra." },
+      { "pattern": "nghị định", "reason": "Trích dẫn văn bản pháp luật: cần thầy kiểm tra." },
+      { "pattern": "thông tư", "reason": "Trích dẫn văn bản pháp luật: cần thầy kiểm tra." },
+      { "pattern": "theo luật", "reason": "Nội dung luật: cần thầy kiểm tra." },
+      { "pattern": "luật giao thông", "reason": "Nội dung luật: cần thầy kiểm tra." },
+      { "pattern": "điều luật", "reason": "Nội dung luật: cần thầy kiểm tra." },
+      { "pattern": "trừ điểm", "reason": "Quy định trừ điểm giấy phép lái xe: cần thầy kiểm tra." },
+      { "pattern": "tước bằng", "reason": "Quy định xử phạt: cần thầy kiểm tra." },
+      { "pattern": "tước giấy phép", "reason": "Quy định xử phạt: cần thầy kiểm tra." },
+      { "pattern": "nồng độ cồn", "reason": "Quy định nồng độ cồn: cần thầy kiểm tra." },
+      { "pattern": "tốc độ tối đa", "reason": "Quy định tốc độ: cần thầy kiểm tra." },
+      { "pattern": "km/h", "reason": "Con số tốc độ: cần thầy kiểm tra." },
+      { "pattern": "biển báo", "reason": "Ý nghĩa biển báo: cần thầy kiểm tra đúng tên và số hiệu biển." },
+      { "pattern": "quyền ưu tiên", "reason": "Thứ tự ưu tiên khi qua giao lộ: cần thầy kiểm tra." },
+      { "pattern": "đi trước", "reason": "Thứ tự ưu tiên khi qua giao lộ: cần thầy kiểm tra." },
+      { "pattern": "sát hạch", "reason": "Quy trình và nội dung thi sát hạch: cần thầy kiểm tra." },
+      { "pattern": "câu điểm liệt", "reason": "Nội dung đề thi: cần thầy kiểm tra." },
+      { "pattern": "điểm liệt", "reason": "Nội dung đề thi: cần thầy kiểm tra." },
+      { "pattern": "số câu", "reason": "Số câu hỏi và điểm đạt: cần thầy kiểm tra." },
+      { "pattern": "điều kiện nâng hạng", "reason": "Điều kiện nâng hạng: cần thầy kiểm tra." },
+      { "pattern": "độ tuổi", "reason": "Điều kiện độ tuổi: cần thầy kiểm tra." },
+      { "pattern": "đủ tuổi", "reason": "Điều kiện độ tuổi: cần thầy kiểm tra." },
+      { "pattern": "hạng a1", "reason": "Phạm vi hạng bằng theo luật mới: cần thầy kiểm tra." },
+      { "pattern": "hạng b1", "reason": "Hạng B1 đã đổi nghĩa theo luật 2024: cần thầy kiểm tra." },
+      { "pattern": "hạng b2", "reason": "Hạng B2 không còn trong cách chia hạng mới: cần thầy kiểm tra." },
+      { "pattern": "hạng c1", "reason": "Phạm vi hạng bằng theo luật mới: cần thầy kiểm tra." },
+      { "pattern": "dat", "reason": "Yêu cầu về DAT (giờ, km): cần thầy kiểm tra." }
+    ],
+    "consent": [
+      { "pattern": "học viên", "reason": "Có học viên trong video: cần học viên đồng ý trước khi quay và đăng." },
+      { "pattern": "phỏng vấn", "reason": "Có người được phỏng vấn: cần họ đồng ý." },
+      { "pattern": "bình luận của", "reason": "Dùng bình luận của người khác: che tên và ảnh đại diện." },
+      { "pattern": "tin nhắn của", "reason": "Dùng tin nhắn của người khác: che tên, số điện thoại." },
+      { "pattern": "giấy phép lái xe", "reason": "Nếu quay bằng lái thật: che số và thông tin cá nhân." },
+      { "pattern": "cầm bằng", "reason": "Nếu quay bằng lái thật: che số và thông tin cá nhân." }
+    ]
+  }
+}

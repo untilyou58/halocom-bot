@@ -21,16 +21,16 @@ use crate::error::AppError;
 use crate::rag;
 use crate::AppState;
 
-/// Messenger rejects text messages longer than 2000 characters.
+/// Messenger and Zalo reject text messages longer than 2000 characters.
 const MAX_MESSAGE_CHARS: usize = 1900;
 /// Longer customer messages are cut: nobody types this much, and it is all billed.
-const MAX_INBOUND_CHARS: usize = 2000;
+pub(crate) const MAX_INBOUND_CHARS: usize = 2000;
 
 /// Between a message being marked seen and the typing indicator appearing.
-const READING_PAUSE: Duration = Duration::from_millis(1200);
-const TEXT_ONLY_REPLY: &str =
+pub(crate) const READING_PAUSE: Duration = Duration::from_millis(1200);
+pub(crate) const TEXT_ONLY_REPLY: &str =
     "Dạ mình nhắn chữ giúp em nha, em chưa xem được hình với ghi âm ạ.";
-const ERROR_REPLY: &str =
+pub(crate) const ERROR_REPLY: &str =
     "Dạ bên em đang nghẽn chút, mình nhắn lại giúp em sau ít phút nha.";
 
 pub fn router() -> Router<AppState> {
@@ -48,8 +48,15 @@ struct Channel {
     kind: String,
     external_id: String,
     name: Option<String>,
+    avatar: Option<String>,
+    /// The platform could not renew the channel's token (Zalo): the shop must connect again.
+    needs_reconnect: bool,
+    /// Why the platform refused to send the last reply, in words for the shop.
+    send_error: Option<String>,
     created_at: DateTime<Utc>,
 }
+
+const CHANNEL_COLUMNS: &str = "id, notebook_id, kind, external_id, name, avatar, token_error IS NOT NULL AS needs_reconnect, send_error, created_at";
 
 async fn require_notebook(state: &AppState, tenant: &Tenant, id: Uuid) -> Result<(), AppError> {
     let found: Option<(Uuid,)> =
@@ -80,14 +87,14 @@ async fn connect_messenger(
         return Err(AppError::BadRequest("'page_id' and 'page_access_token' are required".into()));
     }
     // A Page answers from one notebook; reconnecting moves it, but never across tenants.
-    let channel = sqlx::query_as::<_, Channel>(
+    let channel = sqlx::query_as::<_, Channel>(&format!(
         "INSERT INTO channels (id, tenant_id, notebook_id, kind, external_id, access_token)
          VALUES ($1, $2, $3, 'messenger', $4, $5)
          ON CONFLICT (kind, external_id) DO UPDATE
              SET notebook_id = EXCLUDED.notebook_id, access_token = EXCLUDED.access_token
              WHERE channels.tenant_id = EXCLUDED.tenant_id
-         RETURNING id, notebook_id, kind, external_id, name, created_at",
-    )
+         RETURNING {CHANNEL_COLUMNS}"
+    ))
     .bind(Uuid::new_v4())
     .bind(tenant.id)
     .bind(id)
@@ -96,6 +103,7 @@ async fn connect_messenger(
     .fetch_optional(&state.db)
     .await?
     .ok_or_else(|| AppError::BadRequest("this Page is already connected to another account".into()))?;
+    crate::comments::adopt(&state, tenant.id, id, page_id).await;
     Ok(Json(channel))
 }
 
@@ -105,10 +113,9 @@ async fn list_channels(
     Path(id): Path<Uuid>,
 ) -> Result<Json<Vec<Channel>>, AppError> {
     require_notebook(&state, &tenant, id).await?;
-    let channels = sqlx::query_as::<_, Channel>(
-        "SELECT id, notebook_id, kind, external_id, name, created_at FROM channels
-         WHERE notebook_id = $1 ORDER BY created_at",
-    )
+    let channels = sqlx::query_as::<_, Channel>(&format!(
+        "SELECT {CHANNEL_COLUMNS} FROM channels WHERE notebook_id = $1 ORDER BY created_at"
+    ))
     .bind(id)
     .fetch_all(&state.db)
     .await?;
@@ -139,7 +146,7 @@ async fn verify_webhook(
     State(state): State<AppState>,
     Query(params): Query<HashMap<String, String>>,
 ) -> Result<String, StatusCode> {
-    let expected = &state.cfg.fb_verify_token;
+    let expected = &state.settings().fb_verify_token;
     let matches = !expected.is_empty()
         && params.get("hub.mode").map(String::as_str) == Some("subscribe")
         && params.get("hub.verify_token") == Some(expected);
@@ -151,7 +158,7 @@ async fn verify_webhook(
 }
 
 async fn receive_webhook(State(state): State<AppState>, headers: HeaderMap, body: Bytes) -> StatusCode {
-    let secret = &state.cfg.fb_app_secret;
+    let secret = &state.settings().fb_app_secret;
     if secret.is_empty() {
         return StatusCode::SERVICE_UNAVAILABLE;
     }
@@ -165,15 +172,41 @@ async fn receive_webhook(State(state): State<AppState>, headers: HeaderMap, body
     mac.update(&body);
     let signed = signature.is_some_and(|sig| mac.verify_slice(&sig).is_ok());
     if !signed {
+        tracing::warn!("Facebook webhook rejected: bad or missing signature (check the App Secret)");
         return StatusCode::UNAUTHORIZED;
     }
 
     let Ok(payload) = serde_json::from_slice::<Value>(&body) else {
         return StatusCode::BAD_REQUEST;
     };
+    tracing::info!(object = %payload["object"], entries = payload["entry"].as_array().map_or(0, Vec::len), "Facebook webhook received");
     for entry in payload["entry"].as_array().into_iter().flatten() {
         let page_id = id_string(&entry["id"]);
+        // The platform's own reminder Page: its messages are for `notify`, never a shop's AI.
+        if crate::notify::is_notify_page(&state, &page_id) {
+            for event in entry["messaging"].as_array().into_iter().flatten() {
+                crate::notify::messenger_event(state.clone(), event.clone());
+            }
+            continue;
+        }
+        // Comments under the Page's posts.
+        for change in entry["changes"].as_array().into_iter().flatten() {
+            if change["field"] == "feed" {
+                let (state, page_id, value) = (state.clone(), page_id.clone(), change["value"].clone());
+                tokio::spawn(async move {
+                    if let Err(e) = crate::comments::handle_feed(&state, &page_id, &value).await {
+                        tracing::error!(error = ?e, %page_id, "comment reply failed");
+                    }
+                });
+            }
+        }
         for event in entry["messaging"].as_array().into_iter().flatten() {
+            // Staff get reminders through the shop's own Page too: link codes and
+            // reminder buttons are for `notify`, not the shop's AI.
+            if crate::notify::is_shop_notify_event(event) {
+                crate::notify::shop_page_event(state.clone(), page_id.clone(), event.clone());
+                continue;
+            }
             let message = &event["message"];
             let (psid, mid) = (id_string(&event["sender"]["id"]), id_string(&message["mid"]));
             if message.is_null() || psid.is_empty() || mid.is_empty() {
@@ -184,7 +217,8 @@ async fn receive_webhook(State(state): State<AppState>, headers: HeaderMap, body
             if message["is_echo"] == true {
                 let app_id = id_string(&message["app_id"]);
                 let customer = id_string(&event["recipient"]["id"]);
-                let ours = !state.cfg.fb_app_id.is_empty() && app_id == state.cfg.fb_app_id;
+                let our_app = state.settings().fb_app_id;
+                let ours = !our_app.is_empty() && app_id == our_app;
                 if !ours && !customer.is_empty() {
                     let text = message["text"].as_str().unwrap_or("").trim().to_string();
                     let (state, page_id) = (state.clone(), page_id.clone());
@@ -196,6 +230,7 @@ async fn receive_webhook(State(state): State<AppState>, headers: HeaderMap, body
                 }
                 continue;
             }
+            crate::notify::touch_shop_window(state.clone(), page_id.clone(), psid.clone());
             let text = message["text"].as_str().map(str::trim).filter(|t| !t.is_empty()).map(String::from);
             let (state, page_id) = (state.clone(), page_id.clone());
             // Facebook retries unless it gets a fast 200, so answer in the background.
@@ -209,7 +244,7 @@ async fn receive_webhook(State(state): State<AppState>, headers: HeaderMap, body
     StatusCode::OK
 }
 
-fn id_string(value: &Value) -> String {
+pub(crate) fn id_string(value: &Value) -> String {
     match value {
         Value::String(s) => s.clone(),
         Value::Number(n) => n.to_string(),
@@ -336,19 +371,8 @@ async fn handle_message(
     let text: String = text.chars().take(MAX_INBOUND_CHARS).collect();
     let conversation_id =
         rag::store_customer_message(state, tenant_id, notebook_id, &external_id, customer_name.as_deref(), &text).await?;
-    let turn = {
-        let mut inbound = state.inbound.lock().unwrap();
-        let counter = inbound.entry(conversation_id).or_insert(0);
-        *counter += 1;
-        *counter
-    };
-    tokio::time::sleep(Duration::from_secs(state.cfg.reply_wait_seconds)).await;
-    {
-        let mut inbound = state.inbound.lock().unwrap();
-        if inbound.get(&conversation_id) != Some(&turn) {
-            return Ok(()); // a newer message arrived; its turn answers for all of them
-        }
-        inbound.remove(&conversation_id);
+    if !last_in_burst(state, conversation_id).await {
+        return Ok(()); // a newer message arrived; its turn answers for all of them
     }
 
     // Like a person: the message is seen, read for a moment, then typed. The
@@ -373,6 +397,24 @@ async fn handle_message(
     }
 }
 
+/// Waits a moment for the customer to finish typing. True when no newer
+/// message arrived in the meantime, so this turn answers the whole burst.
+pub(crate) async fn last_in_burst(state: &AppState, conversation_id: Uuid) -> bool {
+    let turn = {
+        let mut inbound = state.inbound.lock().unwrap();
+        let counter = inbound.entry(conversation_id).or_insert(0);
+        *counter += 1;
+        *counter
+    };
+    tokio::time::sleep(Duration::from_secs(state.cfg.reply_wait_seconds)).await;
+    let mut inbound = state.inbound.lock().unwrap();
+    if inbound.get(&conversation_id) != Some(&turn) {
+        return false;
+    }
+    inbound.remove(&conversation_id);
+    true
+}
+
 /// The customer's display name, if the Page is allowed to read it.
 async fn profile_name(state: &AppState, token: &str, psid: &str) -> Option<String> {
     let url = format!("{}/{psid}", state.cfg.fb_graph_url.trim_end_matches('/'));
@@ -391,6 +433,9 @@ async fn profile_name(state: &AppState, token: &str, psid: &str) -> Option<Strin
 /// Sends a message the assistant started on its own (a follow-up) to the
 /// customer behind `external_id`, when that customer is on a connected channel.
 pub async fn deliver(state: &AppState, notebook_id: Uuid, external_id: &str, text: &str) -> anyhow::Result<()> {
+    if let Some(rest) = external_id.strip_prefix("zalo:") {
+        return crate::zalo::deliver(state, notebook_id, rest, text).await;
+    }
     let Some(psid) = external_id.strip_prefix("messenger:") else {
         return Ok(());
     };
@@ -407,7 +452,7 @@ pub async fn deliver(state: &AppState, notebook_id: Uuid, external_id: &str, tex
 }
 
 /// Paragraphs separated by a blank line go out as separate chat bubbles.
-fn bubbles(text: &str) -> Vec<String> {
+pub(crate) fn bubbles(text: &str) -> Vec<String> {
     let mut out = Vec::new();
     for paragraph in text.split("\n\n").map(str::trim).filter(|p| !p.is_empty()) {
         let chars: Vec<char> = paragraph.chars().collect();
@@ -417,7 +462,7 @@ fn bubbles(text: &str) -> Vec<String> {
 }
 
 /// How long a person would take to type `text`, within reason.
-fn typing_pause(text: &str) -> Duration {
+pub(crate) fn typing_pause(text: &str) -> Duration {
     Duration::from_millis((600 + 30 * text.chars().count() as u64).min(3500))
 }
 

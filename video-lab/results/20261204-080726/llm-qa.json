@@ -1,0 +1,66 @@
+{
+ "items": [
+  {
+   "id": 1,
+   "pass": true,
+   "note": "Hook 'Son lì mà không khô môi?' hiện từ 0.8s đến khoảng 2.0s, đã tắt ở 3.0s. Chữ rõ, nằm dưới mép trên 13%. Lời thoại mở đầu cũng là câu hỏi hook. Điểm trừ nhỏ: ở 2.0s khung hook đè sát lên dải slate 'S1 · Take 2' có sẵn trong footage."
+  },
+  {
+   "id": 2,
+   "pass": true,
+   "note": "S1→S7 đúng thứ tự, đủ 7 ý: hook, vấn đề, cận sản phẩm, dùng thử, kết quả sau 4 tiếng, giá và ưu đãi, CTA. Footage tổng hợp nên không đánh giá hình minh họa."
+  },
+  {
+   "id": 3,
+   "pass": false,
+   "note": "Tên 'Velvet Rosé' và giá 'một trăm tám mươi chín nghìn' đúng, chính tả ổn. Lỗi: (a) Ở 17.2s đã sang S3 nhưng phụ đề karaoke vẫn chạy 'ngại dùng son lì.' của S2, tức phụ đề trễ so với cảnh. (b) Ở 38.6s (S5) không có dòng phụ đề karaoke nào. (c) S7 phụ đề ghi 'nha' trong khi kịch bản và khối chữ trên màn hình ghi 'nhé'. S1 phụ đề kết bằng '!' thay vì '.', chấp nhận được. (d) Có hai lớp chữ trùng nhau: khối đoạn văn đầy đủ và dòng karaoke, gây rối mắt."
+  },
+  {
+   "id": 4,
+   "pass": false,
+   "note": "Khối đoạn văn cỡ lớn chiếm giữa khung (y≈350–660), che đúng vùng chủ thể như mặt, môi, sản phẩm. Mép phải khối chữ lấn vùng an toàn 15% (x>459): S1 ở 0.8s tới x≈510, S5 tới x≈488, S7 tới x≈493. Ở 61.1s CTA đè thẳng lên khối đoạn văn nên cả hai khó đọc. Không có chữ nào lấn mép dưới 25%."
+  },
+  {
+   "id": 5,
+   "pass": false,
+   "note": "CTA 'Nhắn tin shop để được tư vấn màu nhé!' chỉ xuất hiện từ khoảng 61.1s, trong khi video kết thúc ở 61.9s, tức hiện chưa tới 1s. Chữ nhỏ và nằm chồng lên khối phụ đề nên gần như không đọc được."
+  },
+  {
+   "id": 6,
+   "pass": true,
+   "note": "Tổng 61.9s là chấp nhận được cho 7 đoạn. Riêng S7 kéo dài khoảng 13s, và lời đã kết thúc ('sau.' ở 59.9s) nhưng hình còn chạy thêm. Nên siết lại."
+  },
+  {
+   "id": 7,
+   "pass": true,
+   "note": "Không có cam kết y tế hay tuyệt đối hóa nghiêm trọng. Các ý 'không hề khô môi' và 'còn 80% sau 4 tiếng' được trình bày như trải nghiệm cá nhân, hook ở dạng câu hỏi. Nên giữ cách nói trải nghiệm, tránh khẳng định chung."
+  }
+ ],
+ "overall_pass": false,
+ "fixes": [
+  {
+   "segment": "ALL",
+   "action": "Bỏ khối đoạn văn lớn giữa khung, chỉ giữ một lớp phụ đề karaoke 1–2 dòng ở khoảng y≈600–700. Giới hạn chiều ngang trong x≈81–459 để không che chủ thể và không lấn mép phải."
+  },
+  {
+   "segment": "S3",
+   "action": "Đồng bộ lại phụ đề: cắt dòng 'ngại dùng son lì.' khỏi đầu S3 để phụ đề S3 bắt đầu đúng lúc chuyển cảnh."
+  },
+  {
+   "segment": "S5",
+   "action": "Bổ sung phụ đề karaoke bị thiếu cho toàn bộ lời thoại S5."
+  },
+  {
+   "segment": "S6",
+   "action": "Thêm overlay giá dạng số '189.000đ' và dòng 'Tặng son dưỡng mini – tuần này' để người xem nắm thông tin nhanh."
+  },
+  {
+   "segment": "S7",
+   "action": "Sửa phụ đề 'nha' thành 'nhé' cho khớp kịch bản. Đưa CTA vào sớm hơn, khoảng từ câu 'nhắn tin cho shop', giữ tối thiểu 2–3s. Đặt CTA ở vùng an toàn, không chồng lên phụ đề. Cắt phần đuôi thừa sau khi lời kết thúc để S7 còn khoảng 8–9s."
+  },
+  {
+   "segment": "S1",
+   "action": "Dời hook xuống thấp hơn một chút hoặc thêm nền đặc để không đè lên slate. Với footage thật, nhớ loại bỏ slate 'Sx · Take 2' và timecode REC trước khi giao."
+  }
+ ]
+}
